@@ -68,6 +68,7 @@
       display: block;
       width: 100%;
       text-align: center;
+      font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", "Liberation Serif", "Noto Serif", "Droid Serif", Times, serif;
       font-weight: 500;
       font-size: clamp(36px, 11.2vw, 148px);
       letter-spacing: -0.03em;
@@ -115,12 +116,14 @@
     .count {
       grid-column: 1;
       grid-row: 1;
+      font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
       font-size: var(--count-size);
-      font-weight: 700;
+      font-weight: 800;
       line-height: 0.92;
       letter-spacing: -0.03em;
       color: var(--purple-deep);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
       text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(76, 29, 149, 0.12);
       margin: 0;
       text-align: center;
@@ -143,7 +146,7 @@
     .mole-card img {
       display: block;
       width: auto;
-      height: calc(var(--count-size) * 0.68);
+      height: calc(var(--count-size) * 0.73);
       max-width: 357px;
       object-fit: contain;
       object-position: center;
@@ -161,12 +164,15 @@
       grid-row: 2;
       justify-self: center;
       margin: 16px 0 0;
+      font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
       font-size: clamp(28px, 4.5vw, 56px);
       color: var(--ink-soft);
       letter-spacing: 0.02em;
       line-height: 1.3;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
     }
 
     @media (orientation: portrait), (max-aspect-ratio: 3/4) {
@@ -249,7 +255,27 @@
         }
       }
 
+      function fitTitle() {
+        var h1 = document.querySelector("h1");
+        if (!h1 || !h1.parentElement) return;
+        h1.style.fontSize = "";
+        var avail = h1.parentElement.clientWidth;
+        var needed = h1.scrollWidth;
+        if (needed > avail && needed > 0) {
+          var current = parseFloat(window.getComputedStyle(h1).fontSize);
+          h1.style.fontSize = (current * avail / needed * 0.98) + "px";
+        }
+      }
+
       render();
+      fitTitle();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          render();
+          fitTitle();
+        });
+      }
+      window.addEventListener("resize", fitTitle);
       setInterval(render, 60 * 1000);
     })();
   </script>
