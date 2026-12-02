@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-02T12:55:00-05:00",
+  "agendas": {},
+  "upcoming": {
+    "ap-physics-1": {
+      "unit": "Unit 3: Work, Energy and Power",
+      "items": [
+        { "when": "Next", "label": "Lab #13: Project Design: Projectile Motion" },
+        { "when": "Next", "label": "Unit 3 Test Review" }
+      ]
+    },
+    "ap-chemistry": {
+      "unit": "Unit 3",
+      "items": [
+        { "when": "Next", "label": "Unit 3 Exam" }
+      ]
+    },
+    "de-chem-p1": {
+      "unit": "",
+      "items": []
+    },
+    "de-chem-p5": {
+      "unit": "Unit 3",
+      "items": [
+        { "when": "Today 12/2", "label": "Unit 3 Exam" }
+      ]
+    }
+  },
+  "noSchool": [],
+  "dayOverride": null
+}

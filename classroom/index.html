@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mr. Roy — Classroom Display</title>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --black-soft: #161616;
+      --ink: #111111;
+      --ink-soft: #3a3a3a;
+      --muted: #5a5a5a;
+      --line: rgba(0, 0, 0, 0.12);
+      --gold: #d4a017;
+      --gold-deep: #a67c00;
+      --gold-bright: #ffd34a;
+      --gold-soft: #fff3c4;
+      --gold-line: #e0b13a;
+      --green: #1f8a3a;
+      --green-deep: #0f5c22;
+      --green-soft: #e8f6ec;
+      --cream: #fffaf0;
+      --card: #fffdf7;
+      --page: #141414;
+      --now-bg: #ffe9a3;
+      --now-ink: #3d2a00;
+      --pad: 1.0vh;
+      --gap: 1.0vh;
+      --radius: 1.15vh;
+      --font: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--page);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 0% 0%, rgba(31, 138, 58, 0.20), transparent 55%),
+        radial-gradient(ellipse 50% 45% at 100% 100%, rgba(212, 160, 23, 0.16), transparent 55%),
+        linear-gradient(180deg, #1b1b1b 0%, #101010 100%);
+      padding: max(0.7vh, env(safe-area-inset-top))
+               max(0.9vh, env(safe-area-inset-right))
+               max(0.7vh, env(safe-area-inset-bottom))
+               max(0.9vh, env(safe-area-inset-left));
+    }
+
+    .nums, .nums * {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    .rainbow {
+      flex: 0 0 auto;
+      height: 0.55vh;
+      min-height: 4px;
+      border-radius: 999px;
+      margin-bottom: 0.55vh;
+      background: linear-gradient(90deg, #d4a017 0%, #f0c44a 48%, #1f8a3a 100%);
+    }
+
+    header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2vw;
+      background: #0a0a0a;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 0.9vh 1.5vw;
+      box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.28), 0 0.6vh 1.4vh rgba(0, 0, 0, 0.45);
+      min-height: 10.4vh;
+    }
+
+    .brand { min-width: 0; flex: 1 1 auto; }
+
+    .brand h1 {
+      font-size: 4.6vh;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brand .school {
+      margin-top: 0.35vh;
+      font-size: 2.25vh;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clock-block {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    #clock {
+      font-size: 6.2vh;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    #date {
+      margin-top: 0.35vh;
+      font-size: 2.3vh;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    .day-color {
+      flex: 0 0 auto;
+      font-size: 3.3vh;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border-radius: 0.9vh;
+      padding: 1.0vh 1.35vw;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .day-color.is-gold,
+    .day-chip.is-gold {
+      color: #5c3d00;
+      background: linear-gradient(180deg, #ffe9a3 0%, #f0c44a 100%);
+      border: 1px solid #d4a017;
+      box-shadow: 0 0.35vh 0.9vh rgba(201, 146, 10, 0.32);
+    }
+    .day-color.is-green,
+    .day-chip.is-green {
+      color: #0a3a18;
+      background: linear-gradient(180deg, #9be6a8 0%, #3daf5c 100%);
+      border: 1px solid #2a8a40;
+      box-shadow: 0 0.35vh 0.9vh rgba(20, 120, 50, 0.28);
+    }
+    .day-color.is-none { display: none; }
+    .day-chip.is-gold,
+    .day-chip.is-green {
+      font-size: 2.15vh;
+      padding: 0.25vh 0.7vw;
+      border-radius: 999px;
+    }
+
+    .countdown-block {
+      flex: 0 1 auto;
+      text-align: right;
+      min-width: 11vw;
+      padding: 0 0.4vw;
+    }
+    .countdown-label:empty { display: none; }
+    .countdown-label {
+      font-size: 1.5vh;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .countdown-class {
+      font-size: 2.05vh;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .countdown-time {
+      font-size: 6.4vh;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--gold-bright);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .countdown-block.is-next .countdown-time { font-size: 5.2vh; }
+    .countdown-block.is-idle { text-align: right; max-width: 24vw; }
+    .countdown-block.is-idle .countdown-time { display: none; }
+    .countdown-block.is-idle .countdown-class {
+      font-size: 2.15vh;
+      font-weight: 600;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    main {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: var(--gap);
+      display: grid;
+      grid-template-columns: 1.55fr 1.48fr 1.12fr;
+      grid-template-rows: minmax(0, 1.22fr) minmax(0, 1.22fr) minmax(0, 0.58fr);
+      grid-template-areas:
+        "schedule period  happen"
+        "schedule period  happen"
+        "weather  fact    mole";
+      gap: var(--gap);
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 0.4vh 1.1vh rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 160, 23, 0.22);
+      padding: 0.8vh 0.9vw 0.75vh;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.8vw;
+      margin-bottom: 0.45vh;
+      padding-bottom: 0.35vh;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .card h2 {
+      font-size: 2.35vh;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .day-chip {
+      flex: 0 0 auto;
+      font-size: 1.7vh;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: #f3f3f3;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+      padding: 0.2vh 0.7vw;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* —— Schedule —— */
+    .card-schedule { grid-area: schedule; padding: 0.65vh 0.65vw 0.5vh; }
+    .card-schedule h2 { color: var(--green-deep); font-size: 3.2vh; }
+
+    .sched-list {
+      list-style: none;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      gap: 0.2vh;
+    }
+
+    .sched-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.6vw;
+      padding: 0.35vh 0.55vw;
+      border-radius: 0.55vh;
+      font-size: 3.6vh;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .sched-list .name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sched-list .when {
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+      white-space: nowrap;
+      font-size: 3.25vh;
+    }
+
+    .sched-list li.is-now {
+      background: var(--now-bg);
+      box-shadow: inset 0.45vw 0 0 var(--gold);
+      color: var(--now-ink);
+    }
+
+    .sched-list li.is-lunch {
+      padding-left: 1.2vw;
+      font-size: 3.25vh;
+    }
+    .sched-list li.is-lunch .name { font-weight: 550; font-style: italic; }
+    .sched-list li.is-now .name { font-weight: 800; font-style: normal; }
+    .sched-list li.is-now .when { color: var(--now-ink); font-weight: 700; }
+
+    /* —— This Period —— */
+    .card-period { grid-area: period; padding: 0.65vh 0.85vw 0.55vh; }
+    .card-period h2 { color: var(--gold-deep); font-size: 3.2vh; }
+
+    .card-period .card-body {
+      justify-content: flex-start;
+      gap: 0.35vh;
+    }
+    .card-period .card-body.is-empty {
+      justify-content: center;
+    }
+
+    .period-kicker {
+      font-size: calc(2.8vh * var(--fit, 1));
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 0.05vh;
+    }
+
+    .period-title {
+      font-size: calc(4.35vh * var(--fit, 1));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.1vh;
+    }
+
+    .period-title .topic {
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .period-block { margin: 0.12vh 0 0; min-height: 0; flex: 0 0 auto; }
+    .period-block h3 {
+      font-size: calc(2.35vh * var(--fit, 1));
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.12vh;
+    }
+    .period-block p, .period-block li {
+      font-size: calc(3.5vh * var(--fit, 1));
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .period-block ul { list-style: none; }
+    .period-block li {
+      padding-left: 0.95vw;
+      position: relative;
+      margin-bottom: 0.08vh;
+      overflow: hidden;
+    }
+    .period-block li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 0.38vw;
+      height: 0.38vw;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .period-hw { overflow-wrap: anywhere; }
+    .agenda-soon {
+      font-size: calc(3.9vh * var(--fit, 1));
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* —— Upcoming Labs & Tests —— */
+    .card-happen { grid-area: happen; padding: 0.65vh 0.7vw 0.55vh; min-width: 0; }
+    .card-happen h2 { color: var(--green-deep); font-size: 2.7vh; letter-spacing: 0.02em; }
+    .card-happen .card-head,
+    .card-happen .card-body { min-width: 0; }
+    .up-list {
+      list-style: none;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      min-height: 0;
+      min-width: 0;
+      gap: calc(0.6vh * var(--fit, 1));
+    }
+    .up-list li { min-width: 0; }
+    .up-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.2vh 0.6vw;
+      margin-bottom: 0.15vh;
+    }
+    .up-when {
+      font-size: calc(2.5vh * var(--fit, 1));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--now-ink);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      border-radius: 0.55vh;
+      padding: 0.25vh 0.5vw;
+      line-height: 1.15;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .up-class {
+      font-size: calc(2.5vh * var(--fit, 1));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      line-height: 1.15;
+    }
+    .up-label {
+      font-size: calc(3.9vh * var(--fit, 1));
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      font-variant-numeric: lining-nums;
+    }
+    .school-line {
+      flex: 0 0 auto;
+      margin-top: 0.4vh;
+      padding-top: 0.45vh;
+      border-top: 2px solid rgba(212, 160, 23, 0.5);
+      min-width: 0;
+    }
+    .school-line h3 {
+      font-size: calc(2.0vh * var(--fit, 1));
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.15vh;
+    }
+    .school-line ul { list-style: none; }
+    .school-line li {
+      font-size: calc(2.6vh * var(--fit, 1));
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 0.1vh;
+      overflow-wrap: anywhere;
+    }
+    .school-line .sc-when {
+      font-weight: 800;
+      color: var(--green-deep);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-right: 0.35em;
+    }
+    .up-empty {
+      margin: auto 0;
+      font-size: 4vh;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    /* —— Weather —— */
+    .card-weather { grid-area: weather; }
+    .card-weather h2 { color: var(--green-deep); }
+    .weather-row {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+      min-height: 0;
+    }
+    .weather-icon {
+      flex: 0 0 auto;
+      width: 6.0vh;
+      height: 6.0vh;
+    }
+    .weather-icon svg { display: block; width: 100%; height: 100%; }
+    .temp {
+      font-size: 6.4vh;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--ink);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .temp sup {
+      font-size: 0.42em;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .weather-meta { min-width: 0; }
+    .condition {
+      font-size: calc(2.6vh * var(--fit, 1));
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .hl, .wx-line {
+      font-size: calc(2.05vh * var(--fit, 1));
+      color: var(--ink-soft);
+      font-weight: 500;
+      margin-top: 0.15vh;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    /* —— Fun fact —— */
+    .card-fact { grid-area: fact; padding: 0.55vh 0.85vw 0.5vh; }
+    .card-fact h2 { color: var(--gold-deep); }
+    .card-fact .card-head { margin-bottom: 0.25vh; padding-bottom: 0.2vh; }
+    .fact-text {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      font-size: 2.7vh;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      min-height: 0;
+    }
+
+    /* —— Mole Day tile —— */
+    .card-mole {
+      grid-area: mole;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 12% 88%, rgba(31, 138, 58, 0.12), transparent 58%),
+        radial-gradient(ellipse 70% 50% at 92% 8%, rgba(212, 160, 23, 0.16), transparent 52%),
+        radial-gradient(ellipse 50% 40% at 78% 92%, rgba(0, 0, 0, 0.06), transparent 55%),
+        linear-gradient(180deg, #f7f1e2 0%, #f6f1e8 48%, #efe3c8 100%);
+      border: 1px solid rgba(212, 160, 23, 0.40);
+      padding: 0.7vh 0.7vw 0.6vh;
+      align-items: stretch;
+    }
+
+    .mole-title-wrap {
+      flex: 0 0 auto;
+      text-align: center;
+      width: 100%;
+    }
+
+    .mole-title {
+      margin: 0 auto;
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 2.05vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.12;
+      padding: 0 0 0.45vh;
+      white-space: nowrap;
+      background-image: linear-gradient(
+        90deg,
+        #d4a017 0%,
+        #f0c44a 48%,
+        #1f8a3a 100%
+      );
+      background-size: 100% 0.45vh;
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .mole-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mole-cluster {
+      display: grid;
+      grid-template-columns: auto auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      justify-content: center;
+      column-gap: 1.4vw;
+      row-gap: 0;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .mole-count {
+      grid-column: 1;
+      grid-row: 1;
+      font-family: var(--font);
+      font-size: var(--count-size, 8vh);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(0, 0, 0, 0.10);
+      margin: 0;
+      text-align: center;
+    }
+
+    .mole-count.is-message {
+      font-size: 2.6vh;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      max-width: 16ch;
+    }
+
+    .mole-pic {
+      grid-column: 2;
+      grid-row: 1;
+      background: #fff;
+      border-radius: 0.9vh;
+      padding: 0.45vh 0.5vw 0.35vh;
+      box-shadow: 0 0.5vh 1.4vh rgba(29, 53, 87, 0.12);
+      border: 1px solid rgba(201, 146, 10, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mole-pic img {
+      display: block;
+      width: auto;
+      height: calc(var(--count-size, 8vh) * 0.88);
+      max-height: 12vh;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .avogadro {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: center;
+      margin: 0.35vh 0 0;
+      font-family: var(--font);
+      font-size: 2.15vh;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="rainbow" aria-hidden="true"></div>
+  <header>
+    <div class="brand">
+      <h1>Mr. Roy — Chemistry &amp; Physics</h1>
+      <p class="school">Oxford Hills Comprehensive High School · South Paris, ME</p>
+    </div>
+    <div class="day-color is-none" id="day-color"></div>
+    <div class="countdown-block" id="countdown-block">
+      <div class="countdown-label" id="countdown-label"></div>
+      <div class="countdown-class" id="countdown-class"></div>
+      <div class="countdown-time nums" id="countdown-time"></div>
+    </div>
+    <div class="clock-block">
+      <div id="clock" class="nums"></div>
+      <div id="date" class="nums"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card card-schedule" aria-labelledby="sched-title">
+      <div class="card-head">
+        <h2 id="sched-title">Today’s Bell Schedule</h2>
+        <span class="day-chip" id="sched-day"></span>
+      </div>
+      <div class="card-body">
+        <ol class="sched-list nums" id="sched-list"></ol>
+      </div>
+    </section>
+
+    <section class="card card-period" aria-labelledby="period-title">
+      <div class="card-head">
+        <h2 id="period-title">This Period</h2>
+      </div>
+      <div class="card-body" id="period-body">
+        <p class="period-kicker" id="period-kicker"></p>
+        <p class="period-title" id="period-heading" hidden></p>
+        <div class="period-block" id="period-target-block" hidden>
+          <h3 id="period-target-label">Learning Target</h3>
+          <p id="period-target"></p>
+        </div>
+        <div class="period-block" id="period-agenda-block" hidden>
+          <h3>Agenda</h3>
+          <ul id="period-agenda-list"></ul>
+        </div>
+        <div class="period-block" id="period-hw-block" hidden>
+          <h3>Hw</h3>
+          <p class="period-hw" id="period-hw"></p>
+        </div>
+        <p class="agenda-soon" id="period-soon" hidden>Agenda coming soon</p>
+      </div>
+    </section>
+
+    <section class="card card-mole" aria-labelledby="mole-title">
+      <div class="mole-title-wrap">
+        <p class="mole-title" id="mole-title">Days Until Mole Day!</p>
+      </div>
+      <div class="mole-main">
+        <div class="mole-cluster">
+          <div class="mole-count nums" id="mole-count"></div>
+          <div class="mole-pic">
+            <img src="data:image/gif;base64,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" width="119" height="220" alt="A cartoon mole in a rainbow lab coat holding a smoking test tube" />
+          </div>
+          <p class="avogadro nums">6.02 × 10<sup>23</sup></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-happen" aria-labelledby="happen-title">
+      <div class="card-head">
+        <h2 id="happen-title">Upcoming Labs &amp; Tests</h2>
+      </div>
+      <div class="card-body" id="up-body">
+        <ul class="up-list" id="up-list"></ul>
+        <div class="school-line" id="school-line" hidden>
+          <h3>At school · next 7 days</h3>
+          <ul id="school-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-weather" aria-labelledby="wx-title">
+      <div class="card-head">
+        <h2 id="wx-title">South Paris Weather</h2>
+      </div>
+      <div class="card-body" id="wx-body">
+        <div class="weather-row">
+          <div class="weather-icon" id="wx-icon" aria-hidden="true"></div>
+          <div class="temp nums" id="wx-temp">—</div>
+          <div class="weather-meta" id="wx-meta">
+            <div class="condition" id="wx-cond">Loading weather…</div>
+            <div class="hl nums" id="wx-hl"></div>
+            <div class="wx-line" id="wx-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-fact" aria-labelledby="fact-title">
+      <div class="card-head">
+        <h2 id="fact-title">Fun Science Fact</h2>
+      </div>
+      <div class="card-body">
+        <p class="fact-text" id="fact-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var TZ = "America/New_York";
+      var TARGET_Y = 2027, TARGET_M = 10, TARGET_D = 23;
+
+      var FACTS = [
+        "A mole of water is only about 18 milliliters — just a few sips.",
+        "Avogadro’s number, 6.02 × 10²³, is the number of particles in one mole of a substance.",
+        "Diamond and graphite are both pure carbon, packed in different crystal structures.",
+        "Absolute zero, 0 kelvin, is −459.67°F — the lowest temperature possible.",
+        "A photon of blue light carries more energy than a photon of red light.",
+        "The speed of light in a vacuum is exactly 299,792,458 meters per second.",
+        "Ice floats because water expands as it freezes, becoming less dense than liquid water.",
+        "A proton is about 1,836 times as massive as an electron.",
+        "Dry ice is solid carbon dioxide. At ordinary pressure it sublimes at −109.3°F.",
+        "The pH scale is logarithmic: a pH of 3 is ten times more acidic than a pH of 4.",
+        "Helium is the only element that will not freeze solid at standard atmospheric pressure.",
+        "There are 118 confirmed elements on the periodic table, from hydrogen to oganesson."
+      ];
+
+      /* Bell times from Luc's schedule sheets. */
+      var MON_FRI = [
+        { name: "Advisory", start: "07:35", end: "07:45" },
+        { name: "Period 1 / 5", start: "07:50", end: "09:07" },
+        { name: "Period 2 / 6", start: "09:17", end: "10:34" },
+        { name: "Period 3 / 7", start: "10:39", end: "12:30" },
+        { name: "A Lunch", start: "10:39", end: "11:09", lunch: true },
+        { name: "B Lunch", start: "12:00", end: "12:30", lunch: true },
+        { name: "Period 4 / 8", start: "12:35", end: "13:52" }
+      ];
+      var TUE_THU = [
+        { name: "Advisory", start: "07:35", end: "08:05" },
+        { name: "Period 1 / 5", start: "08:10", end: "09:22" },
+        { name: "Period 2 / 6", start: "09:32", end: "10:44" },
+        { name: "Period 3 / 7", start: "10:49", end: "12:35" },
+        { name: "A Lunch", start: "10:49", end: "11:19", lunch: true },
+        { name: "B Lunch", start: "12:05", end: "12:35", lunch: true },
+        { name: "Period 4 / 8", start: "12:40", end: "13:52" }
+      ];
+      var WEDNESDAY = [
+        { name: "Advisory", start: "07:35", end: "07:45" },
+        { name: "Period 1 / 5", start: "07:50", end: "08:52" },
+        { name: "Period 2 / 6", start: "09:02", end: "10:04" },
+        { name: "Period 3 / 7", start: "10:09", end: "11:45" },
+        { name: "A Lunch", start: "10:09", end: "10:39", lunch: true },
+        { name: "B Lunch", start: "11:15", end: "11:45", lunch: true },
+        { name: "Period 4 / 8", start: "11:50", end: "12:52" }
+      ];
+      var SCHEDULES = {
+        Monday: MON_FRI,
+        Tuesday: TUE_THU,
+        Wednesday: WEDNESDAY,
+        Thursday: TUE_THU,
+        Friday: MON_FRI
+      };
+
+      /* Green/Gold rotation. Wed Dec 2, 2026 is a Gold day. School days
+         alternate, skipping weekends and dates in NO_SCHOOL (snow days, etc.).
+         Set DAY_OVERRIDE to "Green" or "Gold" to force a day; leave null for automatic. */
+      var COLOR_ANCHOR = { year: 2026, month: 12, day: 2, color: "Gold" };
+      var DAY_OVERRIDE = null;
+      var NO_SCHOOL = [
+        // "2026-12-23",
+        // "2026-12-24"
+      ];
+
+      /* Preview a moment with ?at=2026-12-02T11:00:00 (America/New_York),
+         or set DEBUG_NOW to that same stamp. Leave null for the live clock. */
+      var DEBUG_NOW = null;
+
+      var GREEN_SLOTS = {
+        "Advisory":     { label: "Advisory",                 key: "advisory",      course: "Advisory",      kicker: "Advisory" },
+        "Period 1 / 5": { label: "Period 1 · DE Chem",       key: "de-chem-p1",    course: "DE Chem",       kicker: "UMA CHY 100 · Period 1" },
+        "Period 2 / 6": { label: "Period 2 · Study Hall",    key: "study-hall",    course: "Study Hall",    kicker: "Study Hall · Period 2" },
+        "Period 3 / 7": { label: "Period 3 · AP Chemistry",  key: "ap-chemistry",  course: "AP Chemistry",  kicker: "AP Chemistry · Period 3" },
+        "Period 4 / 8": { label: "Period 4 · AP Chemistry",  key: "ap-chemistry",  course: "AP Chemistry",  kicker: "AP Chemistry · Period 4" },
+        "A Lunch":      { label: "A Lunch",                  key: "a-lunch",       course: "A Lunch",       kicker: "A Lunch", lunch: true }
+      };
+      var GOLD_SLOTS = {
+        "Advisory":     { label: "Advisory",                   key: "advisory",        course: "Advisory",        kicker: "Advisory" },
+        "Period 1 / 5": { label: "Period 5 · DE Chem",         key: "de-chem-p5",      course: "DE Chem",         kicker: "UMA CHY 100 · Period 5" },
+        "Period 2 / 6": { label: "Period 6 · Planning",        key: "planning",        course: "Planning",        kicker: "Planning · Period 6" },
+        "Period 3 / 7": { label: "Period 7 · AP Physics 1",    key: "ap-physics-1",    course: "AP Physics 1",    kicker: "AP Physics 1 · Period 7" },
+        "Period 4 / 8": { label: "Period 8 · AP Physics 1",    key: "ap-physics-1",    course: "AP Physics 1",    kicker: "AP Physics 1 · Period 8" },
+        "A Lunch":      { label: "A Lunch",                    key: "a-lunch",         course: "A Lunch",         kicker: "A Lunch", lunch: true }
+      };
+
+      /* Live content from data.json (agendas + upcoming labs/tests).
+         Class keys: de-chem-p1, ap-chemistry, de-chem-p5, ap-physics-1. */
+      var DATA_URL = "data.json";
+      var DATA_KEY = "tv.data.v1";
+      var DATA = { updated: null, agendas: {}, upcoming: {}, noSchool: [], dayColors: {}, dayOverride: null };
+
+      var CLASS_LABEL = {
+        "de-chem-p1": "DE Chem P1",
+        "ap-chemistry": "AP Chemistry",
+        "de-chem-p5": "DE Chem P5",
+        "ap-physics-1": "AP Physics 1"
+      };
+      /* Classes taught on each day color, in bell order. */
+      var DAY_CLASSES = {
+        Green: ["de-chem-p1", "ap-chemistry"],
+        Gold: ["de-chem-p5", "ap-physics-1"]
+      };
+
+      function normalizeData(d) {
+        d = (d && typeof d === "object") ? d : {};
+        return {
+          updated: d.updated || null,
+          agendas: (d.agendas && typeof d.agendas === "object") ? d.agendas : {},
+          upcoming: (d.upcoming && typeof d.upcoming === "object") ? d.upcoming : {},
+          noSchool: Array.isArray(d.noSchool) ? d.noSchool : [],
+          dayColors: (d.dayColors && typeof d.dayColors === "object") ? d.dayColors : {},
+          dayOverride: (d.dayOverride === "Green" || d.dayOverride === "Gold") ? d.dayOverride : null
+        };
+      }
+
+      function allNoSchool() { return NO_SCHOOL.concat(DATA.noSchool || []); }
+      function effectiveOverride() { return DAY_OVERRIDE || DATA.dayOverride || null; }
+
+      function etParts(date, opts) {
+        return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: TZ }, opts)).formatToParts(date);
+      }
+
+      function partMap(parts) {
+        var map = {};
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type !== "literal") map[parts[i].type] = parts[i].value;
+        }
+        return map;
+      }
+
+      function etNow(date) {
+        var m = partMap(etParts(date, {
+          year: "numeric", month: "numeric", day: "numeric",
+          weekday: "long", hour: "numeric", minute: "numeric",
+          second: "numeric", hourCycle: "h23"
+        }));
+        return {
+          year: Number(m.year),
+          month: Number(m.month),
+          day: Number(m.day),
+          weekday: m.weekday,
+          hour: Number(m.hour),
+          minute: Number(m.minute),
+          second: Number(m.second)
+        };
+      }
+
+      function minutesNow(n) { return n.hour * 60 + n.minute; }
+
+      function parseHM(hm) {
+        var p = hm.split(":");
+        return Number(p[0]) * 60 + Number(p[1]);
+      }
+
+      function formatWhen(hm) {
+        var p = hm.split(":");
+        var h = Number(p[0]), m = Number(p[1]);
+        var h12 = h % 12;
+        if (h12 === 0) h12 = 12;
+        return m === 0 ? String(h12) : (h12 + ":" + (m < 10 ? "0" : "") + m);
+      }
+
+      function daySchedule(weekday) {
+        return SCHEDULES[weekday] || MON_FRI;
+      }
+
+      function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+      function ymdKey(y, m, d) {
+        return y + "-" + pad2(m) + "-" + pad2(d);
+      }
+
+      function isWeekendDate(y, m, d) {
+        var wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        return wd === 0 || wd === 6;
+      }
+
+      function isSchoolDay(y, m, d) {
+        if (isWeekendDate(y, m, d)) return false;
+        var k = ymdKey(y, m, d);
+        if (allNoSchool().indexOf(k) !== -1) return false;
+        if (DATA.dayColors && DATA.dayColors[k]) return true;
+        if (calInRange(k)) return !!calColor(k);
+        return true;
+      }
+
+      /* School calendar (calendar.json): the real Green/Gold map. The weekday
+         rule below is only a fallback for dates the calendar does not cover. */
+      var CAL = null;
+      var CAL_KEY = "tv.cal.v1";
+      function calInRange(k) { return !!(CAL && CAL.rangeStart && k >= CAL.rangeStart && k <= CAL.rangeEnd); }
+      function calColor(k) {
+        var c = (DATA.dayColors && DATA.dayColors[k]) || (CAL && CAL.dayColors && CAL.dayColors[k]) || null;
+        return (c === "Green" || c === "Gold") ? c : null;
+      }
+
+      function fallbackColor(n) {
+        /* Mon/Thu Green, Tue/Fri Gold, Wednesdays alternate weekly from the anchor. */
+        var wd = new Date(Date.UTC(n.year, n.month - 1, n.day)).getUTCDay();
+        if (wd === 1 || wd === 4) return "Green";
+        if (wd === 2 || wd === 5) return "Gold";
+        var t0 = Date.UTC(COLOR_ANCHOR.year, COLOR_ANCHOR.month - 1, COLOR_ANCHOR.day);
+        var t1 = Date.UTC(n.year, n.month - 1, n.day);
+        var w = Math.abs(Math.round((t1 - t0) / (7 * 86400000)));
+        var same = (w % 2 === 0);
+        if (COLOR_ANCHOR.color === "Gold") return same ? "Gold" : "Green";
+        return same ? "Green" : "Gold";
+      }
+
+      function dayColor(n, ahead) {
+        if (!isSchoolDay(n.year, n.month, n.day)) return null;
+        var ov = effectiveOverride();
+        if (!ahead && (ov === "Green" || ov === "Gold")) return ov;
+        var c = calColor(ymdKey(n.year, n.month, n.day));
+        return c || fallbackColor(n);
+      }
+
+      function findBase(rows, name) {
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].name === name) return rows[i];
+        }
+        return null;
+      }
+
+      function buildDayRows(weekday, color) {
+        var base = daySchedule(weekday);
+        if (!color) {
+          return base.map(function (r) {
+            return {
+              name: r.name,
+              start: r.start,
+              end: r.end,
+              lunch: !!r.lunch,
+              key: r.lunch ? "a-lunch" : "",
+              course: r.name,
+              kicker: r.name
+            };
+          });
+        }
+        var slots = color === "Gold" ? GOLD_SLOTS : GREEN_SLOTS;
+        var aLunch = findBase(base, "A Lunch");
+        var out = [];
+        for (var i = 0; i < base.length; i++) {
+          var r = base[i];
+          if (r.name === "B Lunch") continue;
+          var meta = slots[r.name] || { label: r.name, key: "", course: r.name, kicker: r.name, lunch: !!r.lunch };
+          var start = r.start;
+          var end = r.end;
+          if (r.name === "Period 3 / 7" && aLunch) {
+            start = aLunch.end;
+            end = r.end;
+          }
+          out.push({
+            name: meta.label,
+            start: start,
+            end: end,
+            lunch: !!meta.lunch,
+            key: meta.key,
+            course: meta.course,
+            kicker: meta.kicker
+          });
+        }
+        out.sort(function (a, b) { return parseHM(a.start) - parseHM(b.start); });
+        return out;
+      }
+
+      function buildSchedule(weekday, color) {
+        var list = document.getElementById("sched-list");
+        var chip = document.getElementById("sched-day");
+        var rows = buildDayRows(weekday, color);
+        if (chip) {
+          if (color) {
+            chip.textContent = color + " Day";
+            chip.className = "day-chip " + (color === "Gold" ? "is-gold" : "is-green");
+          } else {
+            chip.textContent = weekday;
+            chip.className = "day-chip";
+          }
+        }
+        list.innerHTML = "";
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var li = document.createElement("li");
+          li.setAttribute("data-start", r.start);
+          li.setAttribute("data-end", r.end);
+          li.setAttribute("data-key", r.key || "");
+          li.setAttribute("data-course", r.course || r.name);
+          li.setAttribute("data-kicker", r.kicker || r.name);
+          if (r.lunch) li.className = "is-lunch";
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = r.name;
+          var when = document.createElement("span");
+          when.className = "when";
+          when.textContent = formatWhen(r.start) + " – " + formatWhen(r.end);
+          li.appendChild(name);
+          li.appendChild(when);
+          list.appendChild(li);
+        }
+        return rows;
+      }
+
+      function renderClock(n, date) {
+        var clock = document.getElementById("clock");
+        var dateEl = document.getElementById("date");
+        var hour12 = n.hour % 12;
+        if (hour12 === 0) hour12 = 12;
+        var ampm = n.hour < 12 ? "AM" : "PM";
+        var min = n.minute < 10 ? "0" + n.minute : String(n.minute);
+        clock.textContent = hour12 + ":" + min + " " + ampm;
+        dateEl.textContent = new Intl.DateTimeFormat("en-US", {
+          timeZone: TZ,
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }).format(date);
+      }
+
+      function renderDayColor(color) {
+        var el = document.getElementById("day-color");
+        if (!el) return;
+        if (!color) {
+          el.textContent = "";
+          el.className = "day-color is-none";
+          return;
+        }
+        el.textContent = color + " Day";
+        el.className = "day-color " + (color === "Gold" ? "is-gold" : "is-green");
+      }
+
+      function secondsNow(n) { return n.hour * 3600 + n.minute * 60 + n.second; }
+
+      function parseHMSeconds(hm) { return parseHM(hm) * 60; }
+
+      function formatMMSS(total) {
+        if (total < 0) total = 0;
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        return pad2(m) + ":" + pad2(s);
+      }
+
+      function formatMSS(total) {
+        if (total < 0) total = 0;
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        return m + ":" + pad2(s);
+      }
+
+      function activeItems(mins) {
+        var items = document.querySelectorAll("#sched-list li");
+        var found = [];
+        for (var i = 0; i < items.length; i++) {
+          var start = parseHM(items[i].getAttribute("data-start"));
+          var end = parseHM(items[i].getAttribute("data-end"));
+          items[i].classList.remove("is-now");
+          if (mins >= start && mins < end) {
+            items[i].classList.add("is-now");
+            found.push(items[i]);
+          }
+        }
+        return found;
+      }
+
+      function nextPeriod(mins) {
+        var items = document.querySelectorAll("#sched-list li");
+        var best = null, bestStart = Infinity;
+        for (var i = 0; i < items.length; i++) {
+          var start = parseHM(items[i].getAttribute("data-start"));
+          if (mins < start && start < bestStart) {
+            bestStart = start;
+            best = items[i];
+          }
+        }
+        return best;
+      }
+
+      function firstAndLast(rows) {
+        var first = rows && rows.length ? rows[0].start : "07:35";
+        var last = rows && rows.length ? rows[0].end : "13:52";
+        if (rows) {
+          for (var i = 0; i < rows.length; i++) {
+            if (parseHM(rows[i].end) > parseHM(last)) last = rows[i].end;
+            if (parseHM(rows[i].start) < parseHM(first)) first = rows[i].start;
+          }
+        }
+        return { first: first, last: last };
+      }
+
+      function setCountdown(mode, label, course, timeText) {
+        var block = document.getElementById("countdown-block");
+        var lab = document.getElementById("countdown-label");
+        var cls = document.getElementById("countdown-class");
+        var time = document.getElementById("countdown-time");
+        block.className = "countdown-block" + (mode ? " " + mode : "");
+        lab.textContent = label || "";
+        cls.textContent = course || "";
+        time.textContent = timeText || "";
+      }
+
+      function renderCountdown(n, mins, noSchool, rows) {
+        var bounds = firstAndLast(rows);
+        var nowSec = secondsNow(n);
+        if (noSchool) {
+          var weekend = (n.weekday === "Saturday" || n.weekday === "Sunday");
+          setCountdown("is-idle", weekend ? "Weekend" : "No school",
+            weekend ? "No classes today. Enjoy the break." : "No school today. See you next school day.",
+            "");
+          return;
+        }
+        var nowItems = activeItems(mins);
+        if (nowItems.length) {
+          var focus = nowItems[0];
+          for (var i = 0; i < nowItems.length; i++) {
+            if (nowItems[i].classList.contains("is-lunch")) focus = nowItems[i];
+          }
+          var remaining = parseHMSeconds(focus.getAttribute("data-end")) - nowSec;
+          var isLunch = focus.classList.contains("is-lunch");
+          var course = focus.getAttribute("data-course") || focus.querySelector(".name").textContent;
+          setCountdown("",
+            isLunch ? "Time left in lunch" : "Time left in class",
+            course,
+            formatMMSS(remaining));
+          return;
+        }
+        var next = nextPeriod(mins);
+        if (next) {
+          var until = parseHMSeconds(next.getAttribute("data-start")) - nowSec;
+          var nextName = next.getAttribute("data-course") || next.querySelector(".name").textContent;
+          setCountdown("is-next", "", "Next: " + nextName + " in", formatMSS(until));
+          return;
+        }
+        if (mins < parseHM(bounds.first)) {
+          setCountdown("is-idle", "Before school", "Advisory begins at " + formatWhen(bounds.first) + ".", "");
+        } else {
+          setCountdown("is-idle", "After school", "The school day ended at " + formatWhen(bounds.last) + ". Have a good afternoon.", "");
+        }
+      }
+
+      function hide(el, on) {
+        if (!el) return;
+        if (on) el.setAttribute("hidden", "");
+        else el.removeAttribute("hidden");
+      }
+
+      function fillAgenda(kickerText, headingText, agenda, emptyMessage) {
+        var kicker = document.getElementById("period-kicker");
+        var heading = document.getElementById("period-heading");
+        var targetBlock = document.getElementById("period-target-block");
+        var targetLabel = document.getElementById("period-target-label");
+        var target = document.getElementById("period-target");
+        var agendaBlock = document.getElementById("period-agenda-block");
+        var agendaList = document.getElementById("period-agenda-list");
+        var hwBlock = document.getElementById("period-hw-block");
+        var hw = document.getElementById("period-hw");
+        var soon = document.getElementById("period-soon");
+        var body = document.getElementById("period-body");
+
+        kicker.textContent = kickerText || "";
+        if (agenda && agenda.title) {
+          heading.textContent = agenda.title;
+          hide(heading, false);
+        } else if (headingText) {
+          heading.textContent = headingText;
+          hide(heading, false);
+        } else {
+          heading.textContent = "";
+          hide(heading, true);
+        }
+
+        if (!agenda) {
+          hide(targetBlock, true);
+          hide(agendaBlock, true);
+          hide(hwBlock, true);
+          soon.textContent = emptyMessage || "Agenda coming soon";
+          hide(soon, false);
+          body.classList.add("is-empty");
+          return;
+        }
+
+        body.classList.remove("is-empty");
+        hide(soon, true);
+
+        var targetText = agenda.target || "";
+        if (targetText) {
+          targetLabel.textContent = agenda.targetLabel || "Learning Target";
+          target.textContent = targetText;
+          hide(targetBlock, false);
+        } else {
+          hide(targetBlock, true);
+        }
+
+        var lines = agenda.agenda || [];
+        agendaList.innerHTML = "";
+        if (lines.length) {
+          for (var i = 0; i < lines.length; i++) {
+            var li = document.createElement("li");
+            var line = String(lines[i]).replace(/^\s*[-•]\s*/, "");
+            li.textContent = line;
+            agendaList.appendChild(li);
+          }
+          hide(agendaBlock, false);
+        } else {
+          hide(agendaBlock, true);
+        }
+
+        if (agenda.hw) {
+          hw.textContent = agenda.hw;
+          hide(hwBlock, false);
+        } else {
+          hide(hwBlock, true);
+        }
+      }
+
+      function isClassKey(k) { return !!CLASS_LABEL[k]; }
+
+      function agendaFor(key, todayKey) {
+        var a = key ? DATA.agendas[key] : null;
+        return (a && typeof a === "object" && a.date === todayKey) ? a : null;
+      }
+
+      function nextClassItem(mins) {
+        var items = document.querySelectorAll("#sched-list li");
+        for (var i = 0; i < items.length; i++) {
+          if (!isClassKey(items[i].getAttribute("data-key"))) continue;
+          if (parseHM(items[i].getAttribute("data-start")) > mins) return items[i];
+        }
+        return null;
+      }
+
+      /* Shrink a panel's text (via --fit) until `over()` says it fits. */
+      function fitScale(host, over) {
+        var s = 1;
+        host.style.setProperty("--fit", "1");
+        while (s > 0.45 && over()) {
+          s -= 0.04;
+          host.style.setProperty("--fit", s.toFixed(2));
+        }
+      }
+
+      var lastPeriodSig = null;
+      function showPeriod(desc) {
+        var sig = JSON.stringify(desc);
+        if (sig === lastPeriodSig) return;
+        lastPeriodSig = sig;
+        fillAgenda(desc.kicker, desc.heading, desc.agenda, desc.empty);
+        var body = document.getElementById("period-body");
+        fitScale(body, function () { return body.scrollHeight > body.clientHeight + 1; });
+      }
+
+      function classDesc(li, todayKey, prefix) {
+        var key = li.getAttribute("data-key");
+        var kick = li.getAttribute("data-kicker") || li.querySelector(".name").textContent;
+        var a = agendaFor(key, todayKey);
+        return { kicker: prefix + kick, heading: "", agenda: a, empty: "Agenda coming soon" };
+      }
+
+      function renderPeriod(n, mins, noSchool, rows) {
+        var todayKey = ymdKey(n.year, n.month, n.day);
+        var nowItems = activeItems(noSchool ? -1 : mins);
+        var bounds = firstAndLast(rows);
+
+        if (noSchool) {
+          var weekend = (n.weekday === "Saturday" || n.weekday === "Sunday");
+          showPeriod({
+            kicker: weekend ? "Weekend" : "No school",
+            heading: "No classes today",
+            agenda: null,
+            empty: weekend
+              ? "Class agendas will appear on the next school day."
+              : "No school today. Class agendas will appear on the next school day."
+          });
+          return;
+        }
+
+        if (nowItems.length) {
+          var lunchLi = null, blockLi = null;
+          for (var i = 0; i < nowItems.length; i++) {
+            if (nowItems[i].classList.contains("is-lunch")) lunchLi = nowItems[i];
+            else blockLi = nowItems[i];
+          }
+          var focus = lunchLi || blockLi;
+          if (isClassKey(focus.getAttribute("data-key"))) {
+            showPeriod(classDesc(focus, todayKey, ""));
+            return;
+          }
+          /* Advisory, study hall, planning, lunch: show the next class. */
+          var upcoming = nextClassItem(mins);
+          if (upcoming) {
+            showPeriod(classDesc(upcoming, todayKey, "Up next · "));
+            return;
+          }
+          showPeriod({ kicker: focus.getAttribute("data-kicker") || "", heading: "No more classes today", agenda: null, empty: "See you tomorrow." });
+          return;
+        }
+
+        var nxt = nextClassItem(mins);
+        if (nxt) {
+          showPeriod(classDesc(nxt, todayKey, "Up next · "));
+        } else {
+          showPeriod({
+            kicker: "After school",
+            heading: "No class in session",
+            agenda: null,
+            empty: "The school day ended at " + formatWhen(bounds.last) + ". See you tomorrow."
+          });
+        }
+      }
+
+      /* ---- Upcoming Labs & Tests ---- */
+      function nextSchoolColor(n) {
+        var t0 = Date.UTC(n.year, n.month - 1, n.day);
+        for (var i = 1; i <= 21; i++) {
+          var d = new Date(t0 + i * 86400000);
+          var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+          if (isSchoolDay(y, m, dd)) return dayColor({ year: y, month: m, day: dd }, true);
+        }
+        return null;
+      }
+
+      /* Hide items whose "M/D" date in `when` is already behind us. */
+      function itemPast(when, n) {
+        var m = String(when || "").match(/(\d{1,2})\/(\d{1,2})/);
+        if (!m) return false;
+        var im = Number(m[1]), id = Number(m[2]);
+        if (im <= 2 && n.month >= 9) return false;
+        if (im >= 9 && n.month <= 2) return true;
+        return (im * 100 + id) < (n.month * 100 + n.day);
+      }
+
+      var lastUpSig = null;
+      function renderUpcoming(n, color) {
+        var useColor = color || nextSchoolColor(n);
+        var keys = useColor ? DAY_CLASSES[useColor] : [];
+        var items = [];
+        for (var k = 0; k < keys.length; k++) {
+          var u = DATA.upcoming[keys[k]];
+          var list = (u && Array.isArray(u.items)) ? u.items : [];
+          for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            if (!it || !it.label || itemPast(it.when, n)) continue;
+            items.push({ cls: CLASS_LABEL[keys[k]], when: String(it.when || ""), label: String(it.label) });
+          }
+        }
+        items = items.slice(0, 5);
+        var sig = JSON.stringify(items);
+        if (sig === lastUpSig) return;
+        lastUpSig = sig;
+        var ul = document.getElementById("up-list");
+        ul.innerHTML = "";
+        if (!items.length) {
+          var empty = document.createElement("li");
+          empty.className = "up-empty";
+          empty.textContent = "New unit coming soon";
+          ul.appendChild(empty);
+        } else {
+          for (var j = 0; j < items.length; j++) {
+            var li = document.createElement("li");
+            var meta = document.createElement("div");
+            meta.className = "up-meta";
+            if (items[j].when) {
+              var w = document.createElement("span");
+              w.className = "up-when";
+              w.textContent = items[j].when;
+              meta.appendChild(w);
+            }
+            var c = document.createElement("span");
+            c.className = "up-class";
+            c.textContent = items[j].cls;
+            meta.appendChild(c);
+            var lab = document.createElement("div");
+            lab.className = "up-label";
+            lab.textContent = items[j].label;
+            li.appendChild(meta);
+            li.appendChild(lab);
+            ul.appendChild(li);
+          }
+        }
+        fitUpBody();
+      }
+
+      function fitUpBody() {
+        var body = document.getElementById("up-body");
+        var ul = document.getElementById("up-list");
+        fitScale(body, function () { return body.scrollHeight > body.clientHeight + 1 || ul.scrollHeight > ul.clientHeight + 1; });
+      }
+
+      /* ---- School events + early releases, next 7 days ---- */
+      var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var lastSchoolSig = null;
+      function renderSchoolLine(n) {
+        var box = document.getElementById("school-line");
+        var ul = document.getElementById("school-list");
+        var groups = [];
+        if (CAL || (DATA.noSchool && DATA.noSchool.length)) {
+          var t0 = Date.UTC(n.year, n.month - 1, n.day);
+          for (var i = 0; i <= 7; i++) {
+            var d = new Date(t0 + i * 86400000);
+            var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+            var k = ymdKey(y, m, dd);
+            var names = [];
+            var snow = (DATA.noSchool || []).indexOf(k) !== -1;
+            if (CAL && CAL.noSchoolNames && CAL.noSchoolNames[k]) names.push(CAL.noSchoolNames[k]);
+            else if (snow) names.push("No school");
+            if (!snow && CAL && CAL.earlyRelease && CAL.earlyRelease.indexOf(k) !== -1) names.push("Early Release");
+            if (CAL && CAL.events) {
+              for (var e = 0; e < CAL.events.length; e++) {
+                var ev = CAL.events[e];
+                if (ev.date === k && !/snow\s*(date|day)/i.test(ev.name)) names.push(ev.name);
+              }
+            }
+            if (names.length) {
+              var label = i === 0 ? "Today" : (i === 1 ? "Tomorrow" : DOW[d.getUTCDay()] + " " + m + "/" + dd);
+              var txt = names.join(" · ");
+              var last = groups.length ? groups[groups.length - 1] : null;
+              if (last && last.text === txt && last.lastI === i - 1) {
+                last.lastI = i;
+                last.when = last.first + " – " + label;
+              } else {
+                groups.push({ when: label, first: label, lastI: i, text: txt });
+              }
+            }
+          }
+        }
+        groups = groups.slice(0, 4);
+        var sig = JSON.stringify(groups.map(function (x) { return [x.when, x.text]; }));
+        if (sig === lastSchoolSig) return;
+        lastSchoolSig = sig;
+        ul.innerHTML = "";
+        for (var g = 0; g < groups.length; g++) {
+          var li = document.createElement("li");
+          var w = document.createElement("span");
+          w.className = "sc-when";
+          w.textContent = groups[g].when;
+          li.appendChild(w);
+          li.appendChild(document.createTextNode(groups[g].text));
+          ul.appendChild(li);
+        }
+        if (groups.length) box.removeAttribute("hidden"); else box.setAttribute("hidden", "");
+        fitUpBody();
+      }
+
+      function loadCachedCal() {
+        try {
+          var s = window.localStorage.getItem(CAL_KEY);
+          if (s) { var c = JSON.parse(s); if (c && c.dayColors) CAL = c; }
+        } catch (e) {}
+      }
+      function fetchCalendar() {
+        fetch("calendar.json?_=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (c) {
+            if (!c || typeof c !== "object" || !c.dayColors) throw new Error("bad calendar");
+            CAL = c;
+            try { window.localStorage.setItem(CAL_KEY, JSON.stringify(c)); } catch (e) {}
+            lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null;
+            tick();
+          })
+          .catch(function () { /* keep the last good calendar */ });
+      }
+
+      /* ---- Data (agendas + upcoming) ---- */
+      function loadCachedData() {
+        try {
+          var s = window.localStorage.getItem(DATA_KEY);
+          if (s) DATA = normalizeData(JSON.parse(s));
+        } catch (e) {}
+      }
+      function fetchData() {
+        fetch(DATA_URL + "?_=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            DATA = normalizeData(d);
+            try { window.localStorage.setItem(DATA_KEY, JSON.stringify(DATA)); } catch (e) {}
+            lastPeriodSig = null;
+            lastUpSig = null;
+            tick();
+          })
+          .catch(function () { /* keep the last good data */ });
+      }
+
+      /* ---- Weather: National Weather Service (no key) ---- */
+      var WX_LAT = 44.2234, WX_LON = -70.5145;
+      var WX_KEY = "tv.wx.v1";
+      var WX = null;
+      var wxFailed = false;
+
+      function nwsGet(url) {
+        var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+        return fetch(url, { signal: ctl ? ctl.signal : undefined, headers: { Accept: "application/geo+json" } })
+          .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      }
+
+      function toF(q) {
+        if (!q || q.value === null || q.value === undefined) return null;
+        var v = Number(q.value);
+        if (isNaN(v)) return null;
+        return (String(q.unitCode || "").indexOf("degC") !== -1) ? Math.round(v * 9 / 5 + 32) : Math.round(v);
+      }
+
+      function latestObservation(stationIds, idx) {
+        if (idx >= stationIds.length) return Promise.resolve(null);
+        return nwsGet("https://api.weather.gov/stations/" + stationIds[idx] + "/observations/latest")
+          .then(function (o) {
+            var p = o && o.properties;
+            var f = p ? toF(p.temperature) : null;
+            var fresh = p && p.timestamp && (Date.now() - Date.parse(p.timestamp) < 3 * 3600 * 1000);
+            if (f !== null && fresh) return f;
+            return latestObservation(stationIds, idx + 1);
+          })
+          .catch(function () { return latestObservation(stationIds, idx + 1); });
+      }
+
+      function fetchWeather() {
+        nwsGet("https://api.weather.gov/points/" + WX_LAT + "," + WX_LON)
+          .then(function (pt) {
+            var props = pt.properties;
+            return Promise.all([
+              nwsGet(props.forecast),
+              nwsGet(props.observationStations).then(function (st) {
+                var ids = (st.features || []).slice(0, 4).map(function (f) { return f.properties.stationIdentifier; });
+                return latestObservation(ids, 0);
+              }).catch(function () { return null; })
+            ]);
+          })
+          .then(function (res) {
+            var periods = res[0].properties.periods || [];
+            if (!periods.length) throw new Error("no periods");
+            var first = periods[0], second = periods[1] || null;
+            var hi, lo, hiName = "";
+            if (first.isDaytime) {
+              hi = first.temperature;
+              var nightP = null;
+              for (var i = 1; i < periods.length; i++) { if (!periods[i].isDaytime) { nightP = periods[i]; break; } }
+              lo = nightP ? nightP.temperature : null;
+            } else {
+              lo = first.temperature;
+              var dayP = null;
+              for (var j = 1; j < periods.length; j++) { if (periods[j].isDaytime) { dayP = periods[j]; break; } }
+              hi = dayP ? dayP.temperature : null;
+              hiName = dayP ? String(dayP.name).split(" ")[0] : "";
+            }
+            var hl;
+            if (first.isDaytime) {
+              hl = (hi !== null ? "High " + hi + "°" : "") + (lo !== null ? (hi !== null ? " · " : "") + "Low " + lo + "°" : "");
+            } else {
+              hl = (lo !== null ? "Low " + lo + "°" : "") + (hi !== null ? (lo !== null ? " · " : "") + (hiName ? hiName + " high " : "High ") + hi + "°" : "");
+            }
+            wxFailed = false;
+            WX = {
+              fetched: Date.now(),
+              temp: (res[1] !== null) ? res[1] : first.temperature,
+              tempFromObs: res[1] !== null,
+              cond: first.shortForecast || "",
+              isDay: !!first.isDaytime,
+              hl: hl,
+              line: second ? (second.name + ": " + second.shortForecast) : ""
+            };
+            try { window.localStorage.setItem(WX_KEY, JSON.stringify(WX)); } catch (e) {}
+            renderWeather();
+          })
+          .catch(function () {
+            wxFailed = true;
+            if (!WX) { renderWeather(true); setTimeout(fetchWeather, 2 * 60 * 1000); }
+          });
+      }
+
+      function loadCachedWeather() {
+        try {
+          var s = window.localStorage.getItem(WX_KEY);
+          if (s) WX = JSON.parse(s);
+        } catch (e) { WX = null; }
+      }
+
+      function wxIconKind(short, isDay) {
+        var s = String(short || "").toLowerCase();
+        if (s.indexOf("thunder") !== -1) return "thunder";
+        if (/snow|flurr|sleet|wintry|blizzard|ice|freezing/.test(s)) return "snow";
+        if (/rain|shower|drizzle/.test(s)) return "rain";
+        if (/fog|haze|mist|smoke/.test(s)) return "fog";
+        if (/partly|mostly sunny|mostly clear|few clouds|a few clouds/.test(s)) return isDay ? "partly" : "partly-night";
+        if (/cloud|overcast/.test(s)) return "cloud";
+        if (/sunny|clear|fair/.test(s)) return isDay ? "sun" : "moon";
+        return "cloud";
+      }
+
+      var CLOUD = '<ellipse cx="38" cy="40" rx="16" ry="11" fill="#8f9aa6"/><ellipse cx="26" cy="42" rx="12" ry="9" fill="#a9b3bd"/><ellipse cx="46" cy="43" rx="9" ry="8" fill="#7d8894"/>';
+      var SUN = '<circle cx="32" cy="32" r="12" fill="#f0b429"/><g stroke="#f0b429" stroke-width="3" stroke-linecap="round"><line x1="32" y1="9" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="55"/><line x1="9" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="55" y2="32"/><line x1="16" y1="16" x2="19.5" y2="19.5"/><line x1="44.5" y1="44.5" x2="48" y2="48"/><line x1="48" y1="16" x2="44.5" y2="19.5"/><line x1="19.5" y1="44.5" x2="16" y2="48"/></g>';
+      var MOON = '<path d="M40 12a20 20 0 1 0 12 36A17 17 0 0 1 40 12z" fill="#e8c34a"/>';
+      function wxIconSvg(kind) {
+        var body;
+        switch (kind) {
+          case "sun": body = SUN; break;
+          case "moon": body = MOON; break;
+          case "partly": body = '<g transform="translate(-6 -8) scale(0.8)">' + SUN + '</g>' + CLOUD; break;
+          case "partly-night": body = '<g transform="translate(-6 -8) scale(0.8)">' + MOON + '</g>' + CLOUD; break;
+          case "rain": body = CLOUD + '<g stroke="#5f84a8" stroke-width="3" stroke-linecap="round"><line x1="24" y1="50" x2="21" y2="58"/><line x1="35" y1="50" x2="32" y2="58"/><line x1="46" y1="50" x2="43" y2="58"/></g>'; break;
+          case "snow": body = CLOUD + '<g fill="#ffffff" stroke="#9aa6b2" stroke-width="1"><circle cx="24" cy="54" r="2.6"/><circle cx="35" cy="57" r="2.6"/><circle cx="46" cy="54" r="2.6"/></g>'; break;
+          case "thunder": body = CLOUD + '<path d="M36 46l-8 12h7l-3 8 11-14h-7z" fill="#f0b429"/>'; break;
+          case "fog": body = '<g stroke="#8f9aa6" stroke-width="4" stroke-linecap="round"><line x1="12" y1="24" x2="52" y2="24"/><line x1="8" y1="34" x2="48" y2="34"/><line x1="14" y1="44" x2="56" y2="44"/></g>'; break;
+          default: body = CLOUD;
+        }
+        return '<svg viewBox="0 0 64 64" aria-hidden="true">' + body + '</svg>';
+      }
+
+      var lastWxSig = null;
+      function renderWeather(failed) {
+        var tempEl = document.getElementById("wx-temp");
+        var condEl = document.getElementById("wx-cond");
+        var hlEl = document.getElementById("wx-hl");
+        var lineEl = document.getElementById("wx-line");
+        var iconEl = document.getElementById("wx-icon");
+        var sig;
+        if (!WX) {
+          if (wxFailed) failed = true;
+          sig = "none:" + (failed ? 1 : 0);
+          if (sig === lastWxSig) return;
+          lastWxSig = sig;
+          tempEl.innerHTML = "—";
+          condEl.textContent = failed ? "Weather unavailable" : "Loading weather…";
+          hlEl.textContent = "";
+          lineEl.textContent = "";
+          iconEl.innerHTML = wxIconSvg("cloud");
+        } else {
+          sig = JSON.stringify(WX);
+          if (sig === lastWxSig) return;
+          lastWxSig = sig;
+          tempEl.innerHTML = (WX.temp === null || WX.temp === undefined ? "—" : WX.temp + "<sup>°</sup>");
+          condEl.textContent = WX.cond || "";
+          hlEl.textContent = WX.hl || "";
+          lineEl.textContent = WX.line || "";
+          iconEl.innerHTML = wxIconSvg(wxIconKind(WX.cond, WX.isDay));
+        }
+        var meta = document.getElementById("wx-meta");
+        var body = document.getElementById("wx-body");
+        fitScale(meta, function () { return meta.getBoundingClientRect().height > body.clientHeight - 2; });
+      }
+
+      function etYmd(date) {
+        var m = partMap(etParts(date, { year: "numeric", month: "numeric", day: "numeric" }));
+        return { year: Number(m.year), month: Number(m.month), day: Number(m.day) };
+      }
+
+      function daysUntil(date) {
+        var today = etYmd(date);
+        var t0 = Date.UTC(today.year, today.month - 1, today.day);
+        var t1 = Date.UTC(TARGET_Y, TARGET_M - 1, TARGET_D);
+        return Math.round((t1 - t0) / 86400000);
+      }
+
+      function renderMole(date) {
+        var el = document.getElementById("mole-count");
+        var days = daysUntil(date);
+        if (days <= 0) {
+          el.textContent = "Happy Mole Day!";
+          el.classList.add("is-message");
+        } else {
+          el.textContent = String(days);
+          el.classList.remove("is-message");
+        }
+      }
+
+      function fitMoleTitle() {
+        var h = document.getElementById("mole-title");
+        if (!h || !h.parentElement) return;
+        h.style.fontSize = "";
+        var avail = h.parentElement.clientWidth;
+        var needed = h.scrollWidth;
+        if (needed > avail && needed > 0) {
+          var current = parseFloat(window.getComputedStyle(h).fontSize);
+          h.style.fontSize = (current * avail / needed * 0.98) + "px";
+        }
+      }
+
+      function sizeMoleCount() {
+        var main = document.querySelector(".mole-main");
+        var count = document.getElementById("mole-count");
+        if (!main || !count || count.classList.contains("is-message")) {
+          document.documentElement.style.setProperty("--count-size", "7vh");
+          return;
+        }
+        var availH = main.clientHeight;
+        var availW = main.clientWidth;
+        var vh = window.innerHeight / 100;
+        var avoH = 3.35 * vh + 0.7 * vh;
+        var sizeByH = (availH - avoH) / 1.02;
+        var sizeByW = (availW - 2 * vh) / 2.55;
+        var size = Math.min(sizeByH, sizeByW);
+        if (!(size > 0)) size = 7 * vh;
+        if (size < 36) size = 36;
+        if (size > 120) size = 120;
+        document.documentElement.style.setProperty("--count-size", size + "px");
+      }
+
+      function factIndex(date) {
+        var today = etYmd(date);
+        var start = Date.UTC(today.year, 0, 1);
+        var now = Date.UTC(today.year, today.month - 1, today.day);
+        var doy = Math.round((now - start) / 86400000);
+        return doy % FACTS.length;
+      }
+
+      var factOffset = 0;
+      function renderFact(date) {
+        var el = document.getElementById("fact-text");
+        el.textContent = FACTS[(factIndex(date) + factOffset) % FACTS.length];
+      }
+
+      function previewStamp() {
+        var q = null;
+        try { q = new URLSearchParams(window.location.search).get("at"); }
+        catch (e) {}
+        return q || DEBUG_NOW;
+      }
+
+      function parseEtDateTime(stamp) {
+        var m = String(stamp).match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+        if (!m) return null;
+        var y = +m[1], mo = +m[2], d = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0), s = +(m[6] || 0);
+        var guess = new Date(Date.UTC(y, mo - 1, d, h + 5, mi, s));
+        for (var i = 0; i < 6; i++) {
+          var n = etNow(guess);
+          var delta =
+            Date.UTC(y, mo - 1, d, h, mi, s) -
+            Date.UTC(n.year, n.month - 1, n.day, n.hour, n.minute, n.second);
+          if (delta === 0) return guess;
+          guess = new Date(guess.getTime() + delta);
+        }
+        return guess;
+      }
+
+      var FROZEN_NOW = (function () {
+        var stamp = previewStamp();
+        return stamp ? parseEtDateTime(stamp) : null;
+      })();
+
+      function nowDate() {
+        return FROZEN_NOW ? new Date(FROZEN_NOW.getTime()) : new Date();
+      }
+
+      function tick() {
+        var date = nowDate();
+        var n = etNow(date);
+        var mins = minutesNow(n);
+        var color = dayColor(n);
+        var weekend = (n.weekday === "Saturday" || n.weekday === "Sunday");
+        var noSchool = !color;
+        var weekday = weekend ? "Monday" : n.weekday;
+        var rows = buildSchedule(weekday, noSchool ? null : color);
+        renderClock(n, date);
+        renderDayColor(color);
+        renderCountdown(n, mins, noSchool, rows);
+        renderPeriod(n, mins, noSchool, rows);
+        renderUpcoming(n, color);
+        renderSchoolLine(n);
+        renderMole(date);
+        sizeMoleCount();
+        fitMoleTitle();
+      }
+
+      var LOADED_AT = Date.now();
+
+      function start() {
+        loadCachedData();
+        loadCachedCal();
+        loadCachedWeather();
+        renderWeather();
+        tick();
+        renderFact(nowDate());
+        fetchData();
+        fetchCalendar();
+        fetchWeather();
+        requestAnimationFrame(function () {
+          sizeMoleCount();
+          fitMoleTitle();
+          requestAnimationFrame(function () {
+            sizeMoleCount();
+            fitMoleTitle();
+          });
+        });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null; lastWxSig = null; tick(); renderWeather(); });
+        }
+        window.addEventListener("resize", function () {
+          lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null; lastWxSig = null;
+          tick(); renderWeather();
+        });
+        setInterval(tick, 1000);
+        setInterval(function () { fetchData(); fetchCalendar(); }, 10 * 60 * 1000);
+        setInterval(fetchWeather, 30 * 60 * 1000);
+        setInterval(function () {
+          factOffset = (factOffset + 1) % FACTS.length;
+          renderFact(nowDate());
+        }, 45 * 1000);
+        /* Pick up a newly published page: reload once overnight. */
+        setInterval(function () {
+          if (FROZEN_NOW) return;
+          var n = etNow(new Date());
+          if (n.hour === 3 && Date.now() - LOADED_AT > 6 * 3600 * 1000) window.location.reload();
+        }, 60 * 1000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+</body>
+</html>
