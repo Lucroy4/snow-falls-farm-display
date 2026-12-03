@@ -701,7 +701,7 @@
     }
     .sched-note[hidden] { display: none; }
   </style>
-<style>body{background-image:url("bg-aurora.svg") !important;background-size:cover !important;} .card{background:rgba(255,253,247,0.88) !important;backdrop-filter:blur(2px);}</style></head>
+<style>body{background-image:url("bg-aurora.svg") !important;background-size:cover !important;} .card{background:rgba(255,253,247,0.70) !important;backdrop-filter:blur(2px);}</style></head>
 <body>
   <div class="rainbow" aria-hidden="true"></div>
   <header>
@@ -1442,7 +1442,7 @@
             else blockLi = nowItems[i];
           }
           var focus = lunchLi || blockLi;
-          if (isClassKey(focus.getAttribute("data-key"))) {
+          if (isClassKey(focus.getAttribute("data-key")) || (focus.getAttribute("data-key") === "advisory" && agendaFor("advisory", todayKey))) {
             showPeriod(classDesc(focus, todayKey, ""));
             return;
           }
