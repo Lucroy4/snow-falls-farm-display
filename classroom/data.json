@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T07:10:00-05:00",
+  "updated": "2026-12-03T13:45:00-05:00",
   "agendas": {
     "ap-chemistry": {
       "date": "2026-12-03",
@@ -50,8 +50,44 @@
     "de-chem-p5": {
       "unit": "Unit 3: Naming Compounds and Bonding",
       "items": []
+    },
+    "events": {
+      "items": [
+        {
+          "when": "Fri 12/4",
+          "label": "Picture retake day",
+          "date": "2026-12-04",
+          "cls": "School"
+        },
+        {
+          "when": "Tue 12/8",
+          "label": "Senior Project Meeting (Advisory)",
+          "date": "2026-12-08",
+          "cls": "Jr/Sr"
+        },
+        {
+          "when": "Fri 12/11",
+          "label": "NHS Snow Ball",
+          "date": "2026-12-11",
+          "cls": "School"
+        },
+        {
+          "when": "Dec 21–22",
+          "label": "Last days of classes before winter break",
+          "date": "2026-12-21",
+          "endDate": "2026-12-22",
+          "cls": "School"
+        },
+        {
+          "when": "By 1/1",
+          "label": "Scholarship recommendation requests (most senior deadlines)",
+          "date": "2027-01-01",
+          "cls": "Jr/Sr"
+        }
+      ]
     }
   },
   "noSchool": [],
-  "dayOverride": null
+  "dayOverride": null,
+  "bellOverride": null
 }

@@ -684,6 +684,22 @@
       font-variant-numeric: lining-nums tabular-nums;
       font-feature-settings: "lnum" 1, "tnum" 1;
     }
+
+    .sched-note {
+      flex: 0 0 auto;
+      font-size: 1.7vh;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--now-ink);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      border-radius: 999px;
+      padding: 0.2vh 0.65vw;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .sched-note[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -709,6 +725,7 @@
     <section class="card card-schedule" aria-labelledby="sched-title">
       <div class="card-head">
         <h2 id="sched-title">Today’s Bell Schedule</h2>
+        <span class="sched-note" id="sched-note" hidden></span>
         <span class="day-chip" id="sched-day"></span>
       </div>
       <div class="card-body">
@@ -885,7 +902,7 @@
          Class keys: de-chem-p1, ap-chemistry, de-chem-p5, ap-physics-1. */
       var DATA_URL = "data.json";
       var DATA_KEY = "tv.data.v1";
-      var DATA = { updated: null, agendas: {}, upcoming: {}, noSchool: [], dayColors: {}, dayOverride: null };
+      var DATA = { updated: null, agendas: {}, upcoming: {}, noSchool: [], dayColors: {}, dayOverride: null, bellOverride: null };
 
       var CLASS_LABEL = {
         "de-chem-p1": "DE Chem P1",
@@ -899,6 +916,34 @@
         Gold: ["de-chem-p5", "ap-physics-1"]
       };
 
+      function normalizeBells(arr) {
+        if (!Array.isArray(arr)) return null;
+        var out = [];
+        for (var i = 0; i < arr.length; i++) {
+          var r = arr[i];
+          if (!r || !r.name || !r.start || !r.end) continue;
+          out.push({
+            name: String(r.name),
+            start: String(r.start),
+            end: String(r.end),
+            lunch: !!r.lunch
+          });
+        }
+        return out.length ? out : null;
+      }
+
+      function normalizeBellOverride(ov) {
+        if (!ov || typeof ov !== "object") return null;
+        var date = String(ov.date || "");
+        var bells = normalizeBells(ov.bells);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !bells) return null;
+        return {
+          date: date,
+          label: ov.label ? String(ov.label) : "Special schedule today",
+          bells: bells
+        };
+      }
+
       function normalizeData(d) {
         d = (d && typeof d === "object") ? d : {};
         return {
@@ -907,7 +952,8 @@
           upcoming: (d.upcoming && typeof d.upcoming === "object") ? d.upcoming : {},
           noSchool: Array.isArray(d.noSchool) ? d.noSchool : [],
           dayColors: (d.dayColors && typeof d.dayColors === "object") ? d.dayColors : {},
-          dayOverride: (d.dayOverride === "Green" || d.dayOverride === "Gold") ? d.dayOverride : null
+          dayOverride: (d.dayOverride === "Green" || d.dayOverride === "Gold") ? d.dayOverride : null,
+          bellOverride: normalizeBellOverride(d.bellOverride)
         };
       }
 
@@ -958,7 +1004,14 @@
         return m === 0 ? String(h12) : (h12 + ":" + (m < 10 ? "0" : "") + m);
       }
 
-      function daySchedule(weekday) {
+      function todaysBellOverride(todayKey) {
+        var ov = DATA.bellOverride;
+        return (ov && ov.date === todayKey && ov.bells && ov.bells.length) ? ov : null;
+      }
+
+      function daySchedule(weekday, todayKey) {
+        var ov = todaysBellOverride(todayKey);
+        if (ov) return ov.bells;
         return SCHEDULES[weekday] || MON_FRI;
       }
 
@@ -1020,8 +1073,8 @@
         return null;
       }
 
-      function buildDayRows(weekday, color) {
-        var base = daySchedule(weekday);
+      function buildDayRows(weekday, color, todayKey) {
+        var base = daySchedule(weekday, todayKey);
         if (!color) {
           return base.map(function (r) {
             return {
@@ -1062,10 +1115,21 @@
         return out;
       }
 
-      function buildSchedule(weekday, color) {
+      function buildSchedule(weekday, color, todayKey) {
         var list = document.getElementById("sched-list");
         var chip = document.getElementById("sched-day");
-        var rows = buildDayRows(weekday, color);
+        var note = document.getElementById("sched-note");
+        var rows = buildDayRows(weekday, color, todayKey);
+        if (note) {
+          var ov = color ? todaysBellOverride(todayKey) : null;
+          if (ov) {
+            note.textContent = ov.label || "Special schedule today";
+            note.removeAttribute("hidden");
+          } else {
+            note.textContent = "";
+            note.setAttribute("hidden", "");
+          }
+        }
         if (chip) {
           if (color) {
             chip.textContent = color + " Day";
@@ -1416,14 +1480,24 @@
         return null;
       }
 
-      /* Hide items whose "M/D" date in `when` is already behind us. */
+      /* Hide items whose "M/D" date in `when` is already behind us.
+         If several M/D dates appear (e.g. "12/14–12/18"), use the last one. */
       function itemPast(when, n) {
-        var m = String(when || "").match(/(\d{1,2})\/(\d{1,2})/);
-        if (!m) return false;
-        var im = Number(m[1]), id = Number(m[2]);
+        var matches = String(when || "").match(/(\d{1,2})\/(\d{1,2})/g);
+        if (!matches || !matches.length) return false;
+        var last = matches[matches.length - 1].match(/(\d{1,2})\/(\d{1,2})/);
+        var im = Number(last[1]), id = Number(last[2]);
         if (im <= 2 && n.month >= 9) return false;
         if (im >= 9 && n.month <= 2) return true;
         return (im * 100 + id) < (n.month * 100 + n.day);
+      }
+
+      function itemEnded(it, n) {
+        var end = it && (it.endDate || it.date);
+        if (end && /^\d{4}-\d{2}-\d{2}$/.test(String(end))) {
+          return String(end) < ymdKey(n.year, n.month, n.day);
+        }
+        return itemPast(it && it.when, n);
       }
 
       var lastUpSig = null;
@@ -1436,11 +1510,23 @@
           var list = (u && Array.isArray(u.items)) ? u.items : [];
           for (var i = 0; i < list.length; i++) {
             var it = list[i];
-            if (!it || !it.label || itemPast(it.when, n)) continue;
+            if (!it || !it.label || itemEnded(it, n)) continue;
             items.push({ cls: CLASS_LABEL[keys[k]], when: String(it.when || ""), label: String(it.label) });
           }
         }
-        items = items.slice(0, 5);
+        var evBlock = DATA.upcoming && DATA.upcoming.events;
+        var evList = (evBlock && Array.isArray(evBlock.items)) ? evBlock.items
+          : (Array.isArray(evBlock) ? evBlock : []);
+        for (var e = 0; e < evList.length; e++) {
+          var ev = evList[e];
+          if (!ev || !ev.label || itemEnded(ev, n)) continue;
+          items.push({
+            cls: String(ev.cls || ev.group || "School"),
+            when: String(ev.when || ""),
+            label: String(ev.label)
+          });
+        }
+        items = items.slice(0, 8);
         var sig = JSON.stringify(items);
         if (sig === lastUpSig) return;
         lastUpSig = sig;
@@ -1845,7 +1931,8 @@
         var weekend = (n.weekday === "Saturday" || n.weekday === "Sunday");
         var noSchool = !color;
         var weekday = weekend ? "Monday" : n.weekday;
-        var rows = buildSchedule(weekday, noSchool ? null : color);
+        var todayKey = ymdKey(n.year, n.month, n.day);
+        var rows = buildSchedule(weekday, noSchool ? null : color, todayKey);
         renderClock(n, date);
         renderDayColor(color);
         renderCountdown(n, mins, noSchool, rows);
