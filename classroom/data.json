@@ -1,29 +1,55 @@
 {
-  "updated": "2026-12-02T12:55:00-05:00",
-  "agendas": {},
+  "updated": "2026-12-03T07:10:00-05:00",
+  "agendas": {
+    "ap-chemistry": {
+      "date": "2026-12-03",
+      "title": "U3D10: Exam  (Thursday 12/3)",
+      "targetLabel": "Success Criteria",
+      "target": "Using the known intermolecular forces I can determine the properties of compounds and elements.",
+      "agenda": [
+        "Questions from Supplemental Review (20 min)",
+        "Complete Test:",
+        "30 question multiple choice (45 min)",
+        "5 structured Response questions (45 min)"
+      ],
+      "hw": "None!"
+    }
+  },
   "upcoming": {
     "ap-physics-1": {
-      "unit": "Unit 3: Work, Energy and Power",
+      "unit": "Unit 3: Work, Energy, and Power",
       "items": [
-        { "when": "Next", "label": "Lab #13: Project Design: Projectile Motion" },
-        { "when": "Next", "label": "Unit 3 Test Review" }
+        {
+          "when": "Fri 12/4",
+          "label": "Lab #13: Project Design: Projectile Motion"
+        },
+        {
+          "when": "Next",
+          "label": "Unit 3 Test Review"
+        }
       ]
     },
     "ap-chemistry": {
-      "unit": "Unit 3",
+      "unit": "Unit 3: Intermolecular Forces and Properties",
       "items": [
-        { "when": "Next", "label": "Unit 3 Exam" }
+        {
+          "when": "Today 12/3",
+          "label": "Unit 3 Exam"
+        }
       ]
     },
     "de-chem-p1": {
-      "unit": "",
-      "items": []
+      "unit": "Unit 3: Naming Compounds and Bonding",
+      "items": [
+        {
+          "when": "Today 12/3",
+          "label": "Unit 3 Exam"
+        }
+      ]
     },
     "de-chem-p5": {
-      "unit": "Unit 3",
-      "items": [
-        { "when": "Today 12/2", "label": "Unit 3 Exam" }
-      ]
+      "unit": "Unit 3: Naming Compounds and Bonding",
+      "items": []
     }
   },
   "noSchool": [],
