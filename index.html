@@ -418,27 +418,27 @@
 <body>
   <div class="top">
     <div class="brand">Snow Falls Farm — West Paris, ME</div>
-    <div class="center">Updated Sunday, December 6, 6:30 AM ET</div>
-    <div>Sunday, December 6</div>
+    <div class="center"><span id="updated-label-text">Updated Sunday, December 6, 6:30 AM ET</span><span id="alert-badge" style="display:none;margin-left:10px;padding:1px 8px;border-radius:10px;background:#c1121f;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.02em;text-shadow:none;vertical-align:1px"></span></div>
+    <div id="wood-date">Sunday, December 6</div>
   </div>
 
   <div class="page-body">
   <section class="card outside">
       <div class="label">Outside</div>
       <div class="outside-main">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#8ED1F0"/><circle cx="18" cy="16" r="8" fill="#FFD166"/><g stroke="#FFD166" stroke-width="2" stroke-linecap="round"><line x1="18" y1="4" x2="18" y2="7"/><line x1="18" y1="25" x2="18" y2="28"/><line x1="6" y1="16" x2="9" y2="16"/><line x1="27" y1="16" x2="30" y2="16"/><line x1="9.5" y1="7.5" x2="11.6" y2="9.6"/><line x1="24.4" y1="22.4" x2="26.5" y2="24.5"/><line x1="9.5" y1="24.5" x2="11.6" y2="22.4"/><line x1="24.4" y1="9.6" x2="26.5" y2="7.5"/></g><ellipse cx="32" cy="62" rx="28" ry="8" fill="#8FCB81"/></svg>
+        <svg id="cur-icon" class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#8ED1F0"/><circle cx="18" cy="16" r="8" fill="#FFD166"/><g stroke="#FFD166" stroke-width="2" stroke-linecap="round"><line x1="18" y1="4" x2="18" y2="7"/><line x1="18" y1="25" x2="18" y2="28"/><line x1="6" y1="16" x2="9" y2="16"/><line x1="27" y1="16" x2="30" y2="16"/><line x1="9.5" y1="7.5" x2="11.6" y2="9.6"/><line x1="24.4" y1="22.4" x2="26.5" y2="24.5"/><line x1="9.5" y1="24.5" x2="11.6" y2="22.4"/><line x1="24.4" y1="9.6" x2="26.5" y2="7.5"/></g><ellipse cx="32" cy="62" rx="28" ry="8" fill="#8FCB81"/></svg>
         <div>
-          <div class="temp">19°F</div>
-          <div class="sub">Feels like 12°F<br>Clear and cold</div>
+          <div class="temp" id="cur-temp">19°F</div>
+          <div class="sub" id="cur-sub">Feels like 12°F<br>Clear and cold</div>
         </div>
-        <div class="spark" title="24-hour yard temperature"><div class="spark-meta" style="justify-content:center;font-size:15px">24-hour series unavailable</div></div>
+        <div class="spark" id="cur-spark" title="24-hour temperature (Lewiston airport)"><div class="spark-meta" style="justify-content:center;font-size:15px">24-hour series unavailable</div></div>
         </div>
       <div class="stats">
-        <div class="stat"><span>High</span><b>36°</b></div>
-        <div class="stat"><span>Low</span><b>29°</b></div>
-        <div class="stat"><span>Forecast</span><b>Partly sunny</b></div>
+        <div class="stat"><span>High</span><b id="stat-high">36°</b></div>
+        <div class="stat"><span>Low</span><b id="stat-low">29°</b></div>
+        <div class="stat"><span>Forecast</span><b id="stat-fc">Partly sunny</b></div>
       </div>
-      <p class="note">Clear and cold this morning, then partly sunny with a high near 36°; clouding up tonight with a low around 29° and light rain possible.</p>
+      <p class="note" id="day-note">Clear and cold this morning, then partly sunny with a high near 36°; clouding up tonight with a low around 29° and light rain possible.</p>
     </section>
 
   <section class="card forecast-rail">
@@ -522,19 +522,303 @@
     <section class="card burny">
       <div class="label">Burny</div>
           <div class="burny-boxes">
-            <div class="dashbox wood-box"><div class="wood-label">Wood Yesterday</div><div class="blank wood-val" id="wood-yesterday">14 pcs</div></div>
-            <div class="dashbox wood-box"><div class="wood-label">Total Wood</div><div class="blank wood-val" id="wood-season">732 pcs</div></div>
+            <div class="dashbox wood-box"><div class="wood-label">Wood Yesterday</div><div class="blank wood-val" id="wood-yesterday">19 pcs</div></div>
+            <div class="dashbox wood-box"><div class="wood-label">Total Wood</div><div class="blank wood-val" id="wood-season">763 pcs</div></div>
           </div>
     </section>
     <section class="card river-card">
       <div class="label">Little Androscoggin</div>
           <div class="burny-boxes">
-            <div class="dashbox"><div class="wood-label">Gage height</div><div class="blank river-val">2.79 ft</div></div>
-            <div class="dashbox"><div class="wood-label">Trend</div><div class="blank river-val">rising</div></div>
+            <div class="dashbox"><div class="wood-label">Gage height</div><div class="blank river-val" id="river-gage">2.79 ft</div></div>
+            <div class="dashbox"><div class="wood-label">Trend</div><div class="blank river-val" id="river-trend">rising</div></div>
           </div>
     </section>
   </div>
 
   </div>
+<script>
+/* ===== LIVE DATA (browser-side; plain ES5). Sections: A config, B helpers, C icons, D renderers, E fetchers, F cache, G run ===== */
+(function () {
+  'use strict';
+  /* ---- A. CONFIG ---- */
+  var KLEW_LATEST = 'https://api.weather.gov/stations/KLEW/observations/latest';
+  var KLEW_OBS = 'https://api.weather.gov/stations/KLEW/observations?limit=60';
+  var FCST_URL = 'https://api.weather.gov/gridpoints/GYX/58,86/forecast';
+  var POINTS_URL = 'https://api.weather.gov/points/44.304,-70.540';
+  var ALERTS_URL = 'https://api.weather.gov/alerts/active?point=44.304,-70.540';
+  var USGS_URL = 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01057000&parameterCd=00065&period=P1D';
+  var REFRESH_MS = 10 * 60 * 1000;
+  var CACHE_KEY = 'sff-live-v1';
+  var CACHE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+  var TREND_HOURS = 3, TREND_EPS_FT = 0.05;
+
+  /* ---- B. HELPERS ---- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function sentence(s) { s = String(s || '').replace(/^\s+|\s+$/g, ''); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : ''; }
+  function lcFirst(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+  function cToF(c) { return c * 9 / 5 + 32; }
+  function rnd(n) { return Math.round(n); }
+  function getJSON(url, cb) {
+    var done = false, x = new XMLHttpRequest();
+    function fin(err, data) { if (done) { return; } done = true; cb(err, data); }
+    try {
+      x.open('GET', url, true);
+      x.timeout = 25000;
+      x.onload = function () {
+        if (x.status < 200 || x.status > 299) { return fin('HTTP ' + x.status); }
+        try { fin(null, JSON.parse(x.responseText)); } catch (e) { fin('parse'); }
+      };
+      x.onerror = function () { fin('network'); };
+      x.ontimeout = function () { fin('timeout'); };
+      x.send();
+    } catch (e) { fin('exception'); }
+  }
+  /* Eastern Time without Intl: US DST = 2nd Sun Mar 02:00 EST .. 1st Sun Nov 02:00 EDT */
+  function nthSunday(y, m, n) { var d = new Date(Date.UTC(y, m, 1)); var first = (7 - d.getUTCDay()) % 7; return 1 + first + (n - 1) * 7; }
+  function etOffsetHours(ms) {
+    var y = new Date(ms).getUTCFullYear();
+    var start = Date.UTC(y, 2, nthSunday(y, 2, 2), 7, 0, 0);
+    var end = Date.UTC(y, 10, nthSunday(y, 10, 1), 6, 0, 0);
+    return (ms >= start && ms < end) ? -4 : -5;
+  }
+  function etDate(ms) { return new Date(ms + etOffsetHours(ms) * 3600000); } /* read with getUTC* */
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function updatedLabel(ms) {
+    var d = etDate(ms), h = d.getUTCHours(), mi = d.getUTCMinutes();
+    var ap = h >= 12 ? 'PM' : 'AM'; h = h % 12; if (h === 0) { h = 12; }
+    return 'Updated ' + DAYS[d.getUTCDay()] + ', ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + h + ':' + (mi < 10 ? '0' : '') + mi + ' ' + ap + ' ET';
+  }
+  function isoDateKey(ms) { var d = etDate(ms); return d.getUTCFullYear() + '-' + (d.getUTCMonth() < 9 ? '0' : '') + (d.getUTCMonth() + 1) + '-' + (d.getUTCDate() < 10 ? '0' : '') + d.getUTCDate(); }
+  function shortDay(dateStr) { var p = dateStr.split('-'); return DAYS[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()].substr(0, 3); }
+  function setText(id, t) { var e = $(id); if (e) { e.textContent = t; } }
+
+  /* ---- C. ICONS (same style as the page's existing icons) ---- */
+  var GROUND_D = '<ellipse cx="32" cy="62" rx="28" ry="8" fill="#8FCB81"/>';
+  var GROUND_N = '<ellipse cx="32" cy="62" rx="28" ry="8" fill="#4F7A5A"/>';
+  var SUN = '<circle cx="18" cy="16" r="8" fill="#FFD166"/><g stroke="#FFD166" stroke-width="2" stroke-linecap="round"><line x1="18" y1="4" x2="18" y2="7"/><line x1="18" y1="25" x2="18" y2="28"/><line x1="6" y1="16" x2="9" y2="16"/><line x1="27" y1="16" x2="30" y2="16"/><line x1="9.5" y1="7.5" x2="11.6" y2="9.6"/><line x1="24.4" y1="22.4" x2="26.5" y2="24.5"/><line x1="9.5" y1="24.5" x2="11.6" y2="22.4"/><line x1="24.4" y1="9.6" x2="26.5" y2="7.5"/></g>';
+  var MOON = '<circle cx="18" cy="16" r="8" fill="#F4F1DE"/><circle cx="22" cy="13" r="7" fill="#2B3A67"/>';
+  function cloud(y, light) {
+    var a = light ? ['#F7FBFF', '#FFFFFF', '#E8F4FC', '#FFFFFF'] : ['#E4EEF5', '#F4F8FB', '#D5E3EE', '#F7FBFF'];
+    return '<ellipse cx="34" cy="' + (30 + y) + '" rx="16" ry="10" fill="' + a[0] + '"/><ellipse cx="24" cy="' + (32 + y) + '" rx="10" ry="8" fill="' + a[1] + '"/><ellipse cx="42" cy="' + (32 + y) + '" rx="11" ry="9" fill="' + a[2] + '"/><ellipse cx="33" cy="' + (26 + y) + '" rx="9" ry="7" fill="' + a[3] + '"/>';
+  }
+  var RAIN = '<g fill="#3A86FF"><path d="M28 44 q-1 5 0 8 q1-1.5 2 0 q1-5 0-8 z"/><path d="M38 46 q-1 5 0 8 q1-1.5 2 0 q1-5 0-8 z"/></g>';
+  var SNOW = '<g fill="#FFFFFF" stroke="#9BB8CC" stroke-width="1"><path d="M28 44 q-1 5 0 8 q1-1.5 2 0 q1-5 0-8 z"/><path d="M38 46 q-1 5 0 8 q1-1.5 2 0 q1-5 0-8 z"/></g>';
+  var FOG = '<g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.9"><line x1="14" y1="46" x2="50" y2="46"/><line x1="18" y1="52" x2="46" y2="52"/></g>';
+  function iconSvg(kind, night, cls) {
+    var bg, body, g = night ? GROUND_N : GROUND_D;
+    var dayBg = night ? '#2B3A67' : '#8ED1F0', cloudBg = night ? '#4A5A7A' : '#8FB8D0';
+    var orb = night ? MOON : SUN;
+    if (kind === 'clear') { bg = dayBg; body = orb; }
+    else if (kind === 'partly') { bg = dayBg; body = orb + cloud(2, !night); }
+    else if (kind === 'rain') { bg = cloudBg; body = cloud(0, false) + RAIN; }
+    else if (kind === 'snow') { bg = cloudBg; body = cloud(0, false) + SNOW; }
+    else if (kind === 'fog') { bg = cloudBg; body = cloud(-4, false) + FOG; }
+    else { bg = cloudBg; body = cloud(0, false); } /* cloudy */
+    return '<svg class="' + cls + '" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="' + bg + '"/>' + body + g + '</svg>';
+  }
+  function kindOf(text) {
+    var t = String(text || '').toLowerCase();
+    if (/snow|flurr|sleet|wintry|ice|freezing/.test(t)) { return 'snow'; }
+    if (/rain|shower|drizzle|thunder|storm/.test(t)) { return 'rain'; }
+    if (/fog|mist|haze|smoke/.test(t)) { return 'fog'; }
+    if (/partly|mostly sunny|mostly clear|few clouds|scattered/.test(t)) { return 'partly'; }
+    if (/mostly cloudy|cloudy|overcast|broken/.test(t)) { return 'cloudy'; }
+    if (/sunny|clear|fair/.test(t)) { return 'clear'; }
+    return 'cloudy';
+  }
+  function swapIcon(oldEl, kind, night, cls) {
+    if (!oldEl || !oldEl.parentNode) { return; }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = iconSvg(kind, night, cls);
+    var n = tmp.firstChild;
+    if (!n) { return; }
+    if (oldEl.id) { n.setAttribute('id', oldEl.id); }
+    oldEl.parentNode.replaceChild(n, oldEl);
+  }
+
+  /* ---- D. RENDERERS (each takes a plain model object; only touches its own elements) ---- */
+  function renderObs(m) {
+    setText('cur-temp', m.tempF + '\u00B0F');
+    var sub = $('cur-sub');
+    if (sub) { sub.innerHTML = 'Feels like ' + m.feelsF + '\u00B0F' + (m.cond ? '<br>' + esc(m.cond) : sub.innerHTML.indexOf('<br>') > -1 ? '<br>' + sub.innerHTML.split('<br>')[1] : ''); }
+    swapIcon($('cur-icon'), m.kind, m.night, 'icon');
+    if (m.series && m.series.length >= 4) { renderSpark(m.series); }
+  }
+  function renderSpark(s) {
+    var box = $('cur-spark'); if (!box) { return; }
+    var t0 = s[0][0], t1 = s[s.length - 1][0], lo = 1e9, hi = -1e9, i;
+    for (i = 0; i < s.length; i++) { if (s[i][1] < lo) { lo = s[i][1]; } if (s[i][1] > hi) { hi = s[i][1]; } }
+    if (hi - lo < 4) { var mid = (hi + lo) / 2; hi = mid + 2; lo = mid - 2; }
+    var W = 220, H = 58, pad = 5, pts = [], x, y;
+    for (i = 0; i < s.length; i++) {
+      x = pad + (t1 > t0 ? (s[i][0] - t0) / (t1 - t0) : 0) * (W - 2 * pad);
+      y = pad + (1 - (s[i][1] - lo) / (hi - lo)) * (H - 2 * pad);
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    var last = pts[pts.length - 1].split(',');
+    var mn = 1e9, mx = -1e9; for (i = 0; i < s.length; i++) { if (s[i][1] < mn) { mn = s[i][1]; } if (s[i][1] > mx) { mx = s[i][1]; } }
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#e85d04" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="#e85d04"/></svg><div class="spark-meta" style="justify-content:center"><span>24h: ' + rnd(mn) + '\u00B0 to ' + rnd(mx) + '\u00B0</span></div>';
+  }
+  function renderFcst(m) {
+    if (m.high !== null) { setText('stat-high', m.high + '\u00B0'); }
+    if (m.low !== null) { setText('stat-low', m.low + '\u00B0'); }
+    if (m.fc) {
+      var b = $('stat-fc'); if (b) { b.textContent = m.fc; b.style.fontSize = m.fc.length > 17 ? '22px' : (m.fc.length > 13 ? '27px' : ''); }
+    }
+    if (m.note) { setText('day-note', m.note); }
+    var cards = document.querySelectorAll('.forecast-rail .week-day'), i, c, d, kids;
+    for (i = 0; i < cards.length && i < m.days.length; i++) {
+      c = cards[i]; d = m.days[i];
+      setText2(c, '.dname', d.name); setText2(c, '.hi', d.hi + '\u00B0'); setText2(c, '.lo', d.lo !== null ? d.lo + '\u00B0' : null); setText2(c, '.cond', d.cond);
+      swapIcon(c.querySelector('svg.wx'), d.kind, false, 'wx');
+    }
+  }
+  function setText2(parent, sel, t) { var e = parent.querySelector(sel); if (e && t !== null && t !== undefined) { e.textContent = t; } }
+  function renderRiver(m) { setText('river-gage', m.ft + ' ft'); setText('river-trend', m.trend); }
+  function renderAlerts(m) {
+    var e = $('alert-badge'); if (!e) { return; }
+    if (m.names && m.names.length) { e.textContent = '\u26A0 ' + m.names.join(' \u00B7 '); e.style.display = 'inline-block'; }
+    else { e.textContent = ''; e.style.display = 'none'; }
+  }
+  function renderUpdated(label) { setText('updated-label-text', label); }
+
+  /* ---- E. FETCHERS / PARSERS (return model via callback; errors leave page untouched) ---- */
+  function windChillF(tF, mph) { var v = Math.pow(mph, 0.16); return 35.74 + 0.6215 * tF - 35.75 * v + 0.4275 * tF * v; }
+  function fetchObs(cb) {
+    getJSON(KLEW_LATEST, function (err, d) {
+      if (err || !d || !d.properties || !d.properties.temperature || d.properties.temperature.value === null || d.properties.temperature.value === undefined) { return cb(err || 'no temp'); }
+      var p = d.properties, tF = cToF(p.temperature.value), feels = tF, fv;
+      if (p.windChill && p.windChill.value !== null && p.windChill.value !== undefined) { feels = cToF(p.windChill.value); }
+      else if (p.heatIndex && p.heatIndex.value !== null && p.heatIndex.value !== undefined) { feels = cToF(p.heatIndex.value); }
+      else if (tF <= 50 && p.windSpeed && p.windSpeed.value !== null && p.windSpeed.value !== undefined) {
+        var mph = p.windSpeed.value * 0.621371; if (mph > 3) { feels = windChillF(tF, mph); } /* standard NWS wind chill formula; wind itself is never shown */
+      }
+      var icon = String(p.icon || ''), night = /\/night\//.test(icon);
+      var cond = sentence(p.textDescription);
+      if (!cond) { var m = icon.match(/\/(?:day|night)\/([a-z_]+)/); cond = m ? ({ skc: 'Clear', few: 'Mostly clear', sct: 'Partly cloudy', bkn: 'Mostly cloudy', ovc: 'Overcast', rain: 'Rain', snow: 'Snow', fog: 'Fog' }[m[1]] || '') : ''; }
+      var model = { tempF: rnd(tF), feelsF: rnd(feels), cond: cond, night: night, kind: kindOf(cond || icon), series: null, at: Date.parse(p.timestamp) || null };
+      getJSON(KLEW_OBS, function (e2, o) { /* 24-hour graph; failure just keeps the previous graph */
+        if (!e2 && o && o.features) {
+          var now = model.at || new Date().getTime(), s = [], i, q, v;
+          for (i = 0; i < o.features.length; i++) {
+            q = o.features[i].properties; v = q && q.temperature ? q.temperature.value : null;
+            var t = Date.parse(q.timestamp);
+            if (v !== null && v !== undefined && t && now - t <= 24 * 3600000 && t <= now + 60000) { s.push([t, cToF(v)]); }
+          }
+          s.sort(function (a, b) { return a[0] - b[0]; });
+          model.series = s;
+          model.obsMaxToday = null;
+          var key = isoDateKey(now);
+          for (i = 0; i < s.length; i++) { if (isoDateKey(s[i][0]) === key && (model.obsMaxToday === null || s[i][1] > model.obsMaxToday)) { model.obsMaxToday = s[i][1]; } }
+        }
+        cb(null, model);
+      });
+    });
+  }
+  function fetchPeriods(cb) {
+    function ok(d) { return d && d.properties && d.properties.periods && d.properties.periods.length; }
+    getJSON(FCST_URL, function (err, d) {
+      if (!err && ok(d)) { return cb(null, d.properties.periods); }
+      getJSON(POINTS_URL, function (e2, pt) {
+        if (e2 || !pt || !pt.properties || !pt.properties.forecast) { return cb(e2 || 'points'); }
+        getJSON(pt.properties.forecast, function (e3, d3) { if (!e3 && ok(d3)) { cb(null, d3.properties.periods); } else { cb(e3 || 'no periods'); } });
+      });
+    });
+  }
+  function shortFc(s) { return sentence(String(s || '').split(/ then /i)[0]); }
+  function fetchFcst(obsMaxToday, cb) {
+    fetchPeriods(function (err, per) {
+      if (err) { return cb(err); }
+      var today = per[0].startTime.substr(0, 10), i, p, dayP = null, nightP = null;
+      for (i = 0; i < per.length; i++) {
+        p = per[i];
+        if (p.isDaytime && !dayP && p.startTime.substr(0, 10) === today) { dayP = p; }
+        if (!p.isDaytime && !nightP) { nightP = p; }
+      }
+      var m = { high: null, low: null, fc: null, note: null, days: [] };
+      if (dayP) { m.high = dayP.temperature; }
+      else if (obsMaxToday !== null && obsMaxToday !== undefined) { m.high = rnd(obsMaxToday); }
+      if (nightP) { m.low = nightP.temperature; }
+      var lead = dayP || per[0];
+      m.fc = shortFc(lead.shortForecast);
+      var dpart = dayP ? shortFc(dayP.shortForecast) + ', with a high near ' + dayP.temperature + '\u00B0' : null;
+      var npart = nightP ? lcFirst(shortFc(nightP.shortForecast)) + ' with a low around ' + nightP.temperature + '\u00B0' : null;
+      if (dpart && npart) { m.note = dpart + '; tonight ' + npart + '.'; }
+      else if (npart) { m.note = 'Tonight ' + npart + '.'; }
+      else if (dpart) { m.note = dpart + '.'; }
+      var byDate = {}, order = [];
+      for (i = 0; i < per.length; i++) {
+        p = per[i]; var dk = p.startTime.substr(0, 10);
+        if (dk <= today) { continue; }
+        if (!byDate[dk]) { byDate[dk] = {}; order.push(dk); }
+        if (p.isDaytime) { byDate[dk].day = p; } else { byDate[dk].night = p; }
+      }
+      for (i = 0; i < order.length && m.days.length < 4; i++) {
+        var e = byDate[order[i]]; if (!e.day) { continue; }
+        m.days.push({ name: shortDay(order[i]), hi: e.day.temperature, lo: e.night ? e.night.temperature : null, cond: shortFc(e.day.shortForecast), kind: kindOf(e.day.shortForecast) });
+      }
+      cb(null, m);
+    });
+  }
+  function fetchRiver(cb) {
+    getJSON(USGS_URL, function (err, d) {
+      if (err) { return cb(err); }
+      var v; try { v = d.value.timeSeries[0].values[0].value; } catch (e) { return cb('shape'); }
+      var pts = [], i, f, t;
+      for (i = 0; i < v.length; i++) { f = parseFloat(v[i].value); t = Date.parse(v[i].dateTime); if (!isNaN(f) && f > -50 && t) { pts.push([t, f]); } }
+      if (!pts.length) { return cb('empty'); }
+      pts.sort(function (a, b) { return a[0] - b[0]; });
+      var last = pts[pts.length - 1], target = last[0] - TREND_HOURS * 3600000, ref = null;
+      for (i = pts.length - 1; i >= 0; i--) { if (pts[i][0] <= target) { ref = pts[i]; break; } }
+      if (!ref) { ref = pts[0]; }
+      var trend = 'steady', diff = last[1] - ref[1];
+      if (last[0] - ref[0] >= 3600000) { if (diff > TREND_EPS_FT) { trend = 'rising'; } else if (diff < -TREND_EPS_FT) { trend = 'falling'; } }
+      cb(null, { ft: last[1].toFixed(2), trend: trend, at: last[0] });
+    });
+  }
+  function fetchAlerts(cb) {
+    getJSON(ALERTS_URL, function (err, d) {
+      if (err || !d || !d.features) { return cb(err || 'shape'); }
+      var names = [], i, e;
+      for (i = 0; i < d.features.length && names.length < 2; i++) {
+        e = d.features[i].properties && d.features[i].properties.event;
+        if (e && names.indexOf(e) < 0) { names.push(e); }
+      }
+      cb(null, { names: names });
+    });
+  }
+
+  /* ---- F. CACHE (last good models in localStorage; ignored when older than 6 h) ---- */
+  function loadCache() { try { var c = JSON.parse(window.localStorage.getItem(CACHE_KEY) || 'null'); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } }
+  function saveCache(key, model) { try { var c = loadCache(); c[key] = { t: new Date().getTime(), m: model }; window.localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch (e) { } }
+  var RENDER = { obs: renderObs, fcst: renderFcst, river: renderRiver, alerts: renderAlerts, upd: renderUpdated };
+  function restoreCache() {
+    var c = loadCache(), k, now = new Date().getTime();
+    for (k in RENDER) { if (RENDER.hasOwnProperty(k) && c[k] && now - c[k].t < CACHE_MAX_AGE_MS) { try { RENDER[k](c[k].m); } catch (e) { } } }
+  }
+
+  /* ---- G. RUN ---- */
+  var running = false;
+  function stamp() { var l = updatedLabel(new Date().getTime()); renderUpdated(l); saveCache('upd', l); }
+  function apply(key, model) { try { RENDER[key](model); saveCache(key, model); return true; } catch (e) { return false; } }
+  function refresh() {
+    if (running) { return; } running = true;
+    var pending = 3, any = false;
+    function fin() { if (--pending === 0) { if (any) { stamp(); } running = false; } }
+    fetchObs(function (e, obs) {
+      if (!e && obs && apply('obs', obs)) { any = true; }
+      fetchFcst(obs ? obs.obsMaxToday : null, function (e2, f) { if (!e2 && f && apply('fcst', f)) { any = true; } fin(); });
+      fin();
+    });
+    fetchRiver(function (e, r) { if (!e && r && apply('river', r)) { any = true; } fin(); });
+    fetchAlerts(function (e, a) { if (!e && a) { apply('alerts', a); } });
+  }
+  restoreCache();
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+})();
+</script>
 </body>
 </html>
