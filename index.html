@@ -413,6 +413,48 @@
     .stat + .stat { border-left: 1px solid var(--line); }
     .stat span { font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
     .stat b { font-size: 32px; white-space: nowrap; }
+
+    /* river trend sparkline: stays inside the existing Trend tile */
+    .river-trend-body {
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .river-trend-body.has-spark { flex: 1 1 0; }
+    #river-spark, #river-spark-meta { display: none; }
+    .river-trend-body.has-spark #river-spark {
+      display: block;
+      width: calc(100% - 4px);
+      max-width: 148px;
+      height: 42px;
+      flex: 0 0 42px;
+    }
+    .river-trend-body.has-spark #river-spark svg { display: block; width: 100%; height: 100%; }
+    .river-trend-word {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    .river-trend-body.has-spark #river-spark-meta {
+      display: block;
+      font-size: 11px;
+      color: var(--cream-dim);
+      line-height: 1.1;
+      margin-top: 1px;
+      white-space: nowrap;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    @media (max-width: 700px) {
+      .river-trend-body.has-spark #river-spark { height: 28px; flex: 0 0 28px; }
+      .river-trend-word { font-size: 14px; }
+      .river-trend-body.has-spark #river-spark-meta { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -530,7 +572,7 @@
       <div class="label">Little Androscoggin</div>
           <div class="burny-boxes">
             <div class="dashbox"><div class="wood-label">Gage height</div><div class="blank river-val" id="river-gage">2.79 ft</div></div>
-            <div class="dashbox"><div class="wood-label">Trend</div><div class="blank river-val" id="river-trend">rising</div></div>
+            <div class="dashbox" id="river-trend-box"><div class="wood-label">Trend</div><div class="river-trend-body" id="river-trend-body"><div id="river-spark"></div><div class="blank river-val" id="river-trend">rising</div><div id="river-spark-meta"></div></div></div>
           </div>
     </section>
   </div>
@@ -547,7 +589,8 @@
   var POINTS_URL = 'https://api.weather.gov/points/44.304,-70.540';
   var ALERTS_URL = 'https://api.weather.gov/alerts/active?point=44.304,-70.540';
   var USGS_URL = 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01057000&parameterCd=00065&period=P1D';
-  var REFRESH_MS = 10 * 60 * 1000;
+  var OBS_MS = 15 * 60 * 1000;   /* KLEW observations + USGS river, lines up with the 15-min gage */
+  var FCST_MS = 30 * 60 * 1000;  /* forecast and alerts */
   var CACHE_KEY = 'sff-live-v1';
   var CACHE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
   var TREND_HOURS = 3, TREND_EPS_FT = 0.05;
@@ -646,20 +689,26 @@
     swapIcon($('cur-icon'), m.kind, m.night, 'icon');
     if (m.series && m.series.length >= 4) { renderSpark(m.series); }
   }
-  function renderSpark(s) {
-    var box = $('cur-spark'); if (!box) { return; }
-    var t0 = s[0][0], t1 = s[s.length - 1][0], lo = 1e9, hi = -1e9, i;
+  function sparkPoints(s, W, H, pad, minSpan) {
+    var t0 = s[0][0], t1 = s[s.length - 1][0], lo = 1e9, hi = -1e9, i, pts = [], x, y, mid;
     for (i = 0; i < s.length; i++) { if (s[i][1] < lo) { lo = s[i][1]; } if (s[i][1] > hi) { hi = s[i][1]; } }
-    if (hi - lo < 4) { var mid = (hi + lo) / 2; hi = mid + 2; lo = mid - 2; }
-    var W = 220, H = 58, pad = 5, pts = [], x, y;
+    if (hi - lo < minSpan) { mid = (hi + lo) / 2; hi = mid + minSpan / 2; lo = mid - minSpan / 2; }
     for (i = 0; i < s.length; i++) {
       x = pad + (t1 > t0 ? (s[i][0] - t0) / (t1 - t0) : 0) * (W - 2 * pad);
       y = pad + (1 - (s[i][1] - lo) / (hi - lo)) * (H - 2 * pad);
       pts.push(x.toFixed(1) + ',' + y.toFixed(1));
     }
-    var last = pts[pts.length - 1].split(',');
-    var mn = 1e9, mx = -1e9; for (i = 0; i < s.length; i++) { if (s[i][1] < mn) { mn = s[i][1]; } if (s[i][1] > mx) { mx = s[i][1]; } }
+    return pts;
+  }
+  function renderSpark(s) {
+    var box = $('cur-spark'); if (!box) { return; }
+    var W = 220, H = 58, pts = sparkPoints(s, W, H, 5, 4), last = pts[pts.length - 1].split(','), i, mn = 1e9, mx = -1e9;
+    for (i = 0; i < s.length; i++) { if (s[i][1] < mn) { mn = s[i][1]; } if (s[i][1] > mx) { mx = s[i][1]; } }
     box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#e85d04" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="#e85d04"/></svg><div class="spark-meta" style="justify-content:center"><span>24h: ' + rnd(mn) + '\u00B0 to ' + rnd(mx) + '\u00B0</span></div>';
+  }
+  function renderRiverSpark(el, s) {
+    var W = 140, H = 40, pts = sparkPoints(s, W, H, 8, 0.1), last = pts[pts.length - 1].split(',');
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3" fill="#e85d04"/></svg>';
   }
   function renderFcst(m) {
     if (m.high !== null) { setText('stat-high', m.high + '\u00B0'); }
@@ -676,7 +725,26 @@
     }
   }
   function setText2(parent, sel, t) { var e = parent.querySelector(sel); if (e && t !== null && t !== undefined) { e.textContent = t; } }
-  function renderRiver(m) { setText('river-gage', m.ft + ' ft'); setText('river-trend', m.trend); }
+  function renderRiver(m) {
+    setText('river-gage', m.ft + ' ft');
+    var word = $('river-trend'), body = $('river-trend-body'), spark = $('river-spark'), meta = $('river-spark-meta');
+    if (word) { word.textContent = m.trend; }
+    if (body && spark && m.series && m.series.length >= 4) {
+      body.className = 'river-trend-body has-spark';
+      if (word) { word.className = 'river-trend-word'; }
+      renderRiverSpark(spark, m.series);
+      if (meta) {
+        var i, mn = 1e9, mx = -1e9;
+        for (i = 0; i < m.series.length; i++) { if (m.series[i][1] < mn) { mn = m.series[i][1]; } if (m.series[i][1] > mx) { mx = m.series[i][1]; } }
+        meta.textContent = '24h: ' + mn.toFixed(2) + '\u2013' + mx.toFixed(2) + ' ft';
+      }
+    } else if (body) {
+      body.className = 'river-trend-body';
+      if (word) { word.className = 'blank river-val'; }
+      if (spark) { spark.innerHTML = ''; }
+      if (meta) { meta.textContent = ''; }
+    }
+  }
   function renderAlerts(m) {
     var e = $('alert-badge'); if (!e) { return; }
     if (m.names && m.names.length) { e.textContent = '\u26A0 ' + m.names.join(' \u00B7 '); e.style.display = 'inline-block'; }
@@ -775,7 +843,7 @@
       if (!ref) { ref = pts[0]; }
       var trend = 'steady', diff = last[1] - ref[1];
       if (last[0] - ref[0] >= 3600000) { if (diff > TREND_EPS_FT) { trend = 'rising'; } else if (diff < -TREND_EPS_FT) { trend = 'falling'; } }
-      cb(null, { ft: last[1].toFixed(2), trend: trend, at: last[0] });
+      cb(null, { ft: last[1].toFixed(2), trend: trend, at: last[0], series: pts });
     });
   }
   function fetchAlerts(cb) {
@@ -800,24 +868,36 @@
   }
 
   /* ---- G. RUN ---- */
-  var running = false;
+  var lastObsMax = null, obsBusy = false, fcstBusy = false;
   function stamp() { var l = updatedLabel(new Date().getTime()); renderUpdated(l); saveCache('upd', l); }
   function apply(key, model) { try { RENDER[key](model); saveCache(key, model); return true; } catch (e) { return false; } }
-  function refresh() {
-    if (running) { return; } running = true;
-    var pending = 3, any = false;
-    function fin() { if (--pending === 0) { if (any) { stamp(); } running = false; } }
+  function refreshObsRiver() {
+    if (obsBusy) { return; }
+    obsBusy = true;
+    var pending = 2, any = false;
+    function fin() { if (--pending === 0) { if (any) { stamp(); } obsBusy = false; } }
     fetchObs(function (e, obs) {
-      if (!e && obs && apply('obs', obs)) { any = true; }
-      fetchFcst(obs ? obs.obsMaxToday : null, function (e2, f) { if (!e2 && f && apply('fcst', f)) { any = true; } fin(); });
+      if (!e && obs && apply('obs', obs)) {
+        any = true;
+        if (obs.obsMaxToday !== null && obs.obsMaxToday !== undefined) { lastObsMax = obs.obsMaxToday; }
+      }
       fin();
     });
     fetchRiver(function (e, r) { if (!e && r && apply('river', r)) { any = true; } fin(); });
-    fetchAlerts(function (e, a) { if (!e && a) { apply('alerts', a); } });
+  }
+  function refreshFcstAlerts() {
+    if (fcstBusy) { return; }
+    fcstBusy = true;
+    var pending = 2, any = false;
+    function fin() { if (--pending === 0) { if (any) { stamp(); } fcstBusy = false; } }
+    fetchFcst(lastObsMax, function (e, f) { if (!e && f && apply('fcst', f)) { any = true; } fin(); });
+    fetchAlerts(function (e, a) { if (!e && a) { apply('alerts', a); any = true; } fin(); });
   }
   restoreCache();
-  refresh();
-  setInterval(refresh, REFRESH_MS);
+  refreshObsRiver();
+  refreshFcstAlerts();
+  setInterval(refreshObsRiver, OBS_MS);
+  setInterval(refreshFcstAlerts, FCST_MS);
 })();
 </script>
 </body>
