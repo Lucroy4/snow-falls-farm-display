@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T14:24:06-05:00",
+  "updated": "2026-12-08T14:27:17-05:00",
   "agendas": {
     "de-chem-p5": {
       "date": "2026-12-08",
@@ -163,5 +163,6 @@
   },
   "noSchool": [],
   "dayOverride": null,
-  "bellOverride": null
+  "bellOverride": null,
+  "sotdOverride": {"date": "2026-12-09", "id": "joule"}
 }

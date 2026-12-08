@@ -964,7 +964,7 @@
          Class keys: de-chem-p1, ap-chemistry, de-chem-p5, ap-physics-1. */
       var DATA_URL = "data.json";
       var DATA_KEY = "tv.data.v1";
-      var DATA = { updated: null, agendas: {}, upcoming: {}, noSchool: [], dayColors: {}, dayOverride: null, bellOverride: null };
+      var DATA = { updated: null, agendas: {}, upcoming: {}, noSchool: [], dayColors: {}, dayOverride: null, bellOverride: null, sotdOverride: null };
 
       var CLASS_LABEL = {
         "de-chem-p1": "DE Chem P1",
@@ -1006,6 +1006,18 @@
         };
       }
 
+      /* Optional data.json sotdOverride: { date: "YYYY-MM-DD", id: "<scientist id>", connection: "..." }.
+         Pins Scientist of the Day on that one ET date; ignored on any other date. */
+      function normalizeSotdOverride(ov) {
+        if (!ov || typeof ov !== "object" || Array.isArray(ov)) return null;
+        var date = String(ov.date || "");
+        var id = (ov.id == null) ? "" : String(ov.id).replace(/^\s+|\s+$/g, "");
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !id) return null;
+        var out = { date: date, id: id };
+        if (ov.connection != null && String(ov.connection).replace(/^\s+|\s+$/g, "")) out.connection = String(ov.connection).replace(/^\s+|\s+$/g, "");
+        return out;
+      }
+
       function normalizeData(d) {
         d = (d && typeof d === "object") ? d : {};
         return {
@@ -1015,7 +1027,8 @@
           noSchool: Array.isArray(d.noSchool) ? d.noSchool : [],
           dayColors: (d.dayColors && typeof d.dayColors === "object") ? d.dayColors : {},
           dayOverride: (d.dayOverride === "Green" || d.dayOverride === "Gold") ? d.dayOverride : null,
-          bellOverride: normalizeBellOverride(d.bellOverride)
+          bellOverride: normalizeBellOverride(d.bellOverride),
+          sotdOverride: normalizeSotdOverride(d.sotdOverride)
         };
       }
 
@@ -1721,6 +1734,7 @@
             lastPeriodSig = null;
             lastUpSig = null;
             tick();
+            refitSotd();
           })
           .catch(function () { /* keep the last good data */ });
       }
@@ -2040,6 +2054,9 @@
         var color = dayColor(n);
         var dayN = dayNumber(n);
         var src = sciSources(n, todayKey, color);
+        var ov = DATA.sotdOverride;
+        var ovOn = !!(ov && ov.date === todayKey);
+        var ovBest = null;
         var best = null;
         for (var i = 0; i < list.length; i++) {
           var kws = Array.isArray(list[i].keywords) ? list[i].keywords : [];
@@ -2055,11 +2072,18 @@
               if (src[s].w >= 1 && rank > topW) { topW = rank; top = src[s]; }
             }
           }
+          if (ovOn && list[i].id === ov.id) ovBest = { sci: list[i], top: top };
           /* ties: rotate by date so the same person does not always win */
           var order = ((i - dayN) % list.length + list.length) % list.length;
           if (!best || score > best.score || (score === best.score && order < best.order)) {
             best = { sci: list[i], score: score, top: top, order: order };
           }
+        }
+        /* Date-scoped override from data.json: that scientist, with today's agenda connection for
+           them if the keyword match gives one, else the override's optional connection text. */
+        if (ovBest) {
+          var ovLink = ovBest.top ? ovBest.top.cls + " \u2013 " + ovBest.top.topic : (ov.connection || null);
+          return { sci: ovBest.sci, link: ovLink };
         }
         if (best && best.score >= 2 && best.top) {
           return { sci: best.sci, link: best.top.cls + " \u2013 " + best.top.topic };
