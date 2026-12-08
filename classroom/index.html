@@ -559,6 +559,60 @@
       min-height: 0;
     }
 
+    /* Fun fact <-> Scientist of the Day: both live in the same pane, stacked in one grid
+       cell, so the pane never changes size. Only opacity changes (gentle crossfade). */
+    .card-fact .card-head h2 { display: grid; }
+    .card-fact .ft { grid-area: 1 / 1; transition: opacity 0.9s ease; }
+    .card-fact .ft-sci { opacity: 0; }
+    .card-fact.show-sotd .ft-fact { opacity: 0; }
+    .card-fact.show-sotd .ft-sci { opacity: 1; }
+    .fact-stack { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+    .fact-stack > * { grid-area: 1 / 1; min-width: 0; min-height: 0; transition: opacity 0.9s ease; }
+    .card-fact.show-sotd .fact-text { opacity: 0; }
+    .sotd { display: flex; align-items: center; gap: 0.9vw; opacity: 0; overflow: hidden; }
+    .card-fact.show-sotd .sotd { opacity: 1; }
+    .sotd-photo {
+      flex: 0 0 auto;
+      align-self: stretch;
+      width: 8.6vh;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.7vh;
+      border: 1px solid rgba(212, 160, 23, 0.55);
+      background: var(--gold-soft);
+    }
+    .sotd-photo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sotd-photo .sotd-initials {
+      display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+      align-items: center; justify-content: center;
+      font-size: 3.6vh; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-deep);
+    }
+    .sotd-photo.noimg img { display: none; }
+    .sotd-photo.noimg .sotd-initials { display: flex; }
+    .sotd-text { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; }
+    .sotd-text:before, .sotd-text:after { content: ""; flex: 1 1 0; min-height: 0; }
+    .sotd-name {
+      display: flex; align-items: baseline; gap: 0.7vw; white-space: nowrap;
+      font-size: calc(2.6vh * var(--fit, 1)); font-weight: 800; line-height: 1.12; color: var(--ink);
+    }
+    .sotd-name .sotd-n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .sotd-name .sotd-years {
+      flex: 0 0 auto; font-size: 0.74em; font-weight: 700; color: var(--gold-deep);
+      font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .sotd-disc { list-style: none; margin-top: 0.1vh; }
+    .sotd-disc li {
+      font-size: calc(2.05vh * var(--fit, 1)); font-weight: 600; line-height: 1.15; color: var(--ink);
+      padding-left: 1.1vh; position: relative;
+    }
+    .sotd-disc li:before { content: ""; position: absolute; left: 0.1vh; top: 0.62em; width: 0.55vh; height: 0.55vh; border-radius: 50%; background: var(--gold); }
+    .sotd-link {
+      margin-top: 0.15vh; font-size: calc(1.75vh * var(--fit, 1)); font-weight: 800; line-height: 1.15;
+      color: var(--green-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sotd-link[hidden] { display: none; }
+    .sotd-text > * { flex: 0 0 auto; }
+
     /* —— Mole Day tile —— */
     .card-mole {
       grid-area: mole;
@@ -801,12 +855,20 @@
       </div>
     </section>
 
-    <section class="card card-fact" aria-labelledby="fact-title">
+    <section class="card card-fact" id="fact-card" aria-labelledby="fact-title">
       <div class="card-head">
-        <h2 id="fact-title">Fun Science Fact</h2>
+        <h2 id="fact-title"><span class="ft ft-fact" id="ft-fact">Fun Science Fact</span><span class="ft ft-sci" id="ft-sci" aria-hidden="true">Scientist of the Day</span></h2>
       </div>
-      <div class="card-body">
+      <div class="card-body fact-stack">
         <p class="fact-text" id="fact-text"></p>
+        <div class="sotd" id="sotd" aria-hidden="true">
+          <div class="sotd-photo" id="sotd-photo"><img id="sotd-img" alt=""><span class="sotd-initials" id="sotd-initials"></span></div>
+          <div class="sotd-text" id="sotd-text">
+            <div class="sotd-name"><span class="sotd-n" id="sotd-name"></span><span class="sotd-years" id="sotd-years"></span></div>
+            <ul class="sotd-disc" id="sotd-disc"></ul>
+            <div class="sotd-link" id="sotd-link" hidden></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1877,6 +1939,215 @@
         document.documentElement.style.setProperty("--count-size", size + "px");
       }
 
+      /* ---- Scientist of the Day (scientists.json) ----
+         The fun-fact pane alternates between a fact and a scientist card. The scientist is
+         picked from today's agendas (class keys that meet today); with no match it falls back
+         to a rotation by date. The pick depends only on the date and today's data, so it is
+         the same all day. */
+      var SCI_URL = "scientists.json";
+      var SCI_KEY = "tv.sci.v1";
+      var SCI = [];
+      var SOTD_SHOWING = false;
+      var SOTD_PERIOD = 25 * 1000;
+      var SOTD_FORCE = null;
+
+      function cleanSci(list) {
+        var out = [];
+        if (!Array.isArray(list)) return out;
+        for (var i = 0; i < list.length; i++) {
+          var s = list[i];
+          if (!s || !s.id || !s.name || !Array.isArray(s.discoveries) || !s.discoveries.length) continue;
+          out.push(s);
+        }
+        return out;
+      }
+      function loadCachedSci() {
+        try {
+          var c = window.localStorage.getItem(SCI_KEY);
+          if (c) SCI = cleanSci(JSON.parse(c));
+        } catch (e) {}
+      }
+      function fetchSci() {
+        fetch(SCI_URL + "?_=" + Math.floor(Date.now() / 3600000), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            var list = cleanSci(d && d.scientists ? d.scientists : d);
+            if (!list.length) return;
+            SCI = list;
+            try { window.localStorage.setItem(SCI_KEY, JSON.stringify(list)); } catch (e) {}
+            preloadSotd();
+          })
+          .catch(function () { /* keep the last good list */ });
+      }
+
+      function sciEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+      var SCI_RX = {};
+      function sciRx(kw) {
+        if (!SCI_RX[kw]) {
+          var body = sciEsc(kw.toLowerCase()).replace(/(\\ |\\-)/g, "[ \\-]");
+          SCI_RX[kw] = new RegExp("(^|[^a-z0-9])" + body + "(s|es|ing|ed)?($|[^a-z0-9])");
+        }
+        return SCI_RX[kw];
+      }
+
+      /* Clean "U4D2 (Lab 6): Measuring Energy Lab (12/8)" -> "Measuring Energy Lab". */
+      function topicFromTitle(t) {
+        t = String(t || "");
+        t = t.replace(/^\s*U\d+[A-Za-z]*\d*\s*(\([^)]*\))?\s*:\s*/, "");
+        t = t.replace(/\s*\((?:[A-Za-z]+\s+)?\d{1,2}\/\d{1,2}\)\s*$/, "");
+        return t.replace(/^\s+|\s+$/g, "");
+      }
+      function topicFromUnit(u) { return String(u || "").replace(/^\s*Unit\s*\d+\s*:\s*/i, ""); }
+
+      /* Text sources for today: only classes that meet today. */
+      function sciSources(n, todayKey, color) {
+        var keys = color ? DAY_CLASSES[color] : [];
+        var src = [];
+        for (var k = 0; k < keys.length; k++) {
+          var key = keys[k], cls = CLASS_LABEL[key];
+          var a = agendaFor(key, todayKey);
+          if (a) {
+            var topic = topicFromTitle(a.title);
+            src.push({ cls: cls, topic: topic, w: 3, text: String(a.title || "") });
+            if (a.target) src.push({ cls: cls, topic: topic, w: 2, text: String(a.target) });
+            if (Array.isArray(a.agenda)) src.push({ cls: cls, topic: topic, w: 1, text: a.agenda.join(" . ") });
+            if (a.hw) src.push({ cls: cls, topic: topic, w: 0.5, text: String(a.hw) });
+          }
+          var u = DATA.upcoming ? DATA.upcoming[key] : null;
+          if (u) {
+            if (u.unit) src.push({ cls: cls, topic: topicFromUnit(u.unit), w: 0.5, text: String(u.unit) });
+            var items = Array.isArray(u.items) ? u.items : [];
+            for (var i = 0; i < items.length; i++) {
+              if (!items[i] || !items[i].label || itemEnded(items[i], n)) continue;
+              src.push({ cls: cls, topic: String(items[i].label), w: 0.5, text: String(items[i].label) });
+            }
+          }
+        }
+        for (var s = 0; s < src.length; s++) src[s].text = src[s].text.toLowerCase();
+        return src;
+      }
+
+      function dayNumber(n) { return Math.round(Date.UTC(n.year, n.month - 1, n.day) / 86400000); }
+
+      function pickScientist(date) {
+        var list = SCI;
+        if (!list.length) return null;
+        var n = etNow(date);
+        if (SOTD_FORCE) {
+          for (var f = 0; f < list.length; f++) if (list[f].id === SOTD_FORCE) return { sci: list[f], link: null };
+        }
+        var todayKey = ymdKey(n.year, n.month, n.day);
+        var color = dayColor(n);
+        var dayN = dayNumber(n);
+        var src = sciSources(n, todayKey, color);
+        var best = null;
+        for (var i = 0; i < list.length; i++) {
+          var kws = Array.isArray(list[i].keywords) ? list[i].keywords : [];
+          var score = 0, top = null, topW = -1;
+          for (var s = 0; s < src.length; s++) {
+            var hits = 0;
+            for (var k = 0; k < kws.length; k++) if (sciRx(String(kws[k])).test(src[s].text)) hits++;
+            if (hits) {
+              score += hits * src[s].w;
+              /* the connection line names the strongest agenda source (weight >= 1, then most hits);
+                 upcoming labs only add to the score */
+              var rank = src[s].w * 10 + hits;
+              if (src[s].w >= 1 && rank > topW) { topW = rank; top = src[s]; }
+            }
+          }
+          /* ties: rotate by date so the same person does not always win */
+          var order = ((i - dayN) % list.length + list.length) % list.length;
+          if (!best || score > best.score || (score === best.score && order < best.order)) {
+            best = { sci: list[i], score: score, top: top, order: order };
+          }
+        }
+        if (best && best.score >= 2 && best.top) {
+          return { sci: best.sci, link: best.top.cls + " \u2013 " + best.top.topic };
+        }
+        return { sci: list[((dayN % list.length) + list.length) % list.length], link: null };
+      }
+
+      function sciInitials(name) {
+        var parts = String(name).replace(/\(.*?\)/g, "").split(/\s+/), out = "";
+        for (var i = 0; i < parts.length; i++) {
+          if (/^[A-Za-z\u00C0-\u024F]/.test(parts[i]) && !/^(de|du|von|van|al|ibn)$/i.test(parts[i])) out += parts[i].charAt(0);
+        }
+        return (out.charAt(0) + out.charAt(out.length - 1)).toUpperCase();
+      }
+
+      function renderSotd(date) {
+        var pick = pickScientist(date);
+        if (!pick) return false;
+        var s = pick.sci;
+        var sig = s.id + "|" + (pick.link || "");
+        var host = document.getElementById("sotd");
+        var same = host.getAttribute("data-sig") === sig;
+        host.setAttribute("data-sig", sig);
+        if (!same) fillSotd(s, pick);
+        var textEl = document.getElementById("sotd-text");
+        var link = document.getElementById("sotd-link");
+        fitScale(host, function () {
+          return textEl.scrollHeight > textEl.clientHeight + 1 || textEl.scrollWidth > textEl.clientWidth + 1 ||
+            link.scrollWidth > link.clientWidth + 1;
+        });
+        return true;
+      }
+
+      function refitSotd() {
+        if (document.getElementById("sotd").getAttribute("data-sig")) renderSotd(nowDate());
+      }
+
+      function preloadSotd() {
+        var p = pickScientist(nowDate());
+        if (p && p.sci.image) { (new Image()).src = p.sci.image; }
+      }
+
+      function fillSotd(s, pick) {
+        document.getElementById("sotd-name").textContent = s.name;
+        document.getElementById("sotd-years").textContent = s.years || "";
+        var ul = document.getElementById("sotd-disc");
+        ul.innerHTML = "";
+        for (var i = 0; i < s.discoveries.length && i < 2; i++) {
+          var li = document.createElement("li");
+          li.textContent = s.discoveries[i];
+          ul.appendChild(li);
+        }
+        var link = document.getElementById("sotd-link");
+        if (pick.link) { link.textContent = "Today\u2019s connection: " + pick.link; link.hidden = false; }
+        else { link.textContent = ""; link.hidden = true; }
+        var photo = document.getElementById("sotd-photo");
+        var img = document.getElementById("sotd-img");
+        document.getElementById("sotd-initials").textContent = sciInitials(s.name);
+        photo.className = "sotd-photo" + (s.image ? "" : " noimg");
+        img.onerror = function () { photo.className = "sotd-photo noimg"; };
+        if (s.image) img.src = s.image; else img.removeAttribute("src");
+      }
+
+      /* Every SOTD_PERIOD: fact -> scientist -> next fact -> ... If scientists.json is missing
+         or empty, the pane just shows facts (a new one every other tick, about 50 s). */
+      var sotdTick = 0;
+      function cycleFactPane() {
+        var card = document.getElementById("fact-card");
+        if (!SOTD_SHOWING && SCI.length && renderSotd(nowDate())) {
+          SOTD_SHOWING = true;
+          card.className = "card card-fact show-sotd";
+          document.getElementById("sotd").setAttribute("aria-hidden", "false");
+          document.getElementById("fact-text").setAttribute("aria-hidden", "true");
+          return;
+        }
+        if (SOTD_SHOWING) {
+          SOTD_SHOWING = false;
+          card.className = "card card-fact";
+          document.getElementById("sotd").setAttribute("aria-hidden", "true");
+          document.getElementById("fact-text").removeAttribute("aria-hidden");
+        } else {
+          sotdTick++;
+          if (sotdTick % 2) return;
+        }
+        factOffset = (factOffset + 1) % FACTS.length;
+        renderFact(nowDate());
+      }
+
       function factIndex(date) {
         var today = etYmd(date);
         var start = Date.UTC(today.year, 0, 1);
@@ -1965,19 +2236,37 @@
           });
         });
         if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () { lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null; lastWxSig = null; tick(); renderWeather(); });
+          document.fonts.ready.then(function () { lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null; lastWxSig = null; tick(); renderWeather(); refitSotd(); });
         }
         window.addEventListener("resize", function () {
           lastPeriodSig = null; lastUpSig = null; lastSchoolSig = null; lastWxSig = null;
-          tick(); renderWeather();
+          tick(); renderWeather(); refitSotd();
         });
         setInterval(tick, 1000);
         setInterval(function () { fetchData(); fetchCalendar(); }, 10 * 60 * 1000);
         setInterval(fetchWeather, 30 * 60 * 1000);
-        setInterval(function () {
-          factOffset = (factOffset + 1) % FACTS.length;
-          renderFact(nowDate());
-        }, 45 * 1000);
+        /* Fun fact / Scientist of the Day. ?pane=sotd (or ?sotd=<id>) shows the card and holds it
+           (preview only); ?pane=fact holds the fact. */
+        var q = {};
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          q.pane = sp.get("pane"); q.sotd = sp.get("sotd");
+        } catch (e) {}
+        if (q.sotd) SOTD_FORCE = q.sotd;
+        loadCachedSci();
+        fetchSci();
+        setInterval(fetchSci, 6 * 3600 * 1000);
+        if (q.pane === "sotd" || q.sotd) {
+          var holdTimer = setInterval(function () {
+            if (SCI.length && renderSotd(nowDate())) {
+              SOTD_SHOWING = true;
+              document.getElementById("fact-card").className = "card card-fact show-sotd";
+              clearInterval(holdTimer);
+            }
+          }, 200);
+        } else if (q.pane !== "fact") {
+          setInterval(cycleFactPane, SOTD_PERIOD);
+        }
         /* Pick up a newly published page: reload once overnight. */
         setInterval(function () {
           if (FROZEN_NOW) return;

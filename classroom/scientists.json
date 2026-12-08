@@ -1,0 +1,1426 @@
+{
+ "updated": "2026-12-08",
+ "scientists": [
+  {
+   "id": "joule",
+   "name": "James Prescott Joule",
+   "years": "1818–1889",
+   "discoveries": [
+    "Showed heat and work are both energy",
+    "The joule, unit of energy, honors him"
+   ],
+   "keywords": [
+    "energy",
+    "heat",
+    "work-energy",
+    "calorimetry",
+    "calorie",
+    "thermal energy",
+    "conservation of energy",
+    "joule",
+    "specific heat",
+    "temperature",
+    "mechanical equivalent"
+   ],
+   "image": "scientists/joule.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Joule_James_sitting.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/James_Prescott_Joule"
+  },
+  {
+   "id": "chatelet",
+   "name": "Émilie du Châtelet",
+   "years": "1706–1749",
+   "discoveries": [
+    "Showed motion energy grows with speed²",
+    "Translated Newton's Principia to French"
+   ],
+   "keywords": [
+    "kinetic energy",
+    "energy",
+    "conservation of energy",
+    "work-energy",
+    "velocity",
+    "speed",
+    "momentum"
+   ],
+   "image": "scientists/chatelet.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Emilie_Chatelet_portrait_by_Latour.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Émilie_du_Châtelet"
+  },
+  {
+   "id": "watt",
+   "name": "James Watt",
+   "years": "1736–1819",
+   "discoveries": [
+    "Greatly improved the steam engine",
+    "The watt, unit of power, honors him"
+   ],
+   "keywords": [
+    "power",
+    "steam",
+    "engine",
+    "efficiency",
+    "work-energy",
+    "watt",
+    "horsepower",
+    "rate of energy"
+   ],
+   "image": "scientists/watt.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Watt_James_von_Breda.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/James_Watt"
+  },
+  {
+   "id": "carnot",
+   "name": "Sadi Carnot",
+   "years": "1796–1832",
+   "discoveries": [
+    "Described the ideal heat engine",
+    "Showed heat engine efficiency has a limit"
+   ],
+   "keywords": [
+    "heat engine",
+    "thermodynamics",
+    "efficiency",
+    "entropy",
+    "second law",
+    "heat",
+    "carnot",
+    "thermal"
+   ],
+   "image": "scientists/carnot.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Sadi_Carnot.jpeg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Nicolas_Léonard_Sadi_Carnot"
+  },
+  {
+   "id": "kelvin",
+   "name": "Lord Kelvin (William Thomson)",
+   "years": "1824–1907",
+   "discoveries": [
+    "Proposed the absolute temperature scale",
+    "Helped shape the laws of thermodynamics"
+   ],
+   "keywords": [
+    "temperature",
+    "kelvin",
+    "absolute zero",
+    "thermodynamics",
+    "gas laws",
+    "thermal",
+    "celsius"
+   ],
+   "image": "scientists/kelvin.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Sir_William_Thomson,_Baron_Kelvin_by_T._&_R._Annan_&_Sons.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/William_Thomson,_1st_Baron_Kelvin"
+  },
+  {
+   "id": "boltzmann",
+   "name": "Ludwig Boltzmann",
+   "years": "1844–1906",
+   "discoveries": [
+    "Linked entropy to molecular arrangements",
+    "Founded statistical mechanics"
+   ],
+   "keywords": [
+    "entropy",
+    "kinetic theory",
+    "microstate",
+    "statistical",
+    "gas",
+    "distribution",
+    "molecular motion",
+    "maxwell-boltzmann",
+    "boltzmann"
+   ],
+   "image": "scientists/boltzmann.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Boltzmann2.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ludwig_Boltzmann"
+  },
+  {
+   "id": "gibbs",
+   "name": "J. Willard Gibbs",
+   "years": "1839–1903",
+   "discoveries": [
+    "Developed Gibbs free energy",
+    "Founded chemical thermodynamics"
+   ],
+   "keywords": [
+    "free energy",
+    "gibbs",
+    "spontaneous",
+    "spontaneity",
+    "equilibrium",
+    "thermodynamics",
+    "entropy",
+    "enthalpy"
+   ],
+   "image": "scientists/gibbs.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Josiah_Willard_Gibbs_-from_MMS-.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Josiah_Willard_Gibbs"
+  },
+  {
+   "id": "black",
+   "name": "Joseph Black",
+   "years": "1728–1799",
+   "discoveries": [
+    "Discovered latent and specific heat",
+    "Identified carbon dioxide (\"fixed air\")"
+   ],
+   "keywords": [
+    "latent heat",
+    "specific heat",
+    "heat capacity",
+    "calorimetry",
+    "phase change",
+    "temperature",
+    "heat",
+    "carbon dioxide",
+    "heat transfer",
+    "thermal",
+    "calorimeter"
+   ],
+   "image": "scientists/black.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Joseph_Black_b1728.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Joseph_Black"
+  },
+  {
+   "id": "hess",
+   "name": "Germain Hess",
+   "years": "1802–1850",
+   "discoveries": [
+    "Hess's law: heat change ignores the path",
+    "Pioneer of thermochemistry"
+   ],
+   "keywords": [
+    "hess",
+    "enthalpy",
+    "thermochemistry",
+    "heat of reaction",
+    "calorimetry",
+    "energy",
+    "heat",
+    "exothermic",
+    "endothermic"
+   ],
+   "image": "scientists/hess.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Hess_Germain_Henri.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Germain_Hess"
+  },
+  {
+   "id": "lavoisier",
+   "name": "Antoine Lavoisier",
+   "years": "1743–1794",
+   "discoveries": [
+    "Conservation of mass in reactions",
+    "Showed combustion needs oxygen"
+   ],
+   "keywords": [
+    "conservation of mass",
+    "combustion",
+    "oxygen",
+    "stoichiometry",
+    "balancing",
+    "calorimeter",
+    "nomenclature"
+   ],
+   "image": "scientists/lavoisier.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:David_-_Portrait_of_Monsieur_Lavoisier_(cropped)2.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Antoine_Lavoisier"
+  },
+  {
+   "id": "galileo",
+   "name": "Galileo Galilei",
+   "years": "1564–1642",
+   "discoveries": [
+    "Showed falling objects accelerate evenly",
+    "Discovered Jupiter's four big moons"
+   ],
+   "keywords": [
+    "kinematics",
+    "acceleration",
+    "free fall",
+    "projectile",
+    "motion",
+    "inertia",
+    "velocity",
+    "gravity",
+    "parabolic",
+    "incline",
+    "trajectory"
+   ],
+   "image": "scientists/galileo.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+   "id": "newton",
+   "name": "Isaac Newton",
+   "years": "1643–1727",
+   "discoveries": [
+    "Laws of motion and universal gravity",
+    "Invented calculus; split white light"
+   ],
+   "keywords": [
+    "force",
+    "newton",
+    "motion",
+    "gravity",
+    "gravitation",
+    "momentum",
+    "acceleration",
+    "dynamics",
+    "orbit",
+    "free body",
+    "friction",
+    "inertia",
+    "laws of motion",
+    "circular motion",
+    "impulse"
+   ],
+   "image": "scientists/newton.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+   "id": "kepler",
+   "name": "Johannes Kepler",
+   "years": "1571–1630",
+   "discoveries": [
+    "Discovered three laws of planetary motion",
+    "Showed planets orbit in ellipses"
+   ],
+   "keywords": [
+    "orbit",
+    "planetary",
+    "gravity",
+    "circular motion",
+    "ellipse",
+    "gravitation",
+    "satellite",
+    "angular momentum",
+    "kepler",
+    "orbital period"
+   ],
+   "image": "scientists/kepler.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:JKepler.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+  },
+  {
+   "id": "huygens",
+   "name": "Christiaan Huygens",
+   "years": "1629–1695",
+   "discoveries": [
+    "Proposed the wave theory of light",
+    "Invented the pendulum clock"
+   ],
+   "keywords": [
+    "wave",
+    "light",
+    "pendulum",
+    "oscillation",
+    "period",
+    "collision",
+    "momentum",
+    "harmonic",
+    "diffraction",
+    "interference",
+    "huygens"
+   ],
+   "image": "scientists/huygens.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Christiaan_Huygens"
+  },
+  {
+   "id": "hooke",
+   "name": "Robert Hooke",
+   "years": "1635–1703",
+   "discoveries": [
+    "Hooke's law: force grows with stretch",
+    "Coined the word \"cell\" with a microscope"
+   ],
+   "keywords": [
+    "spring",
+    "hooke",
+    "elastic",
+    "potential energy",
+    "oscillation",
+    "harmonic",
+    "restoring force",
+    "stretch"
+   ],
+   "image": "",
+   "imageCredit": "No authenticated portrait exists; initials placeholder shown.",
+   "source": "https://en.wikipedia.org/wiki/Robert_Hooke"
+  },
+  {
+   "id": "noether",
+   "name": "Emmy Noether",
+   "years": "1882–1935",
+   "discoveries": [
+    "Symmetry gives conservation laws",
+    "Transformed abstract algebra"
+   ],
+   "keywords": [
+    "conservation",
+    "conservation of energy",
+    "conservation of momentum",
+    "momentum",
+    "symmetry",
+    "noether",
+    "angular momentum",
+    "rotation"
+   ],
+   "image": "scientists/noether.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Emmy_Noether_(3x4_cropped).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Emmy_Noether"
+  },
+  {
+   "id": "pascal",
+   "name": "Blaise Pascal",
+   "years": "1623–1662",
+   "discoveries": [
+    "Pascal's principle: pressure in fluids",
+    "The pascal, unit of pressure, honors him"
+   ],
+   "keywords": [
+    "pressure",
+    "fluid",
+    "hydraulic",
+    "pascal",
+    "gas",
+    "atmospheric pressure",
+    "barometer",
+    "vacuum"
+   ],
+   "image": "scientists/pascal.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Blaise_Pascal_Versailles,_circa_1690.JPG (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Blaise_Pascal"
+  },
+  {
+   "id": "archimedes",
+   "name": "Archimedes",
+   "years": "c. 287–212 BC",
+   "discoveries": [
+    "Buoyancy: floating objects displace fluid",
+    "Explained the law of the lever"
+   ],
+   "keywords": [
+    "buoyancy",
+    "density",
+    "lever",
+    "torque",
+    "fluid",
+    "displacement",
+    "buoyant",
+    "simple machine",
+    "floating",
+    "rotation"
+   ],
+   "image": "scientists/archimedes.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Domenico-Fetti_Archimedes_1620.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Archimedes"
+  },
+  {
+   "id": "wu",
+   "name": "Chien-Shiung Wu",
+   "years": "1912–1997",
+   "discoveries": [
+    "Showed the weak force breaks parity",
+    "Aided Manhattan Project uranium separation"
+   ],
+   "keywords": [
+    "nuclear",
+    "radioactive",
+    "beta decay",
+    "decay",
+    "weak force",
+    "radioactivity",
+    "isotope",
+    "half-life",
+    "cobalt-60"
+   ],
+   "image": "scientists/wu.jpg",
+   "imageCredit": "No known copyright restrictions. Wikimedia Commons, File:Chien-shiung_Wu_(1912-1997)_C.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Chien-Shiung_Wu"
+  },
+  {
+   "id": "rutherford",
+   "name": "Ernest Rutherford",
+   "years": "1871–1937",
+   "discoveries": [
+    "Discovered the atomic nucleus",
+    "Named alpha and beta rays; half-life"
+   ],
+   "keywords": [
+    "atom",
+    "nucleus",
+    "atomic structure",
+    "radioactive",
+    "alpha",
+    "beta",
+    "half-life",
+    "nuclear",
+    "atomic model",
+    "gold foil",
+    "decay",
+    "rutherford"
+   ],
+   "image": "scientists/rutherford.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ernest_Rutherford"
+  },
+  {
+   "id": "thomson",
+   "name": "J. J. Thomson",
+   "years": "1856–1940",
+   "discoveries": [
+    "Discovered the electron (1897)",
+    "First evidence of stable isotopes (neon)"
+   ],
+   "keywords": [
+    "electron",
+    "atom",
+    "cathode ray",
+    "charge",
+    "mass spectrometer",
+    "isotope",
+    "ion",
+    "subatomic",
+    "plum pudding",
+    "atomic structure"
+   ],
+   "image": "scientists/thomson.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:J.J_Thomson.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/J._J._Thomson"
+  },
+  {
+   "id": "bohr",
+   "name": "Niels Bohr",
+   "years": "1885–1962",
+   "discoveries": [
+    "Bohr model: electrons in energy levels",
+    "Explained hydrogen's line spectrum"
+   ],
+   "keywords": [
+    "atomic structure",
+    "electron configuration",
+    "energy level",
+    "spectrum",
+    "emission",
+    "quantum",
+    "orbital",
+    "hydrogen",
+    "bohr",
+    "photon",
+    "atomic model",
+    "line spectra"
+   ],
+   "image": "scientists/bohr.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Niels_Bohr.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Niels_Bohr"
+  },
+  {
+   "id": "curie",
+   "name": "Marie Curie",
+   "years": "1867–1934",
+   "discoveries": [
+    "Discovered polonium and radium",
+    "Nobel Prizes in physics and chemistry"
+   ],
+   "keywords": [
+    "radioactive",
+    "radioactivity",
+    "nuclear",
+    "decay",
+    "half-life",
+    "element",
+    "polonium",
+    "radium",
+    "isotope",
+    "curie"
+   ],
+   "image": "scientists/curie.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Marie_Curie_c._1920s.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+   "id": "mendeleev",
+   "name": "Dmitri Mendeleev",
+   "years": "1834–1907",
+   "discoveries": [
+    "Created the periodic table (1869)",
+    "Predicted elements not yet discovered"
+   ],
+   "keywords": [
+    "periodic",
+    "periodic table",
+    "element",
+    "periodic trends",
+    "atomic mass",
+    "atomic radius",
+    "ionization energy",
+    "electronegativity",
+    "mendeleev"
+   ],
+   "image": "scientists/mendeleev.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Dmitri_Mendeleev.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
+  },
+  {
+   "id": "moseley",
+   "name": "Henry Moseley",
+   "years": "1887–1915",
+   "discoveries": [
+    "Measured atomic number with X-rays",
+    "Atomic number orders the elements"
+   ],
+   "keywords": [
+    "atomic number",
+    "periodic",
+    "periodic table",
+    "element",
+    "x-ray",
+    "proton",
+    "nuclear charge",
+    "protons",
+    "moseley"
+   ],
+   "image": "scientists/moseley.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Henry_Moseley_(1887-1915).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Henry_Moseley"
+  },
+  {
+   "id": "dalton",
+   "name": "John Dalton",
+   "years": "1766–1844",
+   "discoveries": [
+    "Proposed the modern atomic theory",
+    "Law of partial pressures in gases"
+   ],
+   "keywords": [
+    "atom",
+    "atomic theory",
+    "partial pressure",
+    "gas",
+    "mixture",
+    "law of multiple proportions",
+    "atomic mass",
+    "dalton",
+    "stoichiometry",
+    "partial pressures"
+   ],
+   "image": "scientists/dalton.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:John_Dalton_by_Thomas_Phillips,_1835.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/John_Dalton"
+  },
+  {
+   "id": "avogadro",
+   "name": "Amedeo Avogadro",
+   "years": "1776–1856",
+   "discoveries": [
+    "Equal gas volumes, equal molecule counts",
+    "The Avogadro constant honors him"
+   ],
+   "keywords": [
+    "mole",
+    "avogadro",
+    "gas",
+    "molar volume",
+    "ideal gas",
+    "stoichiometry",
+    "molar mass",
+    "molecule",
+    "stp",
+    "gas laws"
+   ],
+   "image": "scientists/avogadro.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Amadeo_Avogadro.png (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Amedeo_Avogadro"
+  },
+  {
+   "id": "boyle",
+   "name": "Robert Boyle",
+   "years": "1627–1691",
+   "discoveries": [
+    "Boyle's law: gas pressure vs. volume",
+    "Wrote The Sceptical Chymist (1661)"
+   ],
+   "keywords": [
+    "gas",
+    "pressure",
+    "volume",
+    "boyle",
+    "ideal gas",
+    "gas laws",
+    "kinetic",
+    "vacuum"
+   ],
+   "image": "scientists/boyle.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Robert_Boyle_by_Johann_Kerseboom.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Robert_Boyle"
+  },
+  {
+   "id": "charles",
+   "name": "Jacques Charles",
+   "years": "1746–1823",
+   "discoveries": [
+    "Charles's law: gas volume vs. temperature",
+    "Piloted a hydrogen balloon (1783)"
+   ],
+   "keywords": [
+    "gas",
+    "charles",
+    "volume",
+    "temperature",
+    "gas laws",
+    "ideal gas",
+    "balloon",
+    "kelvin",
+    "thermal expansion"
+   ],
+   "image": "scientists/charles.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Portrait_du_physicien_Charles_(cropped).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Jacques_Charles"
+  },
+  {
+   "id": "gaylussac",
+   "name": "Joseph Louis Gay-Lussac",
+   "years": "1778–1850",
+   "discoveries": [
+    "Law of combining volumes of gases",
+    "His gas law links pressure, temperature"
+   ],
+   "keywords": [
+    "gas",
+    "pressure",
+    "temperature",
+    "gas laws",
+    "ideal gas",
+    "volume",
+    "combining volumes",
+    "stoichiometry"
+   ],
+   "image": "scientists/gaylussac.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Gaylussac.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Joseph_Louis_Gay-Lussac"
+  },
+  {
+   "id": "pauling",
+   "name": "Linus Pauling",
+   "years": "1901–1994",
+   "discoveries": [
+    "Explained the nature of the chemical bond",
+    "Created the electronegativity scale"
+   ],
+   "keywords": [
+    "bond",
+    "bonding",
+    "electronegativity",
+    "polarity",
+    "polar",
+    "hybridization",
+    "resonance",
+    "molecular geometry",
+    "covalent",
+    "ionic",
+    "pauling"
+   ],
+   "image": "scientists/pauling.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Linus Pauling 1962.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Linus_Pauling"
+  },
+  {
+   "id": "lewis",
+   "name": "Gilbert N. Lewis",
+   "years": "1875–1946",
+   "discoveries": [
+    "Lewis dots: bonds as shared electron pairs",
+    "Defined acids as electron-pair acceptors"
+   ],
+   "keywords": [
+    "lewis",
+    "bond",
+    "covalent",
+    "octet",
+    "acid",
+    "base",
+    "lewis structure",
+    "electron pair",
+    "valence",
+    "dot structure",
+    "bonding",
+    "lone pair"
+   ],
+   "image": "scientists/lewis.jpg",
+   "imageCredit": "CC BY 4.0, Johan Hagemeyer. Wikimedia Commons, File:Gilbert_Newton_Lewis_photo_by_Johan_Hagemeyer.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Gilbert_N._Lewis"
+  },
+  {
+   "id": "arrhenius",
+   "name": "Svante Arrhenius",
+   "years": "1859–1927",
+   "discoveries": [
+    "Arrhenius equation: heat speeds reactions",
+    "Defined acids as H⁺ producers in water"
+   ],
+   "keywords": [
+    "acid",
+    "base",
+    "kinetics",
+    "rate",
+    "activation energy",
+    "ion",
+    "electrolyte",
+    "dissociation",
+    "temperature",
+    "reaction rate",
+    "rate constant",
+    "arrhenius"
+   ],
+   "image": "scientists/arrhenius.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Arrhenius2.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Svante_Arrhenius"
+  },
+  {
+   "id": "sorensen",
+   "name": "Søren Sørensen",
+   "years": "1868–1939",
+   "discoveries": [
+    "Introduced the pH scale (1909)",
+    "Studied ions and proteins"
+   ],
+   "keywords": [
+    "ph",
+    "acid",
+    "base",
+    "buffer",
+    "titration",
+    "indicator",
+    "acidity",
+    "basic",
+    "neutralization",
+    "hydronium"
+   ],
+   "image": "scientists/sorensen.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:SPL_Sorensen.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/S._P._L._Sørensen"
+  },
+  {
+   "id": "bronsted",
+   "name": "Johannes Brønsted",
+   "years": "1879–1947",
+   "discoveries": [
+    "Acids donate protons; bases accept them",
+    "Brønsted–Lowry theory (1923)"
+   ],
+   "keywords": [
+    "acid",
+    "base",
+    "proton",
+    "conjugate",
+    "bronsted",
+    "bronsted-lowry",
+    "ph",
+    "titration",
+    "buffer",
+    "acid-base",
+    "hydronium"
+   ],
+   "image": "scientists/bronsted.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Johannes_Brønsted.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Johannes_Nicolaus_Brønsted"
+  },
+  {
+   "id": "lechatelier",
+   "name": "Henry Le Chatelier",
+   "years": "1850–1936",
+   "discoveries": [
+    "Le Chatelier's principle for equilibrium",
+    "Advanced cement and metallurgy"
+   ],
+   "keywords": [
+    "equilibrium",
+    "le chatelier",
+    "shift",
+    "reversible",
+    "equilibria",
+    "stress",
+    "ksp",
+    "keq",
+    "reaction quotient",
+    "equilibrium constant"
+   ],
+   "image": "scientists/lechatelier.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Lechatelier.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Henri_Louis_Le_Chatelier"
+  },
+  {
+   "id": "faraday",
+   "name": "Michael Faraday",
+   "years": "1791–1867",
+   "discoveries": [
+    "Discovered electromagnetic induction",
+    "Laws of electrolysis for chemical change"
+   ],
+   "keywords": [
+    "electrochemistry",
+    "electrolysis",
+    "induction",
+    "electromagnetic",
+    "magnetic",
+    "faraday",
+    "cell",
+    "charge",
+    "electrode",
+    "current",
+    "electroplating",
+    "magnetic field"
+   ],
+   "image": "scientists/faraday.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Michael_Faraday_sitting_crop.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Michael_Faraday"
+  },
+  {
+   "id": "volta",
+   "name": "Alessandro Volta",
+   "years": "1745–1827",
+   "discoveries": [
+    "Invented the first electric battery",
+    "The volt, unit of potential, honors him"
+   ],
+   "keywords": [
+    "battery",
+    "electrochemistry",
+    "voltaic",
+    "galvanic",
+    "cell",
+    "voltage",
+    "potential",
+    "redox",
+    "electrode",
+    "electric potential",
+    "emf"
+   ],
+   "image": "scientists/volta.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Alessandro_Volta.jpeg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Alessandro_Volta"
+  },
+  {
+   "id": "nernst",
+   "name": "Walther Nernst",
+   "years": "1864–1941",
+   "discoveries": [
+    "Nernst equation: voltage vs. concentration",
+    "Led to the third law of thermodynamics"
+   ],
+   "keywords": [
+    "nernst",
+    "electrochemistry",
+    "cell potential",
+    "third law",
+    "entropy",
+    "voltage",
+    "concentration",
+    "galvanic",
+    "redox",
+    "absolute zero"
+   ],
+   "image": "scientists/nernst.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Walther_Nernst_1900s.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Walther_Nernst"
+  },
+  {
+   "id": "ohm",
+   "name": "Georg Ohm",
+   "years": "1789–1854",
+   "discoveries": [
+    "Ohm's law: current = voltage ÷ resistance",
+    "The ohm, unit of resistance, honors him"
+   ],
+   "keywords": [
+    "resistance",
+    "current",
+    "circuit",
+    "ohm",
+    "voltage",
+    "resistor",
+    "electric current",
+    "conductivity"
+   ],
+   "image": "scientists/ohm.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Georg_Simon_Ohm_(1789-1854).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Georg_Ohm"
+  },
+  {
+   "id": "coulomb",
+   "name": "Charles-Augustin de Coulomb",
+   "years": "1736–1806",
+   "discoveries": [
+    "Coulomb's law: force between charges",
+    "The coulomb, unit of charge, honors him"
+   ],
+   "keywords": [
+    "charge",
+    "coulomb",
+    "electric force",
+    "electrostatic",
+    "lattice energy",
+    "ionic",
+    "electric field",
+    "static"
+   ],
+   "image": "scientists/coulomb.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Charles_de_Coulomb.png (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Charles-Augustin_de_Coulomb"
+  },
+  {
+   "id": "maxwell",
+   "name": "James Clerk Maxwell",
+   "years": "1831–1879",
+   "discoveries": [
+    "Unified electricity, magnetism and light",
+    "Maxwell–Boltzmann gas speed distribution"
+   ],
+   "keywords": [
+    "electromagnetic",
+    "light",
+    "wave",
+    "electric field",
+    "magnetic field",
+    "kinetic theory",
+    "speed distribution",
+    "gas",
+    "maxwell",
+    "molecular speeds"
+   ],
+   "image": "scientists/maxwell.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:James-Clerk-Maxwell-1831-1879.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/James_Clerk_Maxwell"
+  },
+  {
+   "id": "einstein",
+   "name": "Albert Einstein",
+   "years": "1879–1955",
+   "discoveries": [
+    "Explained the photoelectric effect",
+    "E = mc²: mass and energy are equivalent"
+   ],
+   "keywords": [
+    "photon",
+    "photoelectric",
+    "relativity",
+    "mass-energy",
+    "light",
+    "quantum",
+    "nuclear",
+    "mass defect",
+    "binding energy",
+    "brownian motion"
+   ],
+   "image": "scientists/einstein.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Albert_Einstein_Head_cleaned.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+   "id": "planck",
+   "name": "Max Planck",
+   "years": "1858–1947",
+   "discoveries": [
+    "Founded quantum theory (E = hν)",
+    "Energy comes in tiny packets: quanta"
+   ],
+   "keywords": [
+    "quantum",
+    "photon",
+    "frequency",
+    "blackbody",
+    "light",
+    "wavelength",
+    "planck",
+    "emission"
+   ],
+   "image": "scientists/planck.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Max_Planck_(1858-1947).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Max_Planck"
+  },
+  {
+   "id": "schrodinger",
+   "name": "Erwin Schrödinger",
+   "years": "1887–1961",
+   "discoveries": [
+    "Wave equation for electrons in atoms",
+    "Basis of the orbital model of the atom"
+   ],
+   "keywords": [
+    "orbital",
+    "quantum",
+    "wave function",
+    "electron configuration",
+    "atomic",
+    "schrodinger",
+    "electron",
+    "quantum number",
+    "wave"
+   ],
+   "image": "scientists/schrodinger.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Erwin_Schrödinger_-_Narodowe_Archiwum_Cyfrowe_(1-E-939).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Erwin_Schrödinger"
+  },
+  {
+   "id": "debroglie",
+   "name": "Louis de Broglie",
+   "years": "1892–1987",
+   "discoveries": [
+    "Matter has wave properties (1924)",
+    "Nobel Prize in Physics (1929)"
+   ],
+   "keywords": [
+    "wave",
+    "electron",
+    "wavelength",
+    "quantum",
+    "diffraction",
+    "de broglie",
+    "matter wave",
+    "momentum",
+    "wave-particle"
+   ],
+   "image": "scientists/debroglie.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Broglie_Big.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Louis_de_Broglie"
+  },
+  {
+   "id": "young",
+   "name": "Thomas Young",
+   "years": "1773–1829",
+   "discoveries": [
+    "Double-slit test: light is a wave",
+    "Young's modulus measures stiffness"
+   ],
+   "keywords": [
+    "wave",
+    "interference",
+    "diffraction",
+    "light",
+    "modulus",
+    "elastic",
+    "double slit",
+    "young",
+    "stiffness",
+    "wavelength"
+   ],
+   "image": "scientists/young.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Thomas Young by Briggs.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Young_(scientist)"
+  },
+  {
+   "id": "hodgkin",
+   "name": "Dorothy Hodgkin",
+   "years": "1910–1994",
+   "discoveries": [
+    "Mapped penicillin, B12 and insulin",
+    "Nobel Prize in Chemistry (1964)"
+   ],
+   "keywords": [
+    "crystal",
+    "x-ray",
+    "bonding",
+    "molecular structure",
+    "lattice",
+    "diffraction",
+    "penicillin",
+    "organic"
+   ],
+   "image": "scientists/hodgkin.jpg",
+   "imageCredit": "CC BY-SA 2.0, University of Bristol. Wikimedia Commons, File:Professor Dorothy Hodgkin.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Dorothy_Hodgkin"
+  },
+  {
+   "id": "zewail",
+   "name": "Ahmed Zewail",
+   "years": "1946–2016",
+   "discoveries": [
+    "Founded femtochemistry: filmed reactions",
+    "Nobel Prize in Chemistry (1999)"
+   ],
+   "keywords": [
+    "kinetics",
+    "reaction rate",
+    "transition state",
+    "laser",
+    "spectroscopy",
+    "bond breaking",
+    "reaction mechanism",
+    "mechanism",
+    "rate",
+    "femtosecond"
+   ],
+   "image": "scientists/zewail.jpg",
+   "imageCredit": "CC BY-SA 3.0, Douglas A. Lockard. Wikimedia Commons, File:Ahmed_Zewail_HD2009_Othmer_Gold_Medal_portrait.JPG (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ahmed_Zewail"
+  },
+  {
+   "id": "kwolek",
+   "name": "Stephanie Kwolek",
+   "years": "1923–2014",
+   "discoveries": [
+    "Kevlar: 5× stronger than steel by weight",
+    "Used in bullet-proof vests and ropes"
+   ],
+   "keywords": [
+    "polymer",
+    "material",
+    "materials",
+    "kevlar",
+    "intermolecular",
+    "hydrogen bond",
+    "fiber",
+    "bonding",
+    "strength",
+    "design"
+   ],
+   "image": "scientists/kwolek.jpg",
+   "imageCredit": "CC BY-SA 3.0, Staff photographer. Wikimedia Commons, File:Stephanie_Kwolek_1986.TIF (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Stephanie_Kwolek"
+  },
+  {
+   "id": "blodgett",
+   "name": "Katharine Blodgett",
+   "years": "1898–1979",
+   "discoveries": [
+    "Invented non-reflective \"invisible\" glass",
+    "Built films one molecular layer thick"
+   ],
+   "keywords": [
+    "thin film",
+    "interference",
+    "light",
+    "wave",
+    "reflection",
+    "coating",
+    "monolayer",
+    "material",
+    "glass",
+    "optics",
+    "refraction"
+   ],
+   "image": "scientists/blodgett.jpg",
+   "imageCredit": "No known copyright restrictions. Wikimedia Commons, File:Katharine_Burr_Blodgett_(1898-1979),_demonstrating_equipment_in_lab.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Katharine_Burr_Blodgett"
+  },
+  {
+   "id": "meitner",
+   "name": "Lise Meitner",
+   "years": "1878–1968",
+   "discoveries": [
+    "Co-discovered nuclear fission (1938–39)",
+    "Used E = mc² to explain its energy"
+   ],
+   "keywords": [
+    "nuclear",
+    "fission",
+    "binding energy",
+    "mass defect",
+    "radioactive",
+    "nuclear energy",
+    "e=mc2",
+    "meitner"
+   ],
+   "image": "scientists/meitner.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Lise_Meitner_NatGeo.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Lise_Meitner"
+  },
+  {
+   "id": "fermi",
+   "name": "Enrico Fermi",
+   "years": "1901–1954",
+   "discoveries": [
+    "Built the first nuclear reactor (1942)",
+    "Developed the theory of beta decay"
+   ],
+   "keywords": [
+    "nuclear",
+    "reactor",
+    "fission",
+    "radioactive",
+    "beta decay",
+    "chain reaction",
+    "neutron",
+    "fermi",
+    "isotope"
+   ],
+   "image": "scientists/fermi.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Enrico_Fermi_1943-49.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Enrico_Fermi"
+  },
+  {
+   "id": "payne",
+   "name": "Cecilia Payne-Gaposchkin",
+   "years": "1900–1979",
+   "discoveries": [
+    "Stars are mostly hydrogen and helium",
+    "Linked star spectra to temperature"
+   ],
+   "keywords": [
+    "hydrogen",
+    "helium",
+    "spectra",
+    "spectrum",
+    "element",
+    "star",
+    "ionization",
+    "emission",
+    "absorption",
+    "abundance",
+    "temperature"
+   ],
+   "image": "scientists/payne.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin"
+  },
+  {
+   "id": "raman",
+   "name": "C. V. Raman",
+   "years": "1888–1970",
+   "discoveries": [
+    "Discovered Raman scattering of light",
+    "Nobel Prize in Physics (1930)"
+   ],
+   "keywords": [
+    "light",
+    "scattering",
+    "spectroscopy",
+    "wave",
+    "molecular vibration",
+    "wavelength",
+    "spectrum",
+    "vibration",
+    "photon",
+    "infrared"
+   ],
+   "image": "scientists/raman.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Sir_CV_Raman.JPG (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+  },
+  {
+   "id": "haytham",
+   "name": "Ibn al-Haytham",
+   "years": "c. 965–c. 1040",
+   "discoveries": [
+    "Wrote the Book of Optics on how we see",
+    "Pioneered testing ideas by experiment"
+   ],
+   "keywords": [
+    "optics",
+    "light",
+    "reflection",
+    "refraction",
+    "lens",
+    "wave",
+    "vision",
+    "experiment",
+    "scientific method",
+    "camera"
+   ],
+   "image": "scientists/haytham.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Ibn_al-Haytham_crop.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ibn_al-Haytham"
+  },
+  {
+   "id": "molina",
+   "name": "Mario Molina",
+   "years": "1943–2020",
+   "discoveries": [
+    "Showed CFCs threaten the ozone layer",
+    "Nobel Prize in Chemistry (1995)"
+   ],
+   "keywords": [
+    "ozone",
+    "atmosphere",
+    "kinetics",
+    "gas",
+    "reaction mechanism",
+    "catalyst",
+    "cfc",
+    "radical",
+    "mechanism",
+    "atmospheric",
+    "catalysis"
+   ],
+   "image": "scientists/molina.jpg",
+   "imageCredit": "CC BY-SA 3.0, Janwikifoto. Wikimedia Commons, File:Mario_Molina_1c389_8387.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Mario_J._Molina"
+  },
+  {
+   "id": "pauli",
+   "name": "Wolfgang Pauli",
+   "years": "1900–1958",
+   "discoveries": [
+    "Exclusion principle for electrons",
+    "Predicted the neutrino (1930)"
+   ],
+   "keywords": [
+    "electron configuration",
+    "pauli",
+    "orbital",
+    "spin",
+    "exclusion",
+    "quantum number",
+    "neutrino",
+    "beta decay",
+    "electron",
+    "aufbau",
+    "hund"
+   ],
+   "image": "scientists/pauli.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Pauli.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Wolfgang_Pauli"
+  },
+  {
+   "id": "johnson",
+   "name": "Katherine Johnson",
+   "years": "1918–2020",
+   "discoveries": [
+    "Calculated NASA orbits and launch paths",
+    "Verified John Glenn's 1962 orbit math"
+   ],
+   "keywords": [
+    "orbit",
+    "trajectory",
+    "projectile",
+    "kinematics",
+    "motion",
+    "launch",
+    "space",
+    "velocity",
+    "parabola",
+    "flight",
+    "launcher",
+    "projectile motion"
+   ],
+   "image": "scientists/johnson.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Katherine_Johnson_1983.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Katherine_Johnson"
+  },
+  {
+   "id": "coriolis",
+   "name": "Gaspard-Gustave Coriolis",
+   "years": "1792–1843",
+   "discoveries": [
+    "Described the Coriolis effect",
+    "Defined work and kinetic energy (½mv²)"
+   ],
+   "keywords": [
+    "coriolis",
+    "rotation",
+    "rotating",
+    "kinetic energy",
+    "work-energy",
+    "angular",
+    "circular motion"
+   ],
+   "image": "scientists/coriolis.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Gaspard-Gustave_de_Coriolis.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Gaspard-Gustave_de_Coriolis"
+  }
+ ]
+}
