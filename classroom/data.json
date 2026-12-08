@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T07:13:13-05:00",
+  "updated": "2026-12-08T14:24:06-05:00",
   "agendas": {
     "de-chem-p5": {
       "date": "2026-12-08",
@@ -41,8 +41,9 @@
       "unit": "Unit 3: Work, Energy, and Power",
       "items": [
         {
-          "when": "Thu 12/18",
-          "label": "Unit 3 Exam"
+          "when": "Fri 12/11",
+          "label": "Unit 3 Exam",
+          "date": "2026-12-11"
         }
       ]
     },
