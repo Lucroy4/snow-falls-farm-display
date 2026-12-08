@@ -1,27 +1,28 @@
 {
-  "updated": "2026-12-08T07:00:49-05:00",
+  "updated": "2026-12-08T07:13:13-05:00",
   "agendas": {
     "de-chem-p5": {
-      "date": "2026-12-04",
-      "title": "U4D1: Phases of Matter (Friday 12/4)",
-      "targetLabel": "Success Criteria",
-      "target": "I will understand the molecular level organization of phases.",
+      "date": "2026-12-08",
+      "title": "U4D2 (Lab 6): Measuring Energy Lab (12/8)",
       "agenda": [
-        "Unit 4 Pretest (See attached link, Password: energy). This is to see what previous knowledge you have on the topic.",
-        "Problem of the day. Draw the three major phases on page 2. You will come back to this later when you complete the notes.",
-        "Notes: Solids, Liquids, and Gases (Attached)."
-      ],
-      "hw": "Pages 3+4 in the booklet and take a look at the Day 2 lab (See other post)."
+        "In this experiment you will be creating a procedure (with a partner) to measure energy of a reaction. This will be based on heating water. When heating a material we can use the amount of energy it gains to figure out how much energy the reaction created. We will be measuring this lab with the unit of calorie. 1 calorie is the amount of heat required to warm 1 gram of water 1 degree Celsius. Use this idea to construct your lab and measure the energy of the reaction.",
+        "Complete in the attached document for next class. We will be using temperature probes for measuring temperature for several labs in a row. To access this on your ipads you will need to add vernier graphical analysis from self serve service.",
+        "When we are done we will share each groups data in the included Energy Lab Data google sheet.",
+        "Complete and turn in the completed lab before the due date for grading."
+      ]
     },
     "ap-physics-1": {
-      "date": "2026-12-04",
-      "title": "U3D5 (Lab 13): Project Design, Projectile Motion (Friday 12/4)",
-      "targetLabel": "Project",
-      "target": "Launch Day is Friday 12/4!",
+      "date": "2026-12-08",
+      "title": "U3T: Test Review (Tuesday 12/8)",
+      "targetLabel": "Learning Target",
+      "target": "I can analyze and predict the motion of objects by applying the work-energy theorem and understanding how work, energy, and power are related in physical systems",
       "agenda": [
-        "Design, build, and test a projectile launcher that can most accurately hit three randomly assigned target distances between 1–10 meters.",
-        "Use principles of two-dimensional motion, vector components, kinematics, and experimental design to predict and verify projectile range."
-      ]
+        "Complete lab write up for projectile launcher (see other post).",
+        "Complete questions in the review for Unit 3.",
+        "Look at solutions for questions (MCQ and FRQ).",
+        "Questions about review."
+      ],
+      "hw": "Complete projectile motion project (turn in on google classroom), review for Unit 3 Exam (test is on Thursday 12/18)."
     },
     "advisory": {
       "date": "2026-12-08",
@@ -40,24 +41,37 @@
       "unit": "Unit 3: Work, Energy, and Power",
       "items": [
         {
-          "when": "Today 12/4",
-          "label": "Lab #13: Project Design: Projectile Motion"
-        },
-        {
-          "when": "Next",
-          "label": "Unit 3 Test Review"
+          "when": "Thu 12/18",
+          "label": "Unit 3 Exam"
         }
       ]
     },
     "ap-chemistry": {
-      "unit": "Unit 3: Intermolecular Forces and Properties",
-      "items": []
+      "unit": "Unit 4: Chemical Reactions",
+      "items": [
+        {
+          "when": "Next",
+          "label": "Lab 10: Stoichiometry of a Reaction"
+        },
+        {
+          "when": "Next",
+          "label": "Lab 11: Oxidation of H2O2"
+        },
+        {
+          "when": "Next",
+          "label": "Lab 12: Standardization of NaOH"
+        },
+        {
+          "when": "Next",
+          "label": "Review and Exam"
+        }
+      ]
     },
     "de-chem-p1": {
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
         {
-          "when": "Next",
+          "when": "Wed 12/9",
           "label": "Measuring Energy Lab"
         },
         {
@@ -77,10 +91,6 @@
     "de-chem-p5": {
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
-        {
-          "when": "Next",
-          "label": "Measuring Energy Lab"
-        },
         {
           "when": "Next",
           "label": "Calorimetry Lab"
