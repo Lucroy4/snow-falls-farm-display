@@ -1,39 +1,15 @@
 {
-  "updated": "2026-12-08T14:27:17-05:00",
+  "updated": "2026-12-09T07:12:05-05:00",
   "agendas": {
-    "de-chem-p5": {
-      "date": "2026-12-08",
-      "title": "U4D2 (Lab 6): Measuring Energy Lab (12/8)",
+    "de-chem-p1": {
+      "date": "2026-12-09",
+      "title": "U4D2 (Lab 6): Measuring Energy Lab (12/9)",
       "agenda": [
         "In this experiment you will be creating a procedure (with a partner) to measure energy of a reaction. This will be based on heating water. When heating a material we can use the amount of energy it gains to figure out how much energy the reaction created. We will be measuring this lab with the unit of calorie. 1 calorie is the amount of heat required to warm 1 gram of water 1 degree Celsius. Use this idea to construct your lab and measure the energy of the reaction.",
         "Complete in the attached document for next class. We will be using temperature probes for measuring temperature for several labs in a row. To access this on your ipads you will need to add vernier graphical analysis from self serve service.",
         "When we are done we will share each groups data in the included Energy Lab Data google sheet.",
         "Complete and turn in the completed lab before the due date for grading."
       ]
-    },
-    "ap-physics-1": {
-      "date": "2026-12-08",
-      "title": "U3T: Test Review (Tuesday 12/8)",
-      "targetLabel": "Learning Target",
-      "target": "I can analyze and predict the motion of objects by applying the work-energy theorem and understanding how work, energy, and power are related in physical systems",
-      "agenda": [
-        "Complete lab write up for projectile launcher (see other post).",
-        "Complete questions in the review for Unit 3.",
-        "Look at solutions for questions (MCQ and FRQ).",
-        "Questions about review."
-      ],
-      "hw": "Complete projectile motion project (turn in on google classroom), review for Unit 3 Exam (test is on Thursday 12/18)."
-    },
-    "advisory": {
-      "date": "2026-12-08",
-      "title": "Senior Advisory (Tuesday 12/8)",
-      "targetLabel": "Note",
-      "target": "Senior Project meeting in the Forum is cancelled today",
-      "agenda": [
-        "Go over the December Senior Project slideshow",
-        "PDF of the slideshow goes to students at 7:45 AM"
-      ],
-      "hw": ""
     }
   },
   "upcoming": {
@@ -71,10 +47,6 @@
     "de-chem-p1": {
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
-        {
-          "when": "Wed 12/9",
-          "label": "Measuring Energy Lab"
-        },
         {
           "when": "Next",
           "label": "Calorimetry Lab"
