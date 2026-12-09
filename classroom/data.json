@@ -86,7 +86,29 @@
           "label": "Student spirit week",
           "date": "2026-12-07",
           "endDate": "2026-12-11",
-          "cls": "School"
+          "cls": "School",
+          "days": [
+            {
+              "date": "2026-12-07",
+              "theme": "PJ Day"
+            },
+            {
+              "date": "2026-12-08",
+              "theme": "Christmas in July"
+            },
+            {
+              "date": "2026-12-09",
+              "theme": "Ugly Sweater"
+            },
+            {
+              "date": "2026-12-10",
+              "theme": "Winter Sports"
+            },
+            {
+              "date": "2026-12-11",
+              "theme": "Snow Out"
+            }
+          ]
         },
         {
           "when": "Fri 12/4",
