@@ -215,7 +215,7 @@
       min-height: 0;
       margin-top: var(--gap);
       display: grid;
-      grid-template-columns: 1.55fr 1.48fr 1.12fr;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.91fr) minmax(0, 1.12fr);
       grid-template-rows: minmax(0, 1.22fr) minmax(0, 1.22fr) minmax(0, 0.58fr);
       grid-template-areas:
         "schedule period  happen"
@@ -283,7 +283,7 @@
 
     /* —— Schedule —— */
     .card-schedule { grid-area: schedule; padding: 0.65vh 0.65vw 0.5vh; }
-    .card-schedule h2 { color: var(--green-deep); font-size: 3.2vh; }
+    .card-schedule h2 { color: var(--green-deep); font-size: 3vh; }
 
     .sched-list {
       list-style: none;
@@ -297,7 +297,8 @@
 
     .sched-list li {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.1vh;
       align-items: center;
       gap: 0.6vw;
       padding: 0.35vh 0.55vw;
@@ -314,7 +315,7 @@
       font-variant-numeric: lining-nums tabular-nums;
       font-feature-settings: "lnum" 1, "tnum" 1;
       white-space: nowrap;
-      font-size: 3.25vh;
+      font-size: 2.8vh;
     }
 
     .sched-list li.is-now {
@@ -778,7 +779,7 @@
   <main>
     <section class="card card-schedule" aria-labelledby="sched-title">
       <div class="card-head">
-        <h2 id="sched-title">Today’s Bell Schedule</h2>
+        <h2 id="sched-title">Bell Schedule</h2>
         <span class="sched-note" id="sched-note" hidden></span>
         <span class="day-chip" id="sched-day"></span>
       </div>
