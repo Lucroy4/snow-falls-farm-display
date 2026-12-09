@@ -27,8 +27,9 @@
       "unit": "Unit 4: Chemical Reactions",
       "items": [
         {
-          "when": "Next",
-          "label": "Lab 10: Stoichiometry of a Reaction"
+          "when": "Thu 12/10",
+          "label": "Lab 10: Stoichiometry of a Reaction",
+          "date": "2026-12-10"
         },
         {
           "when": "Next",
@@ -136,5 +137,8 @@
   "noSchool": [],
   "dayOverride": null,
   "bellOverride": null,
-  "sotdOverride": {"date": "2026-12-09", "id": "joule"}
+  "sotdOverride": {
+    "date": "2026-12-09",
+    "id": "joule"
+  }
 }

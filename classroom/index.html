@@ -1575,6 +1575,48 @@
         return itemPast(it && it.when, n);
       }
 
+      /* "Fri 12/11" from an ISO date. */
+      function isoShort(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+        if (!m) return "";
+        var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+        return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()] + " " + (+m[2]) + "/" + (+m[3]);
+      }
+
+      /* Badge text for a lab/event item. An item with a real ISO date field and a "when" that has no
+         date in it (blank or "Next") shows its date: "Fri 12/11", or "12/7-12/11" for a range.
+         A "when" that already carries an M/D date is shown as written. */
+      function upWhen(it) {
+        var when = String((it && it.when) || "");
+        if (/\d{1,2}\/\d{1,2}/.test(when)) return when;
+        var a = isoShort(it && it.date);
+        if (!a) return when;
+        var b = isoShort(it && it.endDate);
+        if (b && b !== a) return a.split(" ")[1] + "\u2013" + b.split(" ")[1];
+        return a;
+      }
+
+      /* Rows for an event's daily themes: today's (or the next upcoming day's) plus the day after. */
+      function themeRows(ev, n) {
+        var days = ev && Array.isArray(ev.days) ? ev.days : [];
+        var today = ymdKey(n.year, n.month, n.day);
+        var list = [];
+        for (var i = 0; i < days.length; i++) {
+          var dd = days[i];
+          if (dd && dd.theme && /^\d{4}-\d{2}-\d{2}$/.test(String(dd.date || "")) && String(dd.date) >= today) list.push(dd);
+        }
+        list.sort(function (x, y) { return String(x.date) < String(y.date) ? -1 : 1; });
+        var rows = [];
+        for (var j = 0; j < list.length && rows.length < 2; j++) {
+          var iso = String(list[j].date);
+          rows.push({
+            when: iso === today ? "Today " + isoShort(iso).split(" ")[1] : isoShort(iso),
+            label: "Spirit week: " + String(list[j].theme)
+          });
+        }
+        return rows;
+      }
+
       var lastUpSig = null;
       function renderUpcoming(n, color) {
         var useColor = color || nextSchoolColor(n);
@@ -1586,22 +1628,29 @@
           for (var i = 0; i < list.length; i++) {
             var it = list[i];
             if (!it || !it.label || itemEnded(it, n)) continue;
-            items.push({ cls: CLASS_LABEL[keys[k]], when: String(it.when || ""), label: String(it.label) });
+            items.push({ cls: CLASS_LABEL[keys[k]], when: upWhen(it), label: String(it.label) });
           }
         }
+        var themeItems = [];
         var evBlock = DATA.upcoming && DATA.upcoming.events;
         var evList = (evBlock && Array.isArray(evBlock.items)) ? evBlock.items
           : (Array.isArray(evBlock) ? evBlock : []);
         for (var e = 0; e < evList.length; e++) {
           var ev = evList[e];
           if (!ev || !ev.label || itemEnded(ev, n)) continue;
-          items.push({
-            cls: String(ev.cls || ev.group || "School"),
-            when: String(ev.when || ""),
-            label: String(ev.label)
-          });
+          var evCls = String(ev.cls || ev.group || "School");
+          /* Optional daily themes (e.g. spirit week): "days":[{"date":"YYYY-MM-DD","theme":"..."}].
+             Show today's theme (or the next upcoming day's) and the day after it, one row each. */
+          var dayRows = themeRows(ev, n);
+          if (dayRows.length) {
+            for (var q = 0; q < dayRows.length; q++) {
+              themeItems.push({ cls: evCls, when: dayRows[q].when, label: dayRows[q].label });
+            }
+            continue;
+          }
+          items.push({ cls: evCls, when: upWhen(ev), label: String(ev.label) });
         }
-        items = items.slice(0, 8);
+        items = themeItems.concat(items).slice(0, 8);
         var sig = JSON.stringify(items);
         if (sig === lastUpSig) return;
         lastUpSig = sig;
