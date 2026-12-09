@@ -10,6 +10,20 @@
         "When we are done we will share each groups data in the included Energy Lab Data google sheet.",
         "Complete and turn in the completed lab before the due date for grading."
       ]
+    },
+    "ap-chemistry": {
+      "date": "2026-12-09",
+      "title": "U4D2: Aqueous and Net Ionic Reactions (Wednesday 12/9)",
+      "targetLabel": "Success Criteria",
+      "target": "Using the reactants I will be able to determine the resulting products in a precipitation reaction.",
+      "agenda": [
+        "Check HW from day one.",
+        "Complete first periodic table and ion test (see other post).",
+        "Class opener and questions for day 2.",
+        "Notes: Solubility and Net Ionic Equation Notes.",
+        "Practice with Net Ionic Equations."
+      ],
+      "hw": "Read chapter/section 4.1-4.4 pg 428, complete questions 15,17,19,21,23, and complete pre-lab for lab 10 (see other post)"
     }
   },
   "upcoming": {
