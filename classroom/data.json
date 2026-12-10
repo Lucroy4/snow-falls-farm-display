@@ -138,8 +138,14 @@
         },
         {
           "when": "Thu 12/10",
-          "label": "Mitchell Scholarship meeting, 9 AM, E118 (seniors)",
+          "label": "Mitchell Scholarship meeting, 9 AM, E118 (seniors: bring iPad, notepad, pen)",
           "date": "2026-12-10",
+          "cls": "Jr/Sr"
+        },
+        {
+          "when": "Fri 12/11",
+          "label": "UMaine Top Scholars application final deadline (seniors)",
+          "date": "2026-12-11",
           "cls": "Jr/Sr"
         },
         {
