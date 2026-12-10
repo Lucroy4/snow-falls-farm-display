@@ -1,29 +1,14 @@
 {
-  "updated": "2026-12-09T07:12:05-05:00",
+  "updated": "2026-12-10T07:15:00-05:00",
   "agendas": {
-    "de-chem-p1": {
-      "date": "2026-12-09",
-      "title": "U4D2 (Lab 6): Measuring Energy Lab (12/9)",
-      "agenda": [
-        "In this experiment you will be creating a procedure (with a partner) to measure energy of a reaction. This will be based on heating water. When heating a material we can use the amount of energy it gains to figure out how much energy the reaction created. We will be measuring this lab with the unit of calorie. 1 calorie is the amount of heat required to warm 1 gram of water 1 degree Celsius. Use this idea to construct your lab and measure the energy of the reaction.",
-        "Complete in the attached document for next class. We will be using temperature probes for measuring temperature for several labs in a row. To access this on your ipads you will need to add vernier graphical analysis from self serve service.",
-        "When we are done we will share each groups data in the included Energy Lab Data google sheet.",
-        "Complete and turn in the completed lab before the due date for grading."
-      ]
-    },
     "ap-chemistry": {
-      "date": "2026-12-09",
-      "title": "U4D2: Aqueous and Net Ionic Reactions (Wednesday 12/9)",
-      "targetLabel": "Success Criteria",
-      "target": "Using the reactants I will be able to determine the resulting products in a precipitation reaction.",
+      "date": "2026-12-10",
+      "title": "U4D3 (Lab 10): Stoichiometry of a Chemical Reaction (12/10)",
       "agenda": [
-        "Check HW from day one.",
-        "Complete first periodic table and ion test (see other post).",
-        "Class opener and questions for day 2.",
-        "Notes: Solubility and Net Ionic Equation Notes.",
-        "Practice with Net Ionic Equations."
-      ],
-      "hw": "Read chapter/section 4.1-4.4 pg 428, complete questions 15,17,19,21,23, and complete pre-lab for lab 10 (see other post)"
+        "Have the pre-lab questions done before class on Tuesday (which is mostly graphing) along with purpose, hypothesis, the procedure, and data tables.",
+        "To make the graph you need to use desmos (https://www.desmos.com/calculator/eadvgrmxtt).",
+        "Lab Groups: Group 1: Tristan Atwell and Grady Miller; Group 2: Rowan O'Hanlon and Idella Merrill; Group 3: Lucas Im, Asher Roy, and Elja Partridge"
+      ]
     }
   },
   "upcoming": {
@@ -96,7 +81,7 @@
     "events": {
       "items": [
         {
-          "when": "12/7–12/11",
+          "when": "12/7\u201312/11",
           "label": "Student spirit week",
           "date": "2026-12-07",
           "endDate": "2026-12-11",
@@ -150,12 +135,12 @@
         },
         {
           "when": "Fri 12/11",
-          "label": "NHS Snow Ball Dance, 7–9 PM, gym ($5)",
+          "label": "NHS Snow Ball Dance, 7\u20139 PM, gym ($5)",
           "date": "2026-12-11",
           "cls": "School"
         },
         {
-          "when": "Dec 21–22",
+          "when": "Dec 21\u201322",
           "label": "Last days of classes before winter break",
           "date": "2026-12-21",
           "endDate": "2026-12-22",
