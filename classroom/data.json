@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:15:00-05:00",
+  "updated": "2026-12-10T08:46:00-05:00",
   "agendas": {
     "ap-chemistry": {
       "date": "2026-12-10",
@@ -9,6 +9,17 @@
         "To make the graph you need to use desmos (https://www.desmos.com/calculator/eadvgrmxtt).",
         "Lab Groups: Group 1: Tristan Atwell and Grady Miller; Group 2: Rowan O'Hanlon and Idella Merrill; Group 3: Lucas Im, Asher Roy, and Elja Partridge"
       ]
+    },
+    "de-chem-p1": {
+      "date": "2026-12-10",
+      "title": "U4D2.5: Energy of a Reaction (12/10)",
+      "targetLabel": "Success Criteria",
+      "target": "I can rationalize the energy of a reaction.",
+      "agenda": [
+        "Report data from D2 energy in the spreadsheet on assignment.",
+        "Mini Lab: Energies effect on temperature (Not formal)."
+      ],
+      "hw": "Complete lab write up and turn in on the google classroom."
     }
   },
   "upcoming": {
@@ -81,7 +92,7 @@
     "events": {
       "items": [
         {
-          "when": "12/7\u201312/11",
+          "when": "12/7–12/11",
           "label": "Student spirit week",
           "date": "2026-12-07",
           "endDate": "2026-12-11",
@@ -135,12 +146,12 @@
         },
         {
           "when": "Fri 12/11",
-          "label": "NHS Snow Ball Dance, 7\u20139 PM, gym ($5)",
+          "label": "NHS Snow Ball Dance, 7–9 PM, gym ($5)",
           "date": "2026-12-11",
           "cls": "School"
         },
         {
-          "when": "Dec 21\u201322",
+          "when": "Dec 21–22",
           "label": "Last days of classes before winter break",
           "date": "2026-12-21",
           "endDate": "2026-12-22",
