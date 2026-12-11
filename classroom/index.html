@@ -755,6 +755,211 @@
       white-space: nowrap;
     }
     .sched-note[hidden] { display: none; }
+
+    /* —— Test Timer (draft) —— */
+    header { position: relative; }
+    .timer-btn {
+      position: absolute;
+      left: 45.5%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: inherit;
+      font-size: 1.9vh;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 160, 23, 0.55);
+      border-radius: 999px;
+      padding: 1.0vh 1.2vw;
+      min-width: 5.5vw;
+      line-height: 1.1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .timer-btn.is-on {
+      color: #3d2a00;
+      background: linear-gradient(180deg, #ffe9a3 0%, #f0c44a 100%);
+      border-color: #d4a017;
+    }
+    .timer-btn:focus-visible { outline: 0.3vh solid var(--gold-bright); outline-offset: 0.2vh; }
+
+    .test-timer {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.8vh;
+    }
+    .test-timer[hidden] { display: none; }
+    .card-happen.timer-mode #up-body { display: none; }
+    .card-happen.timer-mode .card-head { align-items: center; }
+
+    .tt-exit {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 1.8vh;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: #f3f3f3;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 999px;
+      padding: 0.45vh 0.7vw;
+      line-height: 1.2;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .tt-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6vh;
+    }
+    .tt-status {
+      font-size: 2.3vh;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.1;
+      min-height: 2.6vh;
+    }
+    .tt-display {
+      font-size: 17vh;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .tt-display.is-long { font-size: 12.5vh; }
+    .test-timer.is-paused .tt-display { color: var(--gold-deep); }
+    .test-timer.is-warn .tt-display { color: #b3261e; }
+
+    .tt-setup {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7vh;
+    }
+    .tt-setup[hidden], .tt-run[hidden], .tt-done[hidden] { display: none; }
+    .tt-adjust {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5vw;
+    }
+    .tt-field {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.4vw;
+    }
+    .tt-field input {
+      width: 5.2em;
+      font-family: inherit;
+      font-size: 4.2vh;
+      font-weight: 800;
+      text-align: center;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid rgba(212, 160, 23, 0.7);
+      border-radius: 0.8vh;
+      padding: 0.2vh 0.2vw;
+      -moz-appearance: textfield;
+      appearance: textfield;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .tt-field input::-webkit-outer-spin-button,
+    .tt-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .tt-unit {
+      font-size: 2.2vh;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tt-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 2.6vh;
+      line-height: 1.1;
+      border-radius: 1vh;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+      color: var(--ink);
+      min-height: 5.6vh;
+      padding: 0.6vh 0.4vw;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .tt-btn:active { transform: translateY(0.15vh); }
+    .tt-btn.tt-primary {
+      color: #0a3a18;
+      background: linear-gradient(180deg, #9be6a8 0%, #3daf5c 100%);
+      border-color: #2a8a40;
+      font-size: 3.4vh;
+      min-height: 7vh;
+    }
+    .tt-btn.tt-gold {
+      color: #5c3d00;
+      background: linear-gradient(180deg, #ffe9a3 0%, #f0c44a 100%);
+      border-color: #d4a017;
+      font-size: 3.2vh;
+      min-height: 6.6vh;
+    }
+    .tt-run {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5vw;
+      transition: opacity 0.3s;
+    }
+    .test-timer.is-running .tt-run { opacity: 0.7; }
+    .test-timer.is-running .tt-run:hover,
+    .test-timer.is-running .tt-run:focus-within { opacity: 1; }
+    .tt-done {
+      flex: 0 0 auto;
+      text-align: center;
+      font-size: 2.6vh;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111;
+      padding: 1.2vh 0;
+    }
+
+    /* Time's up: panel flashes white, plus a soft flash around the screen edge. */
+    .card-happen.timer-done { cursor: pointer; }
+    .card-happen.timer-done.flash-on {
+      background: #ffffff !important;
+      box-shadow: 0 0 0 0.6vh #ffffff, 0 0 3vh rgba(255, 255, 255, 0.9);
+    }
+    .card-happen.timer-done.flash-on .tt-status { color: #b3261e; }
+    .test-timer.is-done .tt-display { color: #b3261e; font-size: 9vh; letter-spacing: 0; }
+    #timer-edge {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      box-shadow: inset 0 0 0 0.7vh rgba(255, 255, 255, 0.95), inset 0 0 3.2vh 0.6vh rgba(255, 255, 255, 0.55);
+      transition: opacity 0.18s linear;
+    }
+    #timer-edge.flash-on { opacity: 1; }
   </style>
 <style>body{background-image:url("bg-aurora.svg") !important;background-size:cover !important;} .card{background:rgba(255,253,247,0.70) !important;backdrop-filter:blur(2px);}</style></head>
 <body>
@@ -770,6 +975,7 @@
       <div class="countdown-class" id="countdown-class"></div>
       <div class="countdown-time nums" id="countdown-time"></div>
     </div>
+    <button type="button" class="timer-btn" id="timer-btn" aria-pressed="false">Timer</button>
     <div class="clock-block">
       <div id="clock" class="nums"></div>
       <div id="date" class="nums"></div>
@@ -829,6 +1035,7 @@
     <section class="card card-happen" aria-labelledby="happen-title">
       <div class="card-head">
         <h2 id="happen-title">Upcoming Labs &amp; Tests</h2>
+        <button type="button" class="tt-exit" id="tt-exit" hidden>Exit</button>
       </div>
       <div class="card-body" id="up-body">
         <ul class="up-list" id="up-list"></ul>
@@ -837,7 +1044,32 @@
           <ul id="school-list"></ul>
         </div>
       </div>
-    </section>
+          <div class="test-timer" id="test-timer" hidden>
+        <div class="tt-stage">
+          <div class="tt-status" id="tt-status">Set the time</div>
+          <div class="tt-display nums" id="tt-display" aria-live="off">45:00</div>
+        </div>
+        <div class="tt-setup" id="tt-setup">
+          <div class="tt-adjust">
+            <button type="button" class="tt-btn" data-adj="-5">&minus;5</button>
+            <button type="button" class="tt-btn" data-adj="-1">&minus;1</button>
+            <button type="button" class="tt-btn" data-adj="1">+1</button>
+            <button type="button" class="tt-btn" data-adj="5">+5</button>
+          </div>
+          <label class="tt-field">
+            <input type="number" id="tt-minutes" min="1" max="600" step="1" inputmode="numeric" value="45" aria-label="Timer minutes" />
+            <span class="tt-unit">min</span>
+          </label>
+          <button type="button" class="tt-btn tt-primary" id="tt-start">Start</button>
+        </div>
+        <div class="tt-run" id="tt-run" hidden>
+          <button type="button" class="tt-btn tt-gold" id="tt-pause">Pause</button>
+          <button type="button" class="tt-btn" id="tt-reset">Reset</button>
+          <button type="button" class="tt-btn" id="tt-end">End</button>
+        </div>
+        <div class="tt-done" id="tt-done" hidden>Tap anywhere to dismiss</div>
+      </div>
+</section>
 
     <section class="card card-weather" aria-labelledby="wx-title">
       <div class="card-head">
@@ -2345,7 +2577,11 @@
         setInterval(function () {
           if (FROZEN_NOW) return;
           var n = etNow(new Date());
-          if (n.hour === 3 && Date.now() - LOADED_AT > 6 * 3600 * 1000) window.location.reload();
+          if (n.hour === 3 && Date.now() - LOADED_AT > 6 * 3600 * 1000) {
+            /* Don't reload while the test timer is open; try again next minute. */
+            var tt = document.querySelector(".card-happen.timer-mode");
+            if (!tt) window.location.reload();
+          }
         }, 60 * 1000);
       }
 
@@ -2354,6 +2590,262 @@
       } else {
         start();
       }
+    })();
+  </script>
+  <div id="timer-edge" aria-hidden="true"></div>
+  <script>
+    /* —— Test Timer (draft) ——
+       Takes over the "Upcoming Labs & Tests" panel. Silent: flashes white at 0:00.
+       State is kept in localStorage so a reload keeps a running timer. */
+    (function () {
+      var STATE_KEY = "classroomTestTimer.v1";
+      var DUR_KEY = "classroomTestTimer.lastMinutes";
+      var DEFAULT_MIN = 45, MIN_MIN = 1, MAX_MIN = 600;
+      var STALE_MS = 12 * 3600 * 1000;
+
+      var card = document.querySelector(".card-happen");
+      var title = document.getElementById("happen-title");
+      var btn = document.getElementById("timer-btn");
+      var exitBtn = document.getElementById("tt-exit");
+      var panel = document.getElementById("test-timer");
+      if (!card || !btn || !panel) return;
+      var statusEl = document.getElementById("tt-status");
+      var display = document.getElementById("tt-display");
+      var setupEl = document.getElementById("tt-setup");
+      var runEl = document.getElementById("tt-run");
+      var doneEl = document.getElementById("tt-done");
+      var minutesEl = document.getElementById("tt-minutes");
+      var startBtn = document.getElementById("tt-start");
+      var pauseBtn = document.getElementById("tt-pause");
+      var resetBtn = document.getElementById("tt-reset");
+      var endBtn = document.getElementById("tt-end");
+      var edge = document.getElementById("timer-edge");
+
+      /* state: open (bool), phase: setup | running | paused | done,
+         minutes, endAt (ms epoch, running), remainMs (paused) */
+      var st = { open: false, phase: "setup", minutes: DEFAULT_MIN, endAt: null, remainMs: null };
+      var preview = false;
+      var tickTimer = null, flashTimer = null, flashOn = false;
+
+      function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+      function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+      function clampMinutes(v) {
+        v = Math.round(Number(v));
+        if (!isFinite(v)) return DEFAULT_MIN;
+        return Math.min(MAX_MIN, Math.max(MIN_MIN, v));
+      }
+
+      function save() {
+        if (preview) return;
+        lsSet(STATE_KEY, JSON.stringify({ open: st.open, phase: st.phase, minutes: st.minutes,
+          endAt: st.endAt, remainMs: st.remainMs, savedAt: Date.now() }));
+        if (st.phase === "setup") lsSet(DUR_KEY, String(st.minutes));
+      }
+
+      function load() {
+        var last = parseFloat(lsGet(DUR_KEY));
+        if (isFinite(last)) st.minutes = clampMinutes(last);
+        var raw = lsGet(STATE_KEY);
+        if (!raw) return;
+        try {
+          var s = JSON.parse(raw);
+          if (!s || typeof s !== "object") return;
+          if (isFinite(s.minutes)) st.minutes = clampMinutes(s.minutes);
+          st.open = !!s.open;
+          st.phase = (s.phase === "running" || s.phase === "paused" || s.phase === "done") ? s.phase : "setup";
+          st.endAt = isFinite(s.endAt) ? s.endAt : null;
+          st.remainMs = isFinite(s.remainMs) ? s.remainMs : null;
+          if (st.phase === "running" && !st.endAt) st.phase = "setup";
+          /* Forget a timer that finished long ago (e.g. left flashing overnight). */
+          if (st.phase === "running" && Date.now() > st.endAt + STALE_MS) { st.phase = "setup"; st.open = false; }
+          if (st.phase === "done" && st.endAt && Date.now() > st.endAt + STALE_MS) { st.phase = "setup"; st.open = false; }
+        } catch (e) {}
+      }
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function fmt(ms) {
+        var total = Math.max(0, Math.ceil(ms / 1000));
+        var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+        return h > 0 ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s);
+      }
+
+      function remaining() {
+        if (st.phase === "running") return st.endAt - Date.now();
+        if (st.phase === "paused") return st.remainMs;
+        if (st.phase === "done") return 0;
+        return st.minutes * 60000;
+      }
+
+      function stopFlash() {
+        if (flashTimer) { clearInterval(flashTimer); flashTimer = null; }
+        flashOn = false;
+        card.classList.remove("flash-on");
+        if (edge) edge.classList.remove("flash-on");
+      }
+      function startFlash() {
+        if (flashTimer) return;
+        flashOn = true;
+        card.classList.add("flash-on");
+        if (edge) edge.classList.add("flash-on");
+        flashTimer = setInterval(function () {
+          flashOn = !flashOn;
+          card.classList.toggle("flash-on", flashOn);
+          if (edge) edge.classList.toggle("flash-on", flashOn);
+        }, 550);
+      }
+
+      function render() {
+        var on = st.open;
+        card.classList.toggle("timer-mode", on);
+        panel.hidden = !on;
+        exitBtn.hidden = !on;
+        title.textContent = on ? "Test Timer" : "Upcoming Labs & Tests";
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        card.classList.toggle("timer-done", on && st.phase === "done");
+
+        panel.classList.toggle("is-running", st.phase === "running");
+        panel.classList.toggle("is-paused", st.phase === "paused");
+        panel.classList.toggle("is-done", st.phase === "done");
+
+        setupEl.hidden = st.phase !== "setup";
+        runEl.hidden = !(st.phase === "running" || st.phase === "paused");
+        doneEl.hidden = st.phase !== "done";
+        pauseBtn.textContent = st.phase === "paused" ? "Resume" : "Pause";
+
+        if (st.phase === "setup" && document.activeElement !== minutesEl) minutesEl.value = String(st.minutes);
+
+        var rem = remaining();
+        var text = st.phase === "done" ? "Time\u2019s up" : fmt(rem);
+        if (display.textContent !== text) display.textContent = text;
+        display.classList.toggle("is-long", st.phase !== "done" && text.length > 5);
+        panel.classList.toggle("is-warn", st.phase === "running" && rem <= 60000);
+
+        var label = { setup: "Set the time", running: "Time left", paused: "Paused", done: "Pencils down" }[st.phase] || "";
+        if (statusEl.textContent !== label) statusEl.textContent = label;
+
+        if (on && st.phase === "done") startFlash(); else stopFlash();
+      }
+
+      function checkDone() {
+        if (st.phase === "running" && Date.now() >= st.endAt) {
+          st.phase = "done";
+          save();
+        }
+      }
+
+      function loop() {
+        checkDone();
+        render();
+      }
+
+      function ensureLoop() {
+        if (tickTimer) return;
+        tickTimer = setInterval(loop, 250);
+      }
+
+      function setMinutes(v) {
+        if (st.phase !== "setup") return;
+        st.minutes = clampMinutes(v);
+        minutesEl.value = String(st.minutes);
+        save();
+        render();
+      }
+
+      function openTimer() { st.open = true; save(); ensureLoop(); render(); }
+      function closeTimer() {
+        /* Exit stops any running/flashing timer and returns the panel. */
+        st.open = false;
+        st.phase = "setup";
+        st.endAt = null;
+        st.remainMs = null;
+        save();
+        render();
+      }
+
+      btn.addEventListener("click", function () { if (st.open) closeTimer(); else openTimer(); });
+      exitBtn.addEventListener("click", function () { closeTimer(); });
+
+      var adj = setupEl.querySelectorAll("[data-adj]");
+      for (var i = 0; i < adj.length; i++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var base = st.minutes;
+            var typed = parseFloat(minutesEl.value);
+            if (isFinite(typed)) base = clampMinutes(typed);
+            setMinutes(base + parseInt(b.getAttribute("data-adj"), 10));
+          });
+        })(adj[i]);
+      }
+      minutesEl.addEventListener("input", function () {
+        var v = parseFloat(minutesEl.value);
+        if (isFinite(v) && v >= MIN_MIN) { st.minutes = clampMinutes(v); save(); render(); }
+      });
+      minutesEl.addEventListener("change", function () { setMinutes(minutesEl.value); });
+      minutesEl.addEventListener("blur", function () { minutesEl.value = String(st.minutes); });
+
+      startBtn.addEventListener("click", function () {
+        var v = parseFloat(minutesEl.value);
+        if (isFinite(v)) st.minutes = clampMinutes(v);
+        if (!preview) lsSet(DUR_KEY, String(st.minutes));
+        st.phase = "running";
+        st.endAt = Date.now() + st.minutes * 60000;
+        st.remainMs = null;
+        minutesEl.blur();
+        save(); ensureLoop(); render();
+      });
+      pauseBtn.addEventListener("click", function () {
+        if (st.phase === "running") {
+          checkDone();
+          if (st.phase === "running") { st.remainMs = Math.max(0, st.endAt - Date.now()); st.phase = "paused"; }
+        } else if (st.phase === "paused") {
+          st.endAt = Date.now() + st.remainMs;
+          st.remainMs = null;
+          st.phase = "running";
+        }
+        save(); render();
+      });
+      resetBtn.addEventListener("click", function () {
+        st.phase = "setup"; st.endAt = null; st.remainMs = null;
+        save(); render();
+      });
+      endBtn.addEventListener("click", function () {
+        st.phase = "setup"; st.endAt = null; st.remainMs = null;
+        save(); render();
+      });
+
+      /* Time's up: any tap on the panel dismisses the flash and goes back to setup. */
+      card.addEventListener("click", function (e) {
+        if (!st.open || st.phase !== "done") return;
+        if (e.target === exitBtn) return;
+        st.phase = "setup"; st.endAt = null; st.remainMs = null;
+        save(); render();
+      });
+
+      /* Coming back from sleep / background tab: recompute right away. */
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) loop(); });
+
+      /* Preview only: ?timer=setup | running | paused | done forces a state without saving. */
+      function applyPreview() {
+        var q = null;
+        try { q = new URLSearchParams(window.location.search).get("timer"); } catch (e) {}
+        if (q !== "setup" && q !== "running" && q !== "paused" && q !== "done") return;
+        preview = true;
+        st.open = true;
+        st.minutes = DEFAULT_MIN;
+        st.phase = q;
+        st.endAt = null; st.remainMs = null;
+        if (q === "running") st.endAt = Date.now() + (32 * 60 + 15) * 1000 + 500;
+        if (q === "paused") st.remainMs = (32 * 60 + 15) * 1000;
+        if (q === "done") st.endAt = Date.now();
+      }
+
+      load();
+      applyPreview();
+      checkDone();
+      ensureLoop();
+      render();
     })();
   </script>
 </body>
