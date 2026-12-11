@@ -1,23 +1,26 @@
 {
-  "updated": "2026-12-10T08:46:00-05:00",
+  "updated": "2026-12-11T07:20:00-05:00",
   "agendas": {
-    "ap-chemistry": {
-      "date": "2026-12-10",
-      "title": "U4D3 (Lab 10): Stoichiometry of a Chemical Reaction (12/10)",
+    "ap-physics-1": {
+      "date": "2026-12-11",
+      "title": "U3T: Unit 3 Exam, Work, Energy, and Power (Friday 12/11)",
+      "targetLabel": "Learning Target",
+      "target": "I can analyze and predict the motion of objects by applying the work-energy theorem and understanding how work, energy, and power are related in physical systems.",
       "agenda": [
-        "Have the pre-lab questions done before class on Tuesday (which is mostly graphing) along with purpose, hypothesis, the procedure, and data tables.",
-        "To make the graph you need to use desmos (https://www.desmos.com/calculator/eadvgrmxtt).",
-        "Lab Groups: Group 1: Tristan Atwell and Grady Miller; Group 2: Rowan O'Hanlon and Idella Merrill; Group 3: Lucas Im, Asher Roy, and Elja Partridge"
-      ]
+        "Questions from the Review (20 min)",
+        "MCQ: Complete multiple choice questions 1–20 (45 min).",
+        "FRQ: Complete the 4 structured response questions (45 min): 1. Block and Spring; 2. Jumping Toy Experiment; 3. Fan Cart on a Track; 4. Roller Coaster"
+      ],
+      "hw": "Complete lab write ups for Unit 3."
     },
-    "de-chem-p1": {
-      "date": "2026-12-10",
-      "title": "U4D2.5: Energy of a Reaction (12/10)",
+    "de-chem-p5": {
+      "date": "2026-12-11",
+      "title": "U4D2.5: Energy of a Reaction (12/11)",
       "targetLabel": "Success Criteria",
       "target": "I can rationalize the energy of a reaction.",
       "agenda": [
         "Report data from D2 energy in the spreadsheet on assignment.",
-        "Mini Lab: Energies effect on temperature (Not formal)."
+        "Mini Lab: Energies effect on temperature (Not formal). Complete in packet (page 7)."
       ],
       "hw": "Complete lab write up and turn in on the google classroom."
     }
