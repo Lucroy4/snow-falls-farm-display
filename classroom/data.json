@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T07:20:00-05:00",
+  "updated": "2026-12-14T07:20:00-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-11",
@@ -23,6 +23,31 @@
         "Mini Lab: Energies effect on temperature (Not formal). Complete in packet (page 7)."
       ],
       "hw": "Complete lab write up and turn in on the google classroom."
+    },
+    "de-chem-p1": {
+      "date": "2026-12-14",
+      "title": "U4D3: Temperature and Energy (12/14)",
+      "targetLabel": "Success Criteria",
+      "target": "I can rationalize the difference between temperature and energy.",
+      "agenda": [
+        "Discuss Mini lab (completed last class) and questions.",
+        "Notes: Temperature and Energy (see attached below).",
+        "Practice with temperature and energy conversions."
+      ],
+      "hw": "Page 9"
+    },
+    "ap-chemistry": {
+      "date": "2026-12-14",
+      "title": "U4D4: Oxidation Reduction Reactions (Monday 12/14)",
+      "targetLabel": "Success Criteria",
+      "target": "From reactants I can complete a oxidation reduction reaction and determine what is oxidized and reduced.",
+      "agenda": [
+        "Complete the next periodic table quiz (Number 3)",
+        "Think about it and Introductory activity for Oxidation Reduction Reactions.",
+        "Notes: Redox Reactions",
+        "Practice: Oxidation numbers and Redox Reactions"
+      ],
+      "hw": "Reading, questions, lab work (complete lab 10 and work on pre-lab for lab 11, see other post), and periodic table test studying/completing."
     }
   },
   "upcoming": {
@@ -39,11 +64,6 @@
     "ap-chemistry": {
       "unit": "Unit 4: Chemical Reactions",
       "items": [
-        {
-          "when": "Thu 12/10",
-          "label": "Lab 10: Stoichiometry of a Reaction",
-          "date": "2026-12-10"
-        },
         {
           "when": "Next",
           "label": "Lab 11: Oxidation of H2O2"
