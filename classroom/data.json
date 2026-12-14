@@ -191,6 +191,12 @@
           "label": "Scholarship recommendation requests (most senior deadlines)",
           "date": "2027-01-01",
           "cls": "Jr/Sr"
+        },
+        {
+          "when": "Thu 5/14",
+          "label": "Community Service Day (sophomores & juniors)",
+          "date": "2027-05-14",
+          "cls": "Jr/Sr"
         }
       ]
     }
@@ -199,7 +205,8 @@
   "dayOverride": null,
   "bellOverride": null,
   "sotdOverride": {
-    "date": "2026-12-09",
-    "id": "joule"
+    "date": "2026-12-14",
+    "id": "lavoisier",
+    "connection": "Lavoisier showed that burning and rusting are reactions with oxygen, which he named."
   }
 }
