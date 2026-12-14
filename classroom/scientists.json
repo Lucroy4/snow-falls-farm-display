@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-14",
  "scientists": [
   {
    "id": "joule",
@@ -25,6 +25,27 @@
    "image": "scientists/joule.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Joule_James_sitting.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/James_Prescott_Joule"
+  },
+  {
+   "id": "franklin",
+   "name": "Rosalind Franklin",
+   "years": "1920–1958",
+   "discoveries": [
+    "Her X-ray images revealed DNA's helix",
+    "Also studied coal and virus structures"
+   ],
+   "keywords": [
+    "dna",
+    "x-ray",
+    "crystallography",
+    "diffraction",
+    "double helix",
+    "molecular structure",
+    "graphite"
+   ],
+   "image": "scientists/franklin.jpg",
+   "imageCredit": "CC BY-SA 4.0, MRC Laboratory of Molecular Biology. Wikimedia Commons, File:Rosalind_Franklin_(retouched).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Rosalind_Franklin"
   },
   {
    "id": "chatelet",
@@ -70,6 +91,27 @@
    "source": "https://en.wikipedia.org/wiki/James_Watt"
   },
   {
+   "id": "julian",
+   "name": "Percy Julian",
+   "years": "1899–1975",
+   "discoveries": [
+    "Made cortisone from soybean compounds",
+    "Synthesized physostigmine for glaucoma"
+   ],
+   "keywords": [
+    "synthesis",
+    "organic",
+    "steroid",
+    "soybean",
+    "hormone",
+    "pharmaceutical",
+    "cortisone"
+   ],
+   "image": "scientists/julian.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Percy_Lavon_Julian_(1899-1975)_portrait.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Percy_Lavon_Julian"
+  },
+  {
    "id": "carnot",
    "name": "Sadi Carnot",
    "years": "1796–1832",
@@ -111,6 +153,27 @@
    "image": "scientists/kelvin.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Sir_William_Thomson,_Baron_Kelvin_by_T._&_R._Annan_&_Sons.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/William_Thomson,_1st_Baron_Kelvin"
+  },
+  {
+   "id": "carver",
+   "name": "George Washington Carver",
+   "years": "c. 1864–1943",
+   "discoveries": [
+    "Taught crop rotation to restore soil",
+    "Developed many peanut and sweet potato uses"
+   ],
+   "keywords": [
+    "agriculture",
+    "soil",
+    "nitrogen",
+    "crop",
+    "fertilizer",
+    "peanut",
+    "nitrogen fixation"
+   ],
+   "image": "scientists/carver.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:George_Washington_Carver_c1910_-_Restoration.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/George_Washington_Carver"
   },
   {
    "id": "boltzmann",
@@ -156,6 +219,28 @@
    "image": "scientists/gibbs.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Josiah_Willard_Gibbs_-from_MMS-.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Josiah_Willard_Gibbs"
+  },
+  {
+   "id": "ball",
+   "name": "Alice Ball",
+   "years": "1892–1916",
+   "discoveries": [
+    "Made the leprosy treatment injectable",
+    "First woman chemistry instructor at Hawaii"
+   ],
+   "keywords": [
+    "ester",
+    "esters",
+    "extraction",
+    "medicine",
+    "drug",
+    "oil",
+    "solubility",
+    "leprosy"
+   ],
+   "image": "scientists/ball.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Alice_Augusta_Ball.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Alice_Ball"
   },
   {
    "id": "black",
@@ -206,6 +291,28 @@
    "source": "https://en.wikipedia.org/wiki/Germain_Hess"
   },
   {
+   "id": "jemison",
+   "name": "Mae Jemison",
+   "years": "b. 1956",
+   "discoveries": [
+    "First Black woman in space, 1992",
+    "Chemical engineer and physician"
+   ],
+   "keywords": [
+    "space",
+    "orbit",
+    "astronaut",
+    "microgravity",
+    "free fall",
+    "weightless",
+    "engineering",
+    "shuttle"
+   ],
+   "image": "scientists/jemison.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Mae_Carol_Jemison.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Mae_Jemison"
+  },
+  {
    "id": "lavoisier",
    "name": "Antoine Lavoisier",
    "years": "1743–1794",
@@ -250,6 +357,27 @@
    "image": "scientists/galileo.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+   "id": "jcbose",
+   "name": "Jagadish Chandra Bose",
+   "years": "1858–1937",
+   "discoveries": [
+    "Pioneered radio and microwave research",
+    "Showed plants respond to stimuli"
+   ],
+   "keywords": [
+    "radio",
+    "microwave",
+    "electromagnetic",
+    "radio wave",
+    "crescograph",
+    "millimeter wave",
+    "detector"
+   ],
+   "image": "scientists/jcbose.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:J.C.Bose.JPG (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Jagadish_Chandra_Bose"
   },
   {
    "id": "newton",
@@ -305,6 +433,26 @@
    "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
   },
   {
+   "id": "tuyouyou",
+   "name": "Tu Youyou",
+   "years": "b. 1930",
+   "discoveries": [
+    "Discovered artemisinin, a malaria drug",
+    "Shared the 2015 Nobel Prize in Medicine"
+   ],
+   "keywords": [
+    "artemisinin",
+    "malaria",
+    "extraction",
+    "natural product",
+    "drug",
+    "solvent"
+   ],
+   "image": "scientists/tuyouyou.jpg",
+   "imageCredit": "CC BY 2.0, Bengt Nyman from Vaxholm, Sweden. Wikimedia Commons, File:D810_4987_Tu_Youyou,_medicine_(22945001843)_(cropped).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Tu_Youyou"
+  },
+  {
    "id": "huygens",
    "name": "Christiaan Huygens",
    "years": "1629–1695",
@@ -352,6 +500,26 @@
    "source": "https://en.wikipedia.org/wiki/Robert_Hooke"
   },
   {
+   "id": "west",
+   "name": "Gladys West",
+   "years": "b. 1930",
+   "discoveries": [
+    "Modeled Earth's shape for satellites",
+    "Her math underpins GPS accuracy"
+   ],
+   "keywords": [
+    "gps",
+    "satellite",
+    "geodesy",
+    "orbit",
+    "navigation",
+    "relativity"
+   ],
+   "image": "scientists/west.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:181206-F-DT527-087_(cropped).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Gladys_West"
+  },
+  {
    "id": "noether",
    "name": "Emmy Noether",
    "years": "1882–1935",
@@ -394,6 +562,26 @@
    "image": "scientists/pascal.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Blaise_Pascal_Versailles,_circa_1690.JPG (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Blaise_Pascal"
+  },
+  {
+   "id": "drew",
+   "name": "Charles Drew",
+   "years": "1904–1950",
+   "discoveries": [
+    "Pioneered large-scale blood banks",
+    "Showed plasma outlasts whole blood in storage"
+   ],
+   "keywords": [
+    "blood",
+    "plasma",
+    "storage",
+    "transfusion",
+    "blood bank",
+    "hemoglobin"
+   ],
+   "image": "scientists/drew.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Portrait_of_Charles_Drew.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Charles_R._Drew"
   },
   {
    "id": "archimedes",
@@ -441,6 +629,27 @@
    "image": "scientists/wu.jpg",
    "imageCredit": "No known copyright restrictions. Wikimedia Commons, File:Chien-shiung_Wu_(1912-1997)_C.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Chien-Shiung_Wu"
+  },
+  {
+   "id": "just",
+   "name": "Ernest Everett Just",
+   "years": "1883–1941",
+   "discoveries": [
+    "Pioneered studies of egg fertilization",
+    "Showed the cell surface shapes development"
+   ],
+   "keywords": [
+    "fertilization",
+    "cell",
+    "embryo",
+    "development",
+    "membrane",
+    "cytoplasm",
+    "osmosis"
+   ],
+   "image": "scientists/just.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:ErnestEverettJust1925.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ernest_Everett_Just"
   },
   {
    "id": "rutherford",
@@ -493,6 +702,25 @@
    "source": "https://en.wikipedia.org/wiki/J._J._Thomson"
   },
   {
+   "id": "ochoa",
+   "name": "Ellen Ochoa",
+   "years": "b. 1958",
+   "discoveries": [
+    "First Hispanic woman in space, 1993",
+    "Engineer with optical-system patents"
+   ],
+   "keywords": [
+    "optics",
+    "optical",
+    "laser",
+    "space",
+    "shuttle"
+   ],
+   "image": "scientists/ochoa.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Ellen_Ochoa.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ellen_Ochoa"
+  },
+  {
    "id": "bohr",
    "name": "Niels Bohr",
    "years": "1885–1962",
@@ -543,6 +771,26 @@
    "source": "https://en.wikipedia.org/wiki/Marie_Curie"
   },
   {
+   "id": "sajackson",
+   "name": "Shirley Ann Jackson",
+   "years": "b. 1946",
+   "discoveries": [
+    "First Black woman with an MIT doctorate",
+    "First woman to chair the U.S. NRC"
+   ],
+   "keywords": [
+    "semiconductor",
+    "theoretical physics",
+    "condensed matter",
+    "telecommunications",
+    "nuclear regulation",
+    "materials"
+   ],
+   "image": "scientists/sajackson.jpg",
+   "imageCredit": "CC BY-SA 2.0, World Economic Forum. Wikimedia Commons, File:Shirley_Ann_Jackson_World_Economic_Forum_2010.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Shirley_Ann_Jackson"
+  },
+  {
    "id": "mendeleev",
    "name": "Dmitri Mendeleev",
    "years": "1834–1907",
@@ -587,6 +835,26 @@
    "image": "scientists/moseley.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Henry_Moseley_(1887-1915).jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Henry_Moseley"
+  },
+  {
+   "id": "latimer",
+   "name": "Lewis Latimer",
+   "years": "1848–1928",
+   "discoveries": [
+    "Improved carbon filaments for light bulbs",
+    "Drew patent sketches for Bell's telephone"
+   ],
+   "keywords": [
+    "filament",
+    "light bulb",
+    "incandescent",
+    "electric light",
+    "patent",
+    "carbon filament"
+   ],
+   "image": "scientists/latimer.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Lewis_latimer.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Lewis_Howard_Latimer"
   },
   {
    "id": "dalton",
@@ -637,6 +905,28 @@
    "source": "https://en.wikipedia.org/wiki/Amedeo_Avogadro"
   },
   {
+   "id": "doudna",
+   "name": "Jennifer Doudna",
+   "years": "b. 1964",
+   "discoveries": [
+    "Co-developed CRISPR gene editing",
+    "Shared the 2020 Nobel Prize in Chemistry"
+   ],
+   "keywords": [
+    "dna",
+    "rna",
+    "crispr",
+    "enzyme",
+    "gene",
+    "genetic",
+    "biochemistry",
+    "protein"
+   ],
+   "image": "scientists/doudna.jpg",
+   "imageCredit": "CC BY-SA 4.0, Christopher Michel. Wikimedia Commons, File:Jennifer_Doudna_by_Christopher_Michel_in_2023_01.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Jennifer_Doudna"
+  },
+  {
    "id": "boyle",
    "name": "Robert Boyle",
    "years": "1627–1691",
@@ -682,6 +972,27 @@
    "source": "https://en.wikipedia.org/wiki/Jacques_Charles"
   },
   {
+   "id": "maathai",
+   "name": "Wangari Maathai",
+   "years": "1940–2011",
+   "discoveries": [
+    "Founded Kenya's Green Belt Movement",
+    "First African woman Nobel Peace laureate"
+   ],
+   "keywords": [
+    "ecology",
+    "ecosystem",
+    "environment",
+    "trees",
+    "deforestation",
+    "conservation",
+    "climate"
+   ],
+   "image": "scientists/maathai.jpg",
+   "imageCredit": "CC BY-SA 2.0, Kingkongphoto & www.celebrity-photos.com. Wikimedia Commons, File:Wangari_Maathai_in_2001.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Wangari_Maathai"
+  },
+  {
    "id": "gaylussac",
    "name": "Joseph Louis Gay-Lussac",
    "years": "1778–1850",
@@ -702,6 +1013,27 @@
    "image": "scientists/gaylussac.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Gaylussac.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Joseph_Louis_Gay-Lussac"
+  },
+  {
+   "id": "lovelace",
+   "name": "Ada Lovelace",
+   "years": "1815–1852",
+   "discoveries": [
+    "Published the first computer algorithm",
+    "Saw that machines could go beyond math"
+   ],
+   "keywords": [
+    "algorithm",
+    "computer",
+    "computing",
+    "program",
+    "programming",
+    "calculation",
+    "analytical engine"
+   ],
+   "image": "scientists/lovelace.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ada_Lovelace"
   },
   {
    "id": "pauling",
@@ -755,6 +1087,28 @@
    "source": "https://en.wikipedia.org/wiki/Gilbert_N._Lewis"
   },
   {
+   "id": "lamarr",
+   "name": "Hedy Lamarr",
+   "years": "1914–2000",
+   "discoveries": [
+    "Co-patented frequency hopping, 1942",
+    "Spread-spectrum ideas power Wi-Fi today"
+   ],
+   "keywords": [
+    "frequency",
+    "radio",
+    "signal",
+    "wireless",
+    "spread spectrum",
+    "encryption",
+    "radio wave",
+    "communication"
+   ],
+   "image": "scientists/lamarr.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Hedy_Lamarr_Publicity_Photo_for_The_Heavenly_Body_1944.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Hedy_Lamarr"
+  },
+  {
    "id": "arrhenius",
    "name": "Svante Arrhenius",
    "years": "1859–1927",
@@ -805,6 +1159,28 @@
    "source": "https://en.wikipedia.org/wiki/S._P._L._Sørensen"
   },
   {
+   "id": "chawla",
+   "name": "Kalpana Chawla",
+   "years": "1962–2003",
+   "discoveries": [
+    "First Indian-born woman in space, 1997",
+    "Shuttle robotic-arm operator, STS-87"
+   ],
+   "keywords": [
+    "aerospace",
+    "shuttle",
+    "flight",
+    "aerodynamics",
+    "propulsion",
+    "space",
+    "orbit",
+    "drag"
+   ],
+   "image": "scientists/chawla.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Kalpana_Chawla,_NASA_photo_portrait_in_orange_suit.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Kalpana_Chawla"
+  },
+  {
    "id": "bronsted",
    "name": "Johannes Brønsted",
    "years": "1879–1947",
@@ -852,6 +1228,28 @@
    "image": "scientists/lechatelier.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Lechatelier.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Henri_Louis_Le_Chatelier"
+  },
+  {
+   "id": "mcclintock",
+   "name": "Barbara McClintock",
+   "years": "1902–1992",
+   "discoveries": [
+    "Discovered jumping genes in corn",
+    "Won the 1983 Nobel Prize in Medicine"
+   ],
+   "keywords": [
+    "gene",
+    "genetics",
+    "chromosome",
+    "dna",
+    "inheritance",
+    "transposon",
+    "heredity",
+    "genome"
+   ],
+   "image": "scientists/mcclintock.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Barbara_McClintock_(1902-1992)_shown_in_her_laboratory_in_1947.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Barbara_McClintock"
   },
   {
    "id": "faraday",
@@ -905,6 +1303,26 @@
    "source": "https://en.wikipedia.org/wiki/Alessandro_Volta"
   },
   {
+   "id": "leavitt",
+   "name": "Henrietta Leavitt",
+   "years": "1868–1921",
+   "discoveries": [
+    "Linked Cepheid star pulses to brightness",
+    "Her law lets us measure cosmic distances"
+   ],
+   "keywords": [
+    "variable star",
+    "cepheid",
+    "luminosity",
+    "brightness",
+    "parallax",
+    "inverse square"
+   ],
+   "image": "scientists/leavitt.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Henrietta_Swan_Leavitt.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt"
+  },
+  {
    "id": "nernst",
    "name": "Walther Nernst",
    "years": "1864–1941",
@@ -949,6 +1367,26 @@
    "image": "scientists/ohm.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Georg_Simon_Ohm_(1789-1854).jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Georg_Ohm"
+  },
+  {
+   "id": "bellburnell",
+   "name": "Jocelyn Bell Burnell",
+   "years": "b. 1943",
+   "discoveries": [
+    "Discovered the first pulsars, 1967",
+    "Found them as a graduate student"
+   ],
+   "keywords": [
+    "pulsar",
+    "neutron star",
+    "radio telescope",
+    "radio astronomy",
+    "astronomy",
+    "radio wave"
+   ],
+   "image": "scientists/bellburnell.jpg",
+   "imageCredit": "CC BY-SA 3.0, Astronomical Institute, Academy of Sciences of the Czech Republic; derivative work by Anrie. Wikimedia Commons, File:Launch_of_IYA_2009,_Paris_-_Grygar,_Bell_Burnell_cropped.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell"
   },
   {
    "id": "coulomb",
@@ -997,6 +1435,28 @@
    "source": "https://en.wikipedia.org/wiki/James_Clerk_Maxwell"
   },
   {
+   "id": "carson",
+   "name": "Rachel Carson",
+   "years": "1907–1964",
+   "discoveries": [
+    "Wrote Silent Spring, 1962",
+    "Warned how pesticides harm ecosystems"
+   ],
+   "keywords": [
+    "pesticide",
+    "ddt",
+    "environmental",
+    "pollution",
+    "ecosystem",
+    "food chain",
+    "bioaccumulation",
+    "toxic"
+   ],
+   "image": "scientists/carson.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Rachel-Carson.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Rachel_Carson"
+  },
+  {
    "id": "einstein",
    "name": "Albert Einstein",
    "years": "1879–1955",
@@ -1041,6 +1501,27 @@
    "image": "scientists/planck.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Max_Planck_(1858-1947).jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Max_Planck"
+  },
+  {
+   "id": "goeppertmayer",
+   "name": "Maria Goeppert Mayer",
+   "years": "1906–1972",
+   "discoveries": [
+    "Proposed the nuclear shell model",
+    "Won the 1963 Nobel Prize in Physics"
+   ],
+   "keywords": [
+    "nuclear shell",
+    "magic number",
+    "nucleus",
+    "nuclear",
+    "shell model",
+    "nuclear structure",
+    "isotope"
+   ],
+   "image": "scientists/goeppertmayer.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Maria_Goeppert-Mayer.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Maria_Goeppert_Mayer"
   },
   {
    "id": "schrodinger",
@@ -1089,6 +1570,27 @@
    "source": "https://en.wikipedia.org/wiki/Louis_de_Broglie"
   },
   {
+   "id": "anning",
+   "name": "Mary Anning",
+   "years": "1799–1847",
+   "discoveries": [
+    "Unearthed ichthyosaur and plesiosaur fossils",
+    "Fossil hunter at Lyme Regis, England"
+   ],
+   "keywords": [
+    "fossil",
+    "paleontology",
+    "geologic time",
+    "sedimentary",
+    "extinct",
+    "dinosaur",
+    "geology"
+   ],
+   "image": "scientists/anning.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Mary_Anning_painting.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Mary_Anning"
+  },
+  {
    "id": "young",
    "name": "Thomas Young",
    "years": "1773–1829",
@@ -1133,6 +1635,26 @@
    "image": "scientists/hodgkin.jpg",
    "imageCredit": "CC BY-SA 2.0, University of Bristol. Wikimedia Commons, File:Professor Dorothy Hodgkin.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Dorothy_Hodgkin"
+  },
+  {
+   "id": "yonath",
+   "name": "Ada Yonath",
+   "years": "b. 1939",
+   "discoveries": [
+    "Mapped the ribosome's 3D structure",
+    "Won the 2009 Nobel Prize in Chemistry"
+   ],
+   "keywords": [
+    "ribosome",
+    "crystallography",
+    "protein",
+    "antibiotic",
+    "x-ray diffraction",
+    "molecular structure"
+   ],
+   "image": "scientists/yonath.jpg",
+   "imageCredit": "CC BY-SA 3.0, Staff photographer. Wikimedia Commons, File:Ada_Yonath_2013_January_CHF.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Ada_Yonath"
   },
   {
    "id": "zewail",
@@ -1183,6 +1705,27 @@
    "source": "https://en.wikipedia.org/wiki/Stephanie_Kwolek"
   },
   {
+   "id": "salam",
+   "name": "Abdus Salam",
+   "years": "1926–1996",
+   "discoveries": [
+    "Helped unify weak and electromagnetic forces",
+    "First Pakistani Nobel winner, 1979"
+   ],
+   "keywords": [
+    "electroweak",
+    "weak force",
+    "unification",
+    "symmetry",
+    "gauge",
+    "particle physics",
+    "fundamental force"
+   ],
+   "image": "scientists/salam.jpg",
+   "imageCredit": "CC BY-SA 3.0, Molendijk, Bart / Anefo. Wikimedia Commons, File:Abdus_Salam_1987.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Abdus_Salam"
+  },
+  {
    "id": "blodgett",
    "name": "Katharine Blodgett",
    "years": "1898–1979",
@@ -1228,6 +1771,27 @@
    "image": "scientists/meitner.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Lise_Meitner_NatGeo.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Lise_Meitner"
+  },
+  {
+   "id": "snbose",
+   "name": "Satyendra Nath Bose",
+   "years": "1894–1974",
+   "discoveries": [
+    "Worked out the statistics of photons",
+    "Bosons are named after him"
+   ],
+   "keywords": [
+    "photon",
+    "boson",
+    "statistics",
+    "blackbody",
+    "black body",
+    "quantum statistics",
+    "quantum"
+   ],
+   "image": "scientists/snbose.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:SatyenBose1925.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
   },
   {
    "id": "fermi",
@@ -1278,6 +1842,26 @@
    "source": "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin"
   },
   {
+   "id": "herschel",
+   "name": "Caroline Herschel",
+   "years": "1750–1848",
+   "discoveries": [
+    "Discovered eight comets",
+    "Catalogued stars and nebulae"
+   ],
+   "keywords": [
+    "comet",
+    "telescope",
+    "nebula",
+    "star catalog",
+    "astronomy",
+    "astronomer"
+   ],
+   "image": "scientists/herschel.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:1829_Melchior_Gommar_Tieleman,_Ölgemälde_Caroline_Herschel_Hannover.tif (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Caroline_Herschel"
+  },
+  {
    "id": "raman",
    "name": "C. V. Raman",
    "years": "1888–1970",
@@ -1324,6 +1908,28 @@
    "image": "scientists/haytham.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Ibn_al-Haytham_crop.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Ibn_al-Haytham"
+  },
+  {
+   "id": "elion",
+   "name": "Gertrude Elion",
+   "years": "1918–1999",
+   "discoveries": [
+    "Designed drugs for leukemia and gout",
+    "Shared the 1988 Nobel Prize in Medicine"
+   ],
+   "keywords": [
+    "drug design",
+    "purine",
+    "antiviral",
+    "pharmacology",
+    "nucleotide",
+    "leukemia",
+    "drug",
+    "medicine"
+   ],
+   "image": "scientists/elion.jpg",
+   "imageCredit": "CC BY 4.0, GlaxoSmithKline plc. Wikimedia Commons, File:Gertrude_Elion.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Gertrude_B._Elion"
   },
   {
    "id": "molina",
@@ -1376,6 +1982,28 @@
    "source": "https://en.wikipedia.org/wiki/Wolfgang_Pauli"
   },
   {
+   "id": "tharp",
+   "name": "Marie Tharp",
+   "years": "1920–2006",
+   "discoveries": [
+    "Mapped the ocean floor with Bruce Heezen",
+    "Revealed the Mid-Atlantic Ridge rift valley"
+   ],
+   "keywords": [
+    "plate tectonics",
+    "seafloor",
+    "ocean floor",
+    "sonar",
+    "mid-ocean ridge",
+    "oceanography",
+    "earthquake",
+    "continental drift"
+   ],
+   "image": "scientists/tharp.jpg",
+   "imageCredit": "CC0. Wikimedia Commons, File:Marie_Tharp_working_with_fathometer_record_(cropped).jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Marie_Tharp"
+  },
+  {
    "id": "johnson",
    "name": "Katherine Johnson",
    "years": "1918–2020",
@@ -1421,6 +2049,27 @@
    "image": "scientists/coriolis.jpg",
    "imageCredit": "Public domain. Wikimedia Commons, File:Gaspard-Gustave_de_Coriolis.jpg (cropped, resized)",
    "source": "https://en.wikipedia.org/wiki/Gaspard-Gustave_de_Coriolis"
+  },
+  {
+   "id": "daly",
+   "name": "Marie Maynard Daly",
+   "years": "1921–2003",
+   "discoveries": [
+    "First Black woman U.S. chemistry PhD, 1947",
+    "Researched cholesterol and heart disease"
+   ],
+   "keywords": [
+    "cholesterol",
+    "biochemistry",
+    "protein",
+    "nucleic acid",
+    "metabolism",
+    "heart",
+    "arteries"
+   ],
+   "image": "scientists/daly.jpg",
+   "imageCredit": "Public domain. Wikimedia Commons, File:Marie_Maynard_Daly.jpg (cropped, resized)",
+   "source": "https://en.wikipedia.org/wiki/Marie_Maynard_Daly"
   }
  ]
 }
