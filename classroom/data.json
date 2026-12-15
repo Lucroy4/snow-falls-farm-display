@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T07:20:00-05:00",
+  "updated": "2026-12-15T07:09:06-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-11",
@@ -48,6 +48,16 @@
         "Practice: Oxidation numbers and Redox Reactions"
       ],
       "hw": "Reading, questions, lab work (complete lab 10 and work on pre-lab for lab 11, see other post), and periodic table test studying/completing."
+    },
+    "advisory": {
+      "date": "2026-12-15",
+      "title": "Senior Advisory (Tuesday 12/15)",
+      "targetLabel": "Note",
+      "target": "Reindeer Games",
+      "agenda": [
+        "Reindeer Games"
+      ],
+      "hw": ""
     }
   },
   "upcoming": {
@@ -172,6 +182,12 @@
           "label": "NHS Snow Ball Dance, 7–9 PM, gym ($5)",
           "date": "2026-12-11",
           "cls": "School"
+        },
+        {
+          "when": "Today 12/15",
+          "label": "Maine Community College Day, Student Services Conference Room (SMCC 8:45 AM, CMCC 10:45 AM)",
+          "date": "2026-12-15",
+          "cls": "Jr/Sr"
         },
         {
           "when": "Dec 21–22",
