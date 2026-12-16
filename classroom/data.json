@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:08:22-05:00",
+  "updated": "2026-12-16T07:16:09-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-15",
@@ -14,16 +14,18 @@
       "hw": "Read 9.1-9.4 (p254-262) and complete questions 5,7,11,13,17 (p278) and pre lab for lab 14 (Conservation of linear Momentum, see other post)."
     },
     "de-chem-p5": {
-      "date": "2026-12-15",
-      "title": "U4D3: Temperature and Energy (Tuesday 12/15)",
-      "targetLabel": "Success Criteria",
-      "target": "I can rationalize the difference between temperature and energy.",
+      "date": "2026-12-16",
+      "title": "U4D4: Calorimetry and Phases (12/16)",
+      "targetLabel": "Objective",
+      "target": "I will be able to find the energy in changes of molecular organization.",
       "agenda": [
-        "Discuss Mini lab (completed last class) and questions.",
-        "Notes: Temperature and Energy (see attached below).",
-        "Practice with temperature and energy conversions."
+        "Check Hw for Day 3.",
+        "Lab: Melting Ice (not formal)",
+        "Lab questions",
+        "Notes (Attached): Phase changes",
+        "In class work (page 14)"
       ],
-      "hw": "Page 9"
+      "hw": "Page 14-15"
     },
     "de-chem-p1": {
       "date": "2026-12-14",
