@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T07:16:55-05:00",
+  "updated": "2026-12-16T07:08:22-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-15",
@@ -51,12 +51,12 @@
       "hw": "Reading, questions, lab work (complete lab 10 and work on pre-lab for lab 11, see other post), and periodic table test studying/completing."
     },
     "advisory": {
-      "date": "2026-12-15",
-      "title": "Senior Advisory (Tuesday 12/15)",
+      "date": "2026-12-16",
+      "title": "Senior Advisory (Wednesday 12/16)",
       "targetLabel": "Note",
-      "target": "Reindeer Games",
+      "target": "Favorite holiday cookie / traditions",
       "agenda": [
-        "Reindeer Games"
+        "Favorite holiday cookie / traditions"
       ],
       "hw": ""
     }
@@ -207,6 +207,12 @@
           "label": "Scholarship recommendation requests (most senior deadlines)",
           "date": "2027-01-01",
           "cls": "Jr/Sr"
+        },
+        {
+          "when": "Fri 2/26",
+          "label": "Winter Carnival: altered morning, teacher-hosted activities first half of the day",
+          "date": "2027-02-26",
+          "cls": "School"
         },
         {
           "when": "Thu 5/14",
