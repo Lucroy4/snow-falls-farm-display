@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:16:09-05:00",
+  "updated": "2026-12-17T07:16:28-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-16",
@@ -28,29 +28,29 @@
       "hw": "Page 14-15"
     },
     "de-chem-p1": {
-      "date": "2026-12-14",
-      "title": "U4D3: Temperature and Energy (12/14)",
-      "targetLabel": "Success Criteria",
-      "target": "I can rationalize the difference between temperature and energy.",
+      "date": "2026-12-17",
+      "title": "U4D4: Calorimetry and Phases (12/17)",
+      "targetLabel": "Objective",
+      "target": "I will be able to find the energy in changes of molecular organization.",
       "agenda": [
-        "Discuss Mini lab (completed last class) and questions.",
-        "Notes: Temperature and Energy (see attached below).",
-        "Practice with temperature and energy conversions."
+        "Check Hw for Day 3.",
+        "Lab: Melting Ice (not formal)",
+        "Lab questions",
+        "Notes (Attached): Phase changes",
+        "In class work (page 14)"
       ],
-      "hw": "Page 9"
+      "hw": "Page 14-15"
     },
     "ap-chemistry": {
-      "date": "2026-12-14",
-      "title": "U4D4: Oxidation Reduction Reactions (Monday 12/14)",
-      "targetLabel": "Success Criteria",
-      "target": "From reactants I can complete a oxidation reduction reaction and determine what is oxidized and reduced.",
+      "date": "2026-12-17",
+      "title": "U4D5 (Lab 11): Oxidation of H2O2 (Thursday 12/17)",
       "agenda": [
-        "Complete the next periodic table quiz (Number 3)",
-        "Think about it and Introductory activity for Oxidation Reduction Reactions.",
-        "Notes: Redox Reactions",
-        "Practice: Oxidation numbers and Redox Reactions"
-      ],
-      "hw": "Reading, questions, lab work (complete lab 10 and work on pre-lab for lab 11, see other post), and periodic table test studying/completing."
+        "Please see attached lab for pre-lab work which is due before lab on Thursday.",
+        "Lab Groups:",
+        "Group 1: Grady Miller and Lucas Im",
+        "Group 2: Rowan O'Hanlon and Elja Partridge",
+        "Group 3: Tristan Atwell, Idella Merrill and Asher Roy"
+      ]
     },
     "advisory": {
       "date": "2026-12-16",
@@ -68,18 +68,27 @@
       "unit": "Unit 4: Linear Momentum",
       "items": [
         {
+          "when": "Fri 12/18",
+          "label": "Lab 14: Conservation of Linear Momentum",
+          "date": "2026-12-18"
+        },
+        {
           "when": "Next",
-          "label": "Lab 14: Conservation of Linear Momentum"
+          "label": "Lab 15: Angular Momentum Lab"
+        },
+        {
+          "when": "Next",
+          "label": "Lab 16: Egg Drop"
+        },
+        {
+          "when": "Next",
+          "label": "Review"
         }
       ]
     },
     "ap-chemistry": {
       "unit": "Unit 4: Chemical Reactions",
       "items": [
-        {
-          "when": "Next",
-          "label": "Lab 11: Oxidation of H2O2"
-        },
         {
           "when": "Next",
           "label": "Lab 12: Standardization of NaOH"
@@ -94,8 +103,9 @@
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
         {
-          "when": "Next",
-          "label": "Calorimetry Lab"
+          "when": "Sun 12/20",
+          "label": "Calorimetry Lab",
+          "date": "2026-12-20"
         },
         {
           "when": "Next",
@@ -111,8 +121,9 @@
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
         {
-          "when": "Next",
-          "label": "Calorimetry Lab"
+          "when": "Today 12/17",
+          "label": "Calorimetry Lab",
+          "date": "2026-12-17"
         },
         {
           "when": "Next",
