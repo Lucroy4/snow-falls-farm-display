@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T07:16:28-05:00",
+  "updated": "2026-12-18T06:59:51-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-16",
@@ -53,12 +53,12 @@
       ]
     },
     "advisory": {
-      "date": "2026-12-16",
-      "title": "Senior Advisory (Wednesday 12/16)",
+      "date": "2026-12-18",
+      "title": "Senior Advisory (Friday 12/18)",
       "targetLabel": "Note",
-      "target": "Favorite holiday cookie / traditions",
+      "target": "Holiday baking, mail carrier gifts, and weekend plans",
       "agenda": [
-        "Favorite holiday cookie / traditions"
+        "Do you bake cookies for the holidays? Give a gift to your mail carrier? Exciting weekend plans?"
       ],
       "hw": ""
     }
@@ -226,6 +226,12 @@
           "label": "Winter Carnival: altered morning, teacher-hosted activities first half of the day",
           "date": "2027-02-26",
           "cls": "School"
+        },
+        {
+          "when": "Fri 3/12",
+          "label": "Barowsky Scholarship deadline, 5 PM (seniors, 4-yr renewable up to $25,000; apply online)",
+          "date": "2027-03-12",
+          "cls": "Jr/Sr"
         },
         {
           "when": "Thu 5/14",
