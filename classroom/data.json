@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:15:05-05:00",
+  "updated": "2026-12-18T08:18:32-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-18",
@@ -21,6 +21,22 @@
         "Do you bake cookies for the holidays? Give a gift to your mail carrier? Exciting weekend plans?"
       ],
       "hw": ""
+    },
+    "de-chem-p5": {
+      "date": "2026-12-18",
+      "title": "U4D5 (Lab 7): Calorimetry Lab (12/17)",
+      "agenda": [
+        "Directions: This lab is not complete without the following parts: Hypothesis, Calculations (done with equation), Data Table, Answers to questions, and Conclusion.",
+        "Purpose: To determine the heat of combustion (part 1) and the heat of solidification of wax (part 2).",
+        "Lab groups today:",
+        "Period 5",
+        "Piper & Jadynn",
+        "Noah & Alivia",
+        "Karol & Daeun",
+        "Lennox & Andrew",
+        "Corbin & Alexander",
+        "Rosalia & Lucas"
+      ]
     }
   },
   "upcoming": {
