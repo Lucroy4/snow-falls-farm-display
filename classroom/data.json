@@ -1,55 +1,15 @@
 {
-  "updated": "2026-12-18T06:59:51-05:00",
+  "updated": "2026-12-18T07:15:05-05:00",
   "agendas": {
     "ap-physics-1": {
-      "date": "2026-12-16",
-      "title": "U4D2: Conservation of Momentum (12/16)",
-      "targetLabel": "Learning Target",
-      "target": "I can explain the total momentum is constant.",
+      "date": "2026-12-18",
+      "title": "U4D3 (lab 14): Conservation of Momentum (Friday 12/18)",
       "agenda": [
-        "Interactive and worksheet printout. Using the collision lab (see link below).",
-        "Notes: Momentum and Impulse.",
-        "Class Practice."
-      ],
-      "hw": "Read 9.4, ?’s 13,15,17,19 (page 278), and pre lab for lab 14 (Conservation of linear Momentum, see other post)."
-    },
-    "de-chem-p5": {
-      "date": "2026-12-16",
-      "title": "U4D4: Calorimetry and Phases (12/16)",
-      "targetLabel": "Objective",
-      "target": "I will be able to find the energy in changes of molecular organization.",
-      "agenda": [
-        "Check Hw for Day 3.",
-        "Lab: Melting Ice (not formal)",
-        "Lab questions",
-        "Notes (Attached): Phase changes",
-        "In class work (page 14)"
-      ],
-      "hw": "Page 14-15"
-    },
-    "de-chem-p1": {
-      "date": "2026-12-17",
-      "title": "U4D4: Calorimetry and Phases (12/17)",
-      "targetLabel": "Objective",
-      "target": "I will be able to find the energy in changes of molecular organization.",
-      "agenda": [
-        "Check Hw for Day 3.",
-        "Lab: Melting Ice (not formal)",
-        "Lab questions",
-        "Notes (Attached): Phase changes",
-        "In class work (page 14)"
-      ],
-      "hw": "Page 14-15"
-    },
-    "ap-chemistry": {
-      "date": "2026-12-17",
-      "title": "U4D5 (Lab 11): Oxidation of H2O2 (Thursday 12/17)",
-      "agenda": [
-        "Please see attached lab for pre-lab work which is due before lab on Thursday.",
-        "Lab Groups:",
-        "Group 1: Grady Miller and Lucas Im",
-        "Group 2: Rowan O'Hanlon and Elja Partridge",
-        "Group 3: Tristan Atwell, Idella Merrill and Asher Roy"
+        "In the following lab write up you will be creating a procedure and completing trials to prove the concept of conservation of momentum.  Using your experiences with the movement of carts on a track, measuring (via video) the position and velocity, and mass you will be tasked with finding the momentum before and after a collision to prove that they are the *same* both with elastic and inelastic collisions. (*relatively the same with some normal losses with friction and impact). Your measurements should prove to be reproducible and accurate. Calculations will include momentum before and after along with percent difference.  You may take into account changes in mass, initial velocities of cart(s), and elastic and inelastic collisions (this part is required). See lab document for additional information.",
+        "Lab groups for this experiment are:",
+        "G1- David, Dawson",
+        "G2- Ayla, Liz* + Cooper* (*remote on Matterhorn)",
+        "G4- Albert, Heisenberg"
       ]
     },
     "advisory": {
@@ -67,11 +27,6 @@
     "ap-physics-1": {
       "unit": "Unit 4: Linear Momentum",
       "items": [
-        {
-          "when": "Fri 12/18",
-          "label": "Lab 14: Conservation of Linear Momentum",
-          "date": "2026-12-18"
-        },
         {
           "when": "Next",
           "label": "Lab 15: Angular Momentum Lab"
@@ -120,11 +75,6 @@
     "de-chem-p5": {
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
-        {
-          "when": "Today 12/17",
-          "label": "Calorimetry Lab",
-          "date": "2026-12-17"
-        },
         {
           "when": "Next",
           "label": "Heat Capacity Lab"
