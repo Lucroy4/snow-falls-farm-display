@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T08:09:24-05:00",
+  "updated": "2026-12-21T13:07:58-05:00",
   "agendas": {
     "ap-physics-1": {
       "date": "2026-12-18",
@@ -57,6 +57,20 @@
         "Cramiel & Mason",
         "McKenzie, Oakleigh, & Tucker"
       ]
+    },
+    "ap-chemistry": {
+      "date": "2026-12-21",
+      "title": "U4D6: Acids, Bases, and pH Scale (Monday 12/20)",
+      "targetLabel": "Success Criteria",
+      "target": "I can balance and predict the products for reactions that involve acids and bases.",
+      "agenda": [
+        "Look at results from Oxidation of Hydrogen peroxide lab #11.",
+        "Go over calculations and questions from the lab.",
+        "Think about it and Introductory activity for Acids, Bases, and pH.",
+        "Notes: Acid and Base Reactions",
+        "Chemistree: Create the Chemistree!"
+      ],
+      "hw": "Reading, questions, lab work (complete lab 11 and work on pre-lab for lab 12), and periodic table test 7."
     }
   },
   "upcoming": {
