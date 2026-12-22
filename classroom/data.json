@@ -1,16 +1,17 @@
 {
-  "updated": "2026-12-22T06:44:29-05:00",
+  "updated": "2026-12-22T07:17:49-05:00",
   "agendas": {
     "ap-physics-1": {
-      "date": "2026-12-18",
-      "title": "U4D3 (lab 14): Conservation of Momentum (Friday 12/18)",
+      "date": "2026-12-22",
+      "title": "U4D4: Elastic and inelastic Collisions (Monday 12/22)",
+      "targetLabel": "Learning Target",
+      "target": "Show how the  motion of collisions conserves the momentum of the system.",
       "agenda": [
-        "In the following lab write up you will be creating a procedure and completing trials to prove the concept of conservation of momentum.  Using your experiences with the movement of carts on a track, measuring (via video) the position and velocity, and mass you will be tasked with finding the momentum before and after a collision to prove that they are the *same* both with elastic and inelastic collisions. (*relatively the same with some normal losses with friction and impact). Your measurements should prove to be reproducible and accurate. Calculations will include momentum before and after along with percent difference.  You may take into account changes in mass, initial velocities of cart(s), and elastic and inelastic collisions (this part is required). See lab document for additional information.",
-        "Lab groups for this experiment are:",
-        "G1- David, Dawson",
-        "G2- Ayla, Liz* + Cooper* (*remote on Matterhorn)",
-        "G4- Albert, Heisenberg"
-      ]
+        "Discussion of the current status of various labs. Complete lab work.",
+        "Notes: Collisions and Angular Momentum.",
+        "Practice with calculations."
+      ],
+      "hw": "Read 9.5-9.6 (262-268) and complete questions 23,25,27,31 (p278) and pre lab for lab 15 (Angular Momentum, see other post)."
     },
     "advisory": {
       "date": "2026-12-22",
@@ -107,11 +108,6 @@
     "de-chem-p1": {
       "unit": "Unit 4: Matter, Energy, and Material Design",
       "items": [
-        {
-          "when": "Sun 12/20",
-          "label": "Calorimetry Lab",
-          "date": "2026-12-20"
-        },
         {
           "when": "Next",
           "label": "Heat Capacity Lab"
